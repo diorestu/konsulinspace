@@ -771,4 +771,14 @@ class KonsulinSpaceTest extends TestCase
         $deleteResponse->assertRedirect('/admin/hero-slides');
         $this->assertDatabaseMissing('hero_slides', ['id' => $slide->id]);
     }
+
+    public function test_meta_pixel_code_is_rendered_on_public_pages()
+    {
+        $response = $this->get('/');
+        $response->assertStatus(200);
+        $response->assertSee('https://connect.facebook.net/en_US/fbevents.js', false);
+        $response->assertSee("fbq('init', '1174770498382697');", false);
+        $response->assertSee("fbq('track', 'PageView');", false);
+        $response->assertSee('https://www.facebook.com/tr?id=1174770498382697&ev=PageView&noscript=1', false);
+    }
 }

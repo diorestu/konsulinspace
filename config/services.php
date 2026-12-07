@@ -41,4 +41,8 @@ return [
         'ga4_id' => env('GA4_MEASUREMENT_ID'),
     ],
 
+    'meta' => [
+        'pixel_id' => env('META_PIXEL_ID', '1174770498382697'),
+    ],
+
 ];
