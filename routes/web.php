@@ -1,11 +1,13 @@
 <?php
 
+use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\HeroSlideController;
 use App\Http\Controllers\Admin\InquiryController;
 use App\Http\Controllers\Admin\RoomController;
 use App\Http\Controllers\Admin\VirtualOfficePackageController;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,6 +19,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/rooms', [HomeController::class, 'roomsCatalog'])->name('rooms.catalog');
 Route::get('/rooms/{slug}', [HomeController::class, 'roomDetail'])->name('rooms.show');
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 Route::get('/kontak', [HomeController::class, 'contact'])->name('contact');
 Route::post('/inquiry', [HomeController::class, 'storeInquiry'])->name('inquiry.store');
 
@@ -55,6 +59,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Hero Carousel Slides CRUD
         Route::resource('hero-slides', HeroSlideController::class)->names('hero-slides');
+
+        // Blog Articles CRUD
+        Route::resource('articles', ArticleController::class)->names('articles');
 
         // Dropzone & Media Endpoints
         Route::post('/rooms/upload-temp-media', [RoomController::class, 'uploadTempMedia'])->name('rooms.upload_temp_media');

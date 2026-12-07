@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Article;
 use App\Models\HeroSlide;
 use App\Models\Inquiry;
 use App\Models\Room;
@@ -591,6 +592,7 @@ class KonsulinSpaceTest extends TestCase
         $this->assertStringContainsString('Beranda', $headerHtml);
         $this->assertStringContainsString('Virtual Office', $headerHtml);
         $this->assertStringContainsString('Our Space', $headerHtml);
+        $this->assertStringContainsString('Blog', $headerHtml);
         $this->assertStringNotContainsString('Co-working Space', $headerHtml);
         $this->assertStringContainsString('Kontak', $headerHtml);
         $this->assertStringContainsString('Pesan Ruangan', $headerHtml);
@@ -781,5 +783,119 @@ class KonsulinSpaceTest extends TestCase
         $response->assertSee("fbq('init', '1174770498382697');", false);
         $response->assertSee("fbq('track', 'PageView');", false);
         $response->assertSee('https://www.facebook.com/tr?id=1174770498382697&ev=PageView&noscript=1', false);
+    }
+
+    public function test_public_blog_index_and_detail_work_and_hide_drafts()
+    {
+        $published = Article::create([
+            'title' => 'Tips Sukses Membangun Startup di BSD',
+            'category' => 'Tips Bisnis',
+            'excerpt' => 'Ringkasan strategi startup BSD.',
+            'content' => '<p>Isi lengkap panduan startup di kawasan Greenwich Business Park.</p>',
+            'status' => 'published',
+            'published_at' => now(),
+        ]);
+
+        $draft = Article::create([
+            'title' => 'Artikel Draft Rahasia',
+            'category' => 'Tips Bisnis',
+            'content' => '<p>Konten belum siap terbit.</p>',
+            'status' => 'draft',
+        ]);
+
+        $indexResponse = $this->get('/blog');
+        $indexResponse->assertStatus(200);
+        $indexResponse->assertSee('Blog &amp; Artikel KonsulinSpace', false);
+        $indexResponse->assertSee('Tips Sukses Membangun Startup di BSD');
+        $indexResponse->assertDontSee('Artikel Draft Rahasia');
+
+        $detailResponse = $this->get('/blog/' . $published->slug);
+        $detailResponse->assertStatus(200);
+        $detailResponse->assertSee('Tips Sukses Membangun Startup di BSD');
+        $detailResponse->assertSee('Isi lengkap panduan startup di kawasan Greenwich Business Park.');
+
+        $published->refresh();
+        $this->assertEquals(1, $published->views_count);
+
+        // Guest cannot access draft article detail
+        $draftResponse = $this->get('/blog/' . $draft->slug);
+        $draftResponse->assertStatus(404);
+    }
+
+    public function test_guest_cannot_access_articles_admin()
+    {
+        $response = $this->get('/admin/articles');
+        $response->assertRedirect('/admin/login');
+    }
+
+    public function test_admin_sidebar_contains_blog_management_menu()
+    {
+        $response = $this->actingAs($this->admin)->get('/admin');
+        $response->assertStatus(200);
+        $response->assertSee('Kelola Artikel Blog');
+        $response->assertSee(route('admin.articles.index'));
+    }
+
+    public function test_admin_can_crud_blog_articles()
+    {
+        Storage::fake('public');
+
+        $cover = UploadedFile::fake()->image('article-cover.jpg', 1200, 675);
+
+        // 1. Create
+        $createResponse = $this->actingAs($this->admin)->post('/admin/articles', [
+            'title' => 'Panduan Legalitas PT Perorangan 2026',
+            'category' => 'Legalitas & PT',
+            'author_name' => 'Tim Legal KonsulinSpace',
+            'excerpt' => 'Ringkasan syarat PT perorangan terbaru.',
+            'content' => "Paragraf pertama artikel.\n\nParagraf kedua artikel.",
+            'image_file' => $cover,
+            'status' => 'published',
+            'is_featured' => 1,
+            'meta_title' => 'SEO Legalitas PT Perorangan',
+            'meta_keywords' => 'legalitas PT, virtual office BSD',
+        ]);
+
+        $createResponse->assertRedirect('/admin/articles');
+        $createResponse->assertSessionHas('success');
+
+        $article = Article::where('title', 'Panduan Legalitas PT Perorangan 2026')->first();
+        $this->assertNotNull($article);
+        $this->assertEquals('published', $article->status);
+        $this->assertTrue($article->is_featured);
+        Storage::disk('public')->assertExists($article->featured_image);
+
+        // 2. Index
+        $indexResponse = $this->actingAs($this->admin)->get('/admin/articles');
+        $indexResponse->assertStatus(200);
+        $indexResponse->assertSee('Panduan Legalitas PT Perorangan 2026');
+
+        // 3. Edit & Update
+        $editResponse = $this->actingAs($this->admin)->get('/admin/articles/' . $article->id . '/edit');
+        $editResponse->assertStatus(200);
+        $editResponse->assertSee('Panduan Legalitas PT Perorangan 2026');
+
+        $updateResponse = $this->actingAs($this->admin)->put('/admin/articles/' . $article->id, [
+            'title' => 'Panduan Legalitas PT Perorangan 2026 Revisi',
+            'slug' => $article->slug,
+            'category' => 'Virtual Office',
+            'content' => '<p>Konten artikel telah direvisi.</p>',
+            'status' => 'draft',
+        ]);
+
+        $updateResponse->assertRedirect('/admin/articles');
+        $this->assertDatabaseHas('articles', [
+            'id' => $article->id,
+            'title' => 'Panduan Legalitas PT Perorangan 2026 Revisi',
+            'category' => 'Virtual Office',
+            'status' => 'draft',
+        ]);
+
+        // 4. Delete
+        $oldImage = $article->featured_image;
+        $deleteResponse = $this->actingAs($this->admin)->delete('/admin/articles/' . $article->id);
+        $deleteResponse->assertRedirect('/admin/articles');
+        $this->assertDatabaseMissing('articles', ['id' => $article->id]);
+        Storage::disk('public')->assertMissing($oldImage);
     }
 }

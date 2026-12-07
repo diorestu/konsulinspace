@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Article;
 use App\Models\HeroSlide;
 use App\Models\Inquiry;
 use App\Models\Room;
@@ -494,5 +495,104 @@ class DatabaseSeeder extends Seeder
                 $slide
             );
         }
+
+        // 6. Create Default Blog Articles
+        foreach (self::defaultArticlesData() as $articleData) {
+            Article::firstOrCreate(
+                ['slug' => $articleData['slug']],
+                $articleData
+            );
+        }
+    }
+
+    /**
+     * Default initial blog articles for KonsulinSpace.
+     */
+    public static function defaultArticlesData(): array
+    {
+        return [
+            [
+                'title' => 'Panduan Lengkap Memilih Virtual Office Resmi untuk Pendirian PT & PKP di BSD',
+                'slug' => 'panduan-memilih-virtual-office-resmi-bsd-tangerang',
+                'category' => 'Legalitas & PT',
+                'excerpt' => 'Pelajari syarat zonasi komersial, dokumen domisili, dan tips memilih penyedia Virtual Office terpercaya di kawasan bisnis BSD City Tangerang.',
+                'featured_image' => 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
+                'author_name' => 'Tim Legal KonsulinSpace',
+                'meta_title' => 'Panduan Memilih Virtual Office Resmi untuk PT & PKP di BSD',
+                'meta_description' => 'Tips memilih Virtual Office zonasi komersial resmi untuk pendirian PT, CV, dan pengurusan PKP di BSD City, Tangerang.',
+                'meta_keywords' => 'virtual office BSD, pendirian PT BSD, syarat PKP Tangerang, alamat domisili usaha',
+                'status' => 'published',
+                'published_at' => now()->subDays(5),
+                'is_featured' => true,
+                'content' => <<<'HTML'
+<p>Memulai perusahaan baru berbentuk PT atau CV membutuhkan alamat domisili usaha yang sah secara hukum. Namun, menyewa gedung perkantoran konvensional sejak hari pertama sering kali menyedot biaya operasional yang besar. Di sinilah <strong>Virtual Office</strong> menjadi solusi paling efisien bagi startup, konsultan, maupun perusahaan berkembang.</p>
+
+<h2>1. Pastikan Berada di Zonasi Perkantoran Komersial</h2>
+<p>Hal terpenting sebelum menyewa Virtual Office adalah memastikan gedung penyedia berada pada <strong>zonasi komersial atau perkantoran resmi</strong> sesuai tata ruang pemerintah daerah. Zonasi ini wajib dipenuhi agar perusahaan Anda lolos verifikasi perizinan NIB/OSS RBA hingga pengukuhan Pengusaha Kena Pajak (PKP).</p>
+<p>KonsulinSpace berlokasi strategis di <strong>Greenwich Business Park, Blok B1, Kec. Pagedangan, Kabupaten Tangerang</strong>—kawasan bisnis komersial mapan di jantung BSD City yang memenuhi standar domisili usaha resmi.</p>
+
+<h2>2. Cek Layanan Penanganan Surat &amp; Resepsionis</h2>
+<p>Alamat perusahaan bukan hanya formalitas di atas akta notaris, melainkan titik komunikasi resmi dari klien, bank, maupun instansi pajak. Pastikan penyedia Virtual Office memiliki resepsionis profesional untuk menyambut tamu perusahaan dan mengelola penerimaan surat serta paket secara tertib (<em>PT. Address &amp; Mail</em>).</p>
+
+<h2>3. Ketersediaan Fasilitas Meeting Room</h2>
+<p>Sewaktu-waktu Anda pasti perlu bertemu klien, investor, atau melakukan rapat tim secara luring. Memilih paket Virtual Office yang sudah mencakup kuota ruang rapat bulanan—seperti fasilitas <strong>Meeting Room 4 hours/month</strong> di KonsulinSpace—akan sangat menghemat anggaran pertemuan bisnis Anda.</p>
+
+<h2>Mulai Legalitas Bisnis Anda Bersama KonsulinSpace</h2>
+<p>KonsulinSpace menyediakan paket Virtual Office mulai dari <strong>Rp 2.600.000 / tahun</strong> (exclude PPn), serta paket bundling lengkap <strong>Penerbitan CV + VO</strong> dan <strong>Penerbitan PT + VO</strong> yang sudah mencakup akta notaris, SK Kemenkumham, NIB, hingga NPWP badan usaha.</p>
+HTML,
+            ],
+            [
+                'title' => 'Keuntungan Menggunakan Private Office Siap Huni Dibanding Sewa Ruko Konvensional',
+                'slug' => 'keuntungan-private-office-siap-huni-dibanding-ruko',
+                'category' => 'Tips Bisnis',
+                'excerpt' => 'Bandingkan biaya setup, fleksibilitas kontrak, dan fasilitas pendukung antara unit Private Office modern dengan menyewa ruko konvensional.',
+                'featured_image' => 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=80',
+                'author_name' => 'Admin K-Space',
+                'meta_title' => 'Keuntungan Private Office Siap Huni vs Sewa Ruko di BSD',
+                'meta_description' => 'Mengapa tim modern memilih Private Office fully-furnished dibanding menyewa ruko konvensional di BSD City Tangerang.',
+                'meta_keywords' => 'private office BSD, sewa kantor siap huni Tangerang, perbandingan private office dan ruko',
+                'status' => 'published',
+                'published_at' => now()->subDays(2),
+                'is_featured' => false,
+                'content' => <<<'HTML'
+<p>Ketika tim Anda mulai tumbuh menjadi 4 hingga 15 orang, kebutuhan akan ruang kerja privat yang tenang dan representatif menjadi prioritas. Banyak pemilik bisnis dihadapkan pada dua pilihan: menyewa ruko konvensional atau memilih <strong>Private Office siap huni</strong>.</p>
+
+<h2>Tanpa Biaya Renovasi &amp; Pembelian Furnitur di Awal</h2>
+<p>Menyewa kantor atau ruko kosong biasanya mewajibkan kontrak minimal 1–2 tahun ditambah biaya pemasangan internet bisnis, partisi kaca, meja-kursi ergonomis, AC, serta perlengkapan keamanan. Di Private Office KonsulinSpace, seluruh meja kerja, kursi, lemari arsip, internet fiber 300 Mbps, dan listrik sudah siap digunakan sejak hari pertama Anda masuk.</p>
+
+<h2>Akses Fasilitas Meeting Room &amp; Layanan Resepsionis</h2>
+<p>Setiap penyewa unit Private Office di KonsulinSpace mendapatkan akses fasilitas tambahan berupa ruang rapat representatif untuk presentasi klien serta dukungan resepsionis yang siap menyambut tamu perusahaan Anda dengan profesional.</p>
+
+<h2>Efisiensi Biaya Operasional Bulanan</h2>
+<p>Semua biaya pemeliharaan gedung, kebersihan harian, utilitas air-listrik, dan keamanan 24/7 sudah terintegrasi dalam satu tagihan bulanan yang transparan. Anda dapat langsung fokus mengembangkan produk dan melayani pelanggan tanpa pusing mengurus operasional gedung.</p>
+HTML,
+            ],
+            [
+                'title' => '5 Tips Mengoptimalkan Meeting Room untuk Presentasi Klien & Pitching Investor',
+                'slug' => 'tips-mengoptimalkan-meeting-room-presentasi-klien',
+                'category' => 'Produktivitas Kerja',
+                'excerpt' => 'Kesan pertama saat rapat menentukan kepercayaan mitra bisnis. Simak persiapan praktis sebelum menggelar pertemuan penting di ruang rapat.',
+                'featured_image' => 'https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=1200&q=80',
+                'author_name' => 'Admin K-Space',
+                'meta_title' => '5 Tips Mengoptimalkan Meeting Room untuk Pitching Investor',
+                'meta_description' => 'Tips persiapan ruang rapat profesional agar presentasi klien dan pitching investor berjalan lancar tanpa kendala teknis.',
+                'meta_keywords' => 'meeting room BSD, tips presentasi klien, fasilitas ruang rapat KonsulinSpace',
+                'status' => 'published',
+                'published_at' => now()->subDay(),
+                'is_featured' => false,
+                'content' => <<<'HTML'
+<p>Pertemuan tatap muka dengan klien strategis atau calon investor adalah momen krusial bagi pertumbuhan bisnis. Lingkungan ruang rapat yang tenang, rapi, dan didukung perangkat presentasi modern akan langsung meningkatkan kredibilitas perusahaan Anda.</p>
+
+<h2>1. Datang 15 Menit Lebih Awal untuk Uji Perangkat</h2>
+<p>Selalu pastikan koneksi laptop Anda ke layar Smart TV 4K atau proyektor berjalan mulus sebelum tamu tiba. Jika ada peserta daring melalui Zoom atau Google Meet, uji mikrofon konferensi dan kamera terlebih dahulu.</p>
+
+<h2>2. Pilih Ruangan dengan Kapasitas &amp; Akustik Tepat</h2>
+<p>Hindari ruangan yang terlalu sempit atau terlalu bising. Member KonsulinSpace dapat memanfaatkan fasilitas ruang rapat berperedam suara agar diskusi strategis berjalan fokus dan rahasia perusahaan tetap terjaga.</p>
+
+<h2>3. Siapkan Agenda Tertulis &amp; Papan Tulis</h2>
+<p>Gunakan whiteboard magnetik untuk merangkum poin keputusan penting selama diskusi berlangsung. Langkah sederhana ini membuat rapat jauh lebih terstruktur dan menghasilkan tindak lanjut yang jelas.</p>
+HTML,
+            ],
+        ];
     }
 }
