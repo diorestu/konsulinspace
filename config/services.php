@@ -43,6 +43,7 @@ return [
 
     'meta' => [
         'pixel_id' => env('META_PIXEL_ID', '1174770498382697'),
+        'domain_verification' => env('META_DOMAIN_VERIFICATION', 'ffbs9yjsgaa6aha53grk41b4j0y6eq'),
     ],
 
 ];

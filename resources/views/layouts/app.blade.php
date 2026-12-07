@@ -43,6 +43,11 @@
     <meta name="google-site-verification" content="{{ config('services.google.site_verification') }}">
     @endif
 
+    <!-- Meta / Facebook Domain Verification -->
+    @if($fbDomainVerification = config('services.meta.domain_verification', 'ffbs9yjsgaa6aha53grk41b4j0y6eq'))
+    <meta name="facebook-domain-verification" content="{{ $fbDomainVerification }}" />
+    @endif
+
     <!-- Google Tag Manager -->
     @if(config('services.google.gtm_id'))
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':

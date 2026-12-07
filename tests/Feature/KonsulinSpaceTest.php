@@ -776,6 +776,7 @@ class KonsulinSpaceTest extends TestCase
     {
         $response = $this->get('/');
         $response->assertStatus(200);
+        $response->assertSee('<meta name="facebook-domain-verification" content="ffbs9yjsgaa6aha53grk41b4j0y6eq" />', false);
         $response->assertSee('https://connect.facebook.net/en_US/fbevents.js', false);
         $response->assertSee("fbq('init', '1174770498382697');", false);
         $response->assertSee("fbq('track', 'PageView');", false);
