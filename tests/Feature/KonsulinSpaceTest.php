@@ -36,17 +36,26 @@ class KonsulinSpaceTest extends TestCase
     public function test_home_page_loads_successfully()
     {
         $room = Room::create([
-            'name' => 'Hot Desk Test',
-            'category' => 'coworking',
-            'capacity' => '1 Orang',
-            'price_hourly' => 50000,
+            'name' => 'Private Office Test',
+            'category' => 'private_office',
+            'capacity' => '4 Orang',
+            'price_monthly' => 5500000,
             'status' => 'available',
         ]);
 
         $response = $this->get('/');
         $response->assertStatus(200);
         $response->assertSee('KonsulinSpace');
-        $response->assertSee('Hot Desk Test');
+        $response->assertSee('Private Office Test');
+        // Layanan Kami section only shows Private Office and Virtual Office (no Co-Working Space)
+        if (preg_match('/<section id="layanan".*?<\/section>/s', $response->getContent(), $matches)) {
+            $layananHtml = $matches[0];
+            $this->assertStringContainsString('Private Office', $layananHtml);
+            $this->assertStringContainsString('Virtual Office', $layananHtml);
+            $this->assertStringNotContainsString('Co-Working Space', $layananHtml);
+        } else {
+            $this->fail('Section #layanan not found on home page.');
+        }
         // Product card has 4-column layout, shadow hover, rating star, and detail CTA
         $response->assertSee('lg:grid-cols-4');
         $response->assertSee('hover:shadow-lg');
@@ -605,13 +614,23 @@ class KonsulinSpaceTest extends TestCase
 
     public function test_landing_page_shows_only_4_popular_rooms()
     {
-        // Create 6 rooms
+        // Create 6 private_office rooms + 1 coworking room (should be excluded)
+        Room::create([
+            'name' => 'Hidden Coworking Room',
+            'category' => 'coworking',
+            'capacity' => '1 Orang',
+            'price_hourly' => 50000,
+            'status' => 'available',
+            'is_featured' => true,
+            'order_position' => 0,
+        ]);
+
         for ($i = 1; $i <= 6; $i++) {
             Room::create([
                 'name' => "Room {$i}",
-                'category' => 'coworking',
-                'capacity' => '1 Orang',
-                'price_hourly' => 50000 * $i,
+                'category' => 'private_office',
+                'capacity' => '4 Orang',
+                'price_monthly' => 5000000 * $i,
                 'status' => 'available',
                 'order_position' => $i,
             ]);
@@ -620,11 +639,12 @@ class KonsulinSpaceTest extends TestCase
         $response = $this->get('/');
         $response->assertStatus(200);
 
-        // Should see Room 1, 2, 3, 4
+        // Should see Room 1, 2, 3, 4 and NOT coworking room
         $response->assertSee('Room 1');
         $response->assertSee('Room 2');
         $response->assertSee('Room 3');
         $response->assertSee('Room 4');
+        $response->assertDontSee('Hidden Coworking Room');
         // Section #ruangan should not contain Room 5 and Room 6
         if (preg_match('/<section id="ruangan".*?<\/section>/s', $response->getContent(), $matches)) {
             $ruanganHtml = $matches[0];

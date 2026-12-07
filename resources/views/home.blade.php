@@ -136,65 +136,44 @@
 <!-- Layanan -->
 <section id="layanan" class="py-16 bg-white border-b border-slate-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-10">
+        <div class="mb-10 max-w-2xl">
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Layanan Kami</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5">Layanan kantor privat dan domisili usaha resmi yang siap digunakan di Greenwich Business Park, BSD City.</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- 1. Co-Working -->
-            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-[#0353a4] transition group flex flex-col justify-between">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- 1. Private Office -->
+            <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-[#0353a4] transition group flex flex-col justify-between">
                 <div>
-                    <div class="w-10 h-10 rounded-xl bg-[#edf4fc] text-[#0353a4] flex items-center justify-center mb-4">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    <div class="w-11 h-11 rounded-xl bg-[#edf4fc] text-[#002855] flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/></svg>
                     </div>
-                    <h3 class="text-base font-bold text-slate-900 group-hover:text-[#0353a4] transition">Co-Working Space</h3>
-                    <p class="text-xs text-slate-500 mt-2 leading-relaxed">
-                        Hot desk harian dan dedicated desk bulanan dengan kursi ergonomis dan free flow kopi.
+                    <h3 class="text-lg font-bold text-slate-900 group-hover:text-[#0353a4] transition">Private Office</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">
+                        Ruang kantor privat siap pakai (fully-furnished) dengan akses kunci mandiri 24/7, internet fiber berkecepatan tinggi, serta akses fasilitas tambahan Meeting Room.
                     </p>
                 </div>
-                <a href="#ruangan" class="inline-block text-xs font-semibold text-[#0353a4] hover:text-[#023e7d] mt-4">Pilih Meja</a>
+                <a href="{{ route('rooms.catalog', ['category' => 'private_office']) }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0353a4] hover:text-[#023e7d] mt-5">
+                    <span>Lihat Unit Private Office</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </a>
             </div>
 
             <!-- 2. Virtual Office -->
-            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-[#0353a4] transition group flex flex-col justify-between">
+            <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-[#0353a4] transition group flex flex-col justify-between">
                 <div>
-                    <div class="w-10 h-10 rounded-xl bg-[#edf4fc] text-[#023e7d] flex items-center justify-center mb-4">
+                    <div class="w-11 h-11 rounded-xl bg-[#edf4fc] text-[#023e7d] flex items-center justify-center mb-4">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
                     </div>
-                    <h3 class="text-base font-bold text-slate-900 group-hover:text-[#023e7d] transition">Virtual Office</h3>
-                    <p class="text-xs text-slate-500 mt-2 leading-relaxed">
-                        Alamat komersial resmi untuk legalitas PT, CV, dan PKP lengkap dengan surat domisili.
+                    <h3 class="text-lg font-bold text-slate-900 group-hover:text-[#023e7d] transition">Virtual Office</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">
+                        Alamat komersial resmi PT. Address &amp; Mail di zonasi perkantoran BSD untuk legalitas PT/CV dan pengurusan PKP, lengkap dengan fasilitas Meeting Room 4 jam/bulan.
                     </p>
                 </div>
-                <a href="#virtual-office" class="inline-block text-xs font-semibold text-[#0353a4] hover:text-[#023e7d] mt-4">Pilih Paket</a>
-            </div>
-
-            <!-- 3. Meeting Rooms -->
-            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-[#0353a4] transition group flex flex-col justify-between">
-                <div>
-                    <div class="w-10 h-10 rounded-xl bg-[#edf4fc] text-[#0466c8] flex items-center justify-center mb-4">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                    </div>
-                    <h3 class="text-base font-bold text-slate-900 group-hover:text-[#0466c8] transition">Meeting Room</h3>
-                    <p class="text-xs text-slate-500 mt-2 leading-relaxed">
-                        Ruang rapat kedap suara dengan display presentasi 4K dan fasilitas video conference.
-                    </p>
-                </div>
-                <a href="#ruangan" class="inline-block text-xs font-semibold text-[#0353a4] hover:text-[#023e7d] mt-4">Sewa Ruangan</a>
-            </div>
-
-            <!-- 4. Private Office -->
-            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-[#0353a4] transition group flex flex-col justify-between">
-                <div>
-                    <div class="w-10 h-10 rounded-xl bg-[#edf4fc] text-[#002855] flex items-center justify-center mb-4">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/></svg>
-                    </div>
-                    <h3 class="text-base font-bold text-slate-900 group-hover:text-[#002855] transition">Private Office</h3>
-                    <p class="text-xs text-slate-500 mt-2 leading-relaxed">
-                        Ruang kantor privat siap pakai untuk tim 2 hingga 20 orang dengan kunci RFID mandiri.
-                    </p>
-                </div>
-                <a href="#ruangan" class="inline-block text-xs font-semibold text-[#0353a4] hover:text-[#023e7d] mt-4">Lihat Unit</a>
+                <a href="#virtual-office" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0353a4] hover:text-[#023e7d] mt-5">
+                    <span>Pilih Paket Virtual Office</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </a>
             </div>
         </div>
     </div>
@@ -320,7 +299,7 @@
         <!-- Banner Arahkan ke Halaman Khusus Ruangan -->
         <div class="mt-12 p-8 rounded-3xl bg-white border border-slate-200 text-center shadow-xs">
             <h3 class="text-lg font-bold text-slate-900">Mencari Ruangan Lain?</h3>
-            <p class="text-xs text-slate-500 mt-1 max-w-lg mx-auto">Kami memiliki berbagai pilihan unit kantor, co-working space, dan ruang rapat lainnya dengan kapasitas 1 hingga 50 orang.</p>
+            <p class="text-xs text-slate-500 mt-1 max-w-lg mx-auto">Lihat pilihan lengkap unit Private Office dan fasilitas tambahan Meeting Room di KonsulinSpace BSD City.</p>
             <div class="mt-5">
                 <a href="{{ route('rooms.catalog') }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#001845] hover:bg-[#0353a4] text-white text-xs sm:text-sm font-semibold transition shadow-sm group">
                     <span>Buka Katalog Lengkap Seluruh Ruangan</span>
@@ -416,13 +395,13 @@
             <!-- Item 2 -->
             <details class="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs transition-all duration-200">
                 <summary class="flex items-center justify-between p-5 cursor-pointer list-none select-none hover:bg-slate-50/60 transition font-bold text-slate-900 text-sm">
-                    <span>Apakah bisa menyewa harian (Day Pass) tanpa komitmen bulanan?</span>
+                    <span>Apakah member Private Office &amp; Virtual Office mendapatkan akses Meeting Room?</span>
                     <span class="w-7 h-7 rounded-lg bg-[#edf4fc] text-[#0353a4] flex items-center justify-center shrink-0 ml-3 transition-transform duration-200 group-open:rotate-180">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                     </span>
                 </summary>
                 <div class="px-5 pb-5 pt-1 text-xs text-slate-600 leading-relaxed border-t border-slate-100">
-                    Bisa. Layanan Co-Working Hot Desk dapat disewa dengan sistem Day Pass harian langsung di front desk. Anda mendapatkan akses internet kecepatan tinggi 300 Mbps, free flow teh/kopi, dan area kerja ergonomis.
+                    Ya. Meeting Room disediakan sebagai fasilitas tambahan bagi penyewa Private Office dan pengguna paket Virtual Office (kuota Meeting Room Facility 4 hours/month) dengan jadwal reservasi melalui Admin K-Space.
                 </div>
             </details>
 

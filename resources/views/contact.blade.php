@@ -52,11 +52,8 @@
                         </x-select>
 
                         <x-select name="service_type" id="contact_service" label="Layanan" theme="dark">
-                            <option value="coworking" {{ old('service_type') == 'coworking' ? 'selected' : '' }}>Co-Working Space</option>
-                            <option value="virtual_office" {{ old('service_type') == 'virtual_office' ? 'selected' : '' }}>Virtual Office</option>
-                            <option value="meeting_room" {{ old('service_type') == 'meeting_room' ? 'selected' : '' }}>Meeting Room</option>
                             <option value="private_office" {{ old('service_type') == 'private_office' ? 'selected' : '' }}>Private Office</option>
-                            <option value="event_space" {{ old('service_type') == 'event_space' ? 'selected' : '' }}>Event Hall</option>
+                            <option value="virtual_office" {{ old('service_type') == 'virtual_office' ? 'selected' : '' }}>Virtual Office</option>
                         </x-select>
 
                         <x-input type="date" name="start_date" id="contact_start_date" label="Tanggal Mulai" theme="dark" white-date-icon="true" />

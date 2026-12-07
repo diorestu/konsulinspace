@@ -12,9 +12,10 @@ class HomeController extends Controller
 {
     public function index(Request $request)
     {
-        // Pilihan Ruangan: hanya tampil 4 terpopuler saja pada landing page
+        // Pilihan Ruangan: hanya tampil 4 terpopuler dari layanan yang ready (Private Office & Meeting Room fasilitas)
         $popularRooms = Room::with('media')
             ->where('status', 'available')
+            ->whereIn('category', ['private_office', 'meeting_room'])
             ->orderBy('is_featured', 'desc')
             ->orderBy('order_position', 'asc')
             ->take(4)
@@ -25,6 +26,7 @@ class HomeController extends Controller
         $featuredRooms = Room::with('media')
             ->where('is_featured', true)
             ->where('status', 'available')
+            ->whereIn('category', ['private_office', 'meeting_room'])
             ->take(4)
             ->get();
 
@@ -92,6 +94,7 @@ class HomeController extends Controller
         $relatedRooms = Room::with('media')
             ->where('id', '!=', $room->id)
             ->where('status', 'available')
+            ->whereIn('category', ['private_office', 'meeting_room'])
             ->take(3)
             ->get();
 
@@ -101,6 +104,7 @@ class HomeController extends Controller
     public function contact()
     {
         $rooms = Room::where('status', 'available')
+            ->whereIn('category', ['private_office', 'meeting_room'])
             ->orderBy('order_position', 'asc')
             ->get();
 
