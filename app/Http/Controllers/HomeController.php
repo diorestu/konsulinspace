@@ -124,7 +124,7 @@ class HomeController extends Controller
         $inquiry = Inquiry::create($validated);
 
         // Prepare WhatsApp link if user wants to follow up directly
-        $phoneTarget = '6281908797799';
+        $phoneTarget = config('services.whatsapp.number', '6285183440300');
         $serviceText = $inquiry->room ? $inquiry->room->name : ($inquiry->service_type ?? 'Layanan Umum');
         $waMessage = rawurlencode(
             "Halo Tim KonsulinSpace, saya telah mengisi formulir reservasi di website.\n\n" .

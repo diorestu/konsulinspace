@@ -107,7 +107,9 @@ class KonsulinSpaceTest extends TestCase
         $response->assertSee('Formulir Reservasi');
         $response->assertSee('Greenwich Business Park, Blok B1');
         $response->assertSee('Pagedangan');
-        $response->assertSee('+6281908797799');
+        $response->assertSee('085183440300');
+        $response->assertSee('https://wa.me/6285183440300');
+        $response->assertDontSee('81908797799');
         $response->assertSee('Admin K-Space');
         $response->assertDontSee('Sudirman');
         $response->assertDontSee('Jakarta');

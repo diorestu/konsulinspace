@@ -52,7 +52,7 @@
 
         <div class="pt-8">
             @php
-                $targetLink = $package->cta_link ?: ('https://wa.me/6281908797799?text=' . urlencode('Halo Admin K-Space, saya tertarik dengan paket ' . $package->name . ' (' . $package->formatted_price_monthly . ' ' . ($package->price_note ?: 'exclude PPn') . ').'));
+                $targetLink = $package->cta_link ?: ('https://wa.me/' . config('services.whatsapp.number', '6285183440300') . '?text=' . urlencode('Halo Admin K-Space, saya tertarik dengan paket ' . $package->name . ' (' . $package->formatted_price_monthly . ' ' . ($package->price_note ?: 'exclude PPn') . ').'));
                 $isWa = str_contains($targetLink, 'wa.me') || str_contains($targetLink, 'whatsapp.com');
             @endphp
             <a href="{{ $targetLink }}" 

@@ -200,7 +200,7 @@
                         $msg = rawurlencode($room->category === 'meeting_room' 
                             ? "Halo Admin K-Space, saya tertarik ingin menanyakan fasilitas Meeting Room '{$room->name}' di KonsulinSpace."
                             : "Halo Admin K-Space, saya tertarik ingin menyewa ruangan '{$room->name}' ({$room->formatted_price}). Mohon info ketersediaan.");
-                        $waDirect = "https://wa.me/6281908797799?text={$msg}";
+                        $waDirect = "https://wa.me/" . config('services.whatsapp.number', '6285183440300') . "?text={$msg}";
                     @endphp
                     <div class="pt-2 text-center border-t border-slate-100">
                         <a href="{{ $waDirect }}" target="_blank" rel="noopener noreferrer" data-track-cta="whatsapp" data-cta-label="room_detail_whatsapp_{{ $room->slug }}" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl border border-[#0353a4] text-[#0353a4] font-semibold text-xs hover:bg-[#edf4fc] transition">

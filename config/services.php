@@ -46,4 +46,9 @@ return [
         'domain_verification' => env('META_DOMAIN_VERIFICATION', 'ffbs9yjsgaa6aha53grk41b4j0y6eq'),
     ],
 
+    'whatsapp' => [
+        'number' => env('WHATSAPP_NUMBER', '6285183440300'),
+        'display' => env('WHATSAPP_DISPLAY', '085183440300'),
+    ],
+
 ];

@@ -456,7 +456,7 @@ class DatabaseSeeder extends Seeder
                 'cta_primary_text' => 'Paket Virtual Office',
                 'cta_primary_link' => '#virtual-office',
                 'cta_secondary_text' => 'Tanya Admin K-Space',
-                'cta_secondary_link' => 'https://wa.me/6281908797799?text=Halo%20Admin%20K-Space,%20saya%20tertarik%20dengan%20paket%20virtual%20office.',
+                'cta_secondary_link' => 'https://wa.me/6285183440300?text=Halo%20Admin%20K-Space,%20saya%20tertarik%20dengan%20paket%20virtual%20office.',
                 'slide_type' => 'with_text',
                 'order_position' => 2,
                 'status' => 'active',
