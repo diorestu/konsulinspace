@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\HeroSlide;
 use App\Models\Inquiry;
 use App\Models\Room;
+use App\Models\RoomMedia;
 use App\Models\VirtualOfficePackage;
 use Illuminate\Http\Request;
 
@@ -40,7 +41,40 @@ class HomeController extends Controller
         $virtualOfficePackages = VirtualOfficePackage::active()->get();
         $heroSlides = HeroSlide::active()->get();
 
-        return view('home', compact('popularRooms', 'rooms', 'featuredRooms', 'stats', 'virtualOfficePackages', 'heroSlides'));
+        $productHeroImages = $this->getRandomProductHeroImages();
+
+        if ($productHeroImages->isNotEmpty()) {
+            $heroSlides->each(function (HeroSlide $slide, int $index) use ($productHeroImages) {
+                $slide->setAttribute('random_product_image_url', $productHeroImages[$index % $productHeroImages->count()]);
+            });
+        }
+
+        $fallbackHeroImage = $productHeroImages->first()
+            ?? 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2100&q=80';
+
+        return view('home', compact('popularRooms', 'rooms', 'featuredRooms', 'stats', 'virtualOfficePackages', 'heroSlides', 'fallbackHeroImage'));
+    }
+
+    /**
+     * Retrieve shuffled image URLs from existing room product media in the database.
+     */
+    private function getRandomProductHeroImages()
+    {
+        $fetchImages = fn (?array $categories = null) => RoomMedia::where('file_type', 'image')
+            ->whereHas('room', function ($query) use ($categories) {
+                if ($categories !== null) {
+                    $query->whereIn('category', $categories);
+                }
+            })
+            ->get()
+            ->shuffle()
+            ->pluck('url')
+            ->unique()
+            ->values();
+
+        $images = $fetchImages(['private_office', 'meeting_room']);
+
+        return $images->isNotEmpty() ? $images : $fetchImages();
     }
 
     public function roomsCatalog(Request $request)

@@ -14,7 +14,7 @@
     <div class="relative w-full h-full">
         @forelse($heroSlides ?? [] as $index => $slide)
         <div class="carousel-slide absolute inset-0 transition-opacity duration-700 ease-in-out {{ $index === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none' }}" data-slide-index="{{ $index }}">
-            <img src="{{ $slide->image_url }}" alt="{{ $slide->title ?: 'Banner KonsulinSpace' }}" class="w-full h-full object-cover">
+            <img src="{{ $slide->random_product_image_url ?? $slide->image_url }}" alt="{{ $slide->title ?: 'Banner KonsulinSpace' }}" class="w-full h-full object-cover">
             
             @if($slide->slide_type === 'with_text')
             <div class="absolute inset-0 bg-gradient-to-r from-[#000814]/95 via-[#001845]/80 to-transparent"></div>
@@ -82,7 +82,7 @@
         @empty
         <!-- Fallback if empty -->
         <div class="carousel-slide absolute inset-0 opacity-100 z-10" data-slide-index="0">
-            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2100&q=80" alt="Ruang Kerja KonsulinSpace Greenwich BSD" class="w-full h-full object-cover">
+            <img src="{{ $fallbackHeroImage ?? 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2100&q=80' }}" alt="Ruang Kerja KonsulinSpace Greenwich BSD" class="w-full h-full object-cover">
             <div class="absolute inset-0 bg-gradient-to-r from-[#000814]/95 via-[#001845]/80 to-transparent"></div>
             <div class="absolute inset-0 flex items-center">
                 <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-12 py-10 text-white">

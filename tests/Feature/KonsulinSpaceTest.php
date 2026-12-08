@@ -623,6 +623,21 @@ class KonsulinSpaceTest extends TestCase
         $this->assertLessThan($posPenerbitanPt, $posPendirianSection);
     }
 
+    public function test_all_virtual_office_cards_use_uniform_pilih_paket_vo_cta_with_arrow_and_hover_animation()
+    {
+        $response = $this->get('/');
+        $response->assertStatus(200);
+
+        $content = $response->getContent();
+        $this->assertSame(5, substr_count($content, '<span>Pilih Paket VO</span>'));
+        $response->assertDontSee('Pilih VO Gold');
+        $response->assertDontSee('Pilih VO Platinum');
+        $response->assertDontSee('Pilih Paket CV + VO');
+        $response->assertDontSee('Pilih Paket PT + VO');
+        $response->assertSee('motion-safe:group-hover:translate-x-1', false);
+        $response->assertSee('d="M14 5l7 7m0 0l-7 7m7-7H3"', false);
+    }
+
     public function test_header_menu_contains_only_specified_items_and_no_faq()
     {
         $response = $this->get('/');
@@ -982,5 +997,97 @@ class KonsulinSpaceTest extends TestCase
         $deleteResponse->assertRedirect('/admin/articles');
         $this->assertDatabaseMissing('articles', ['id' => $article->id]);
         Storage::disk('public')->assertMissing($oldImage);
+    }
+
+    public function test_hero_background_uses_random_product_images_from_database()
+    {
+        RoomMedia::query()->delete();
+        Room::query()->delete();
+        HeroSlide::query()->delete();
+
+        $room = Room::create([
+            'name' => 'Private Office Hero Test',
+            'category' => 'private_office',
+            'price_monthly' => 5000000,
+            'status' => 'available',
+        ]);
+
+        RoomMedia::create([
+            'room_id' => $room->id,
+            'file_path' => 'https://example.com/product-hero-photo.jpg',
+            'file_name' => 'product-hero-photo.jpg',
+            'file_type' => 'image',
+            'is_primary' => true,
+            'order_position' => 0,
+        ]);
+
+        RoomMedia::create([
+            'room_id' => $room->id,
+            'file_path' => 'https://example.com/product-video.mp4',
+            'file_name' => 'product-video.mp4',
+            'file_type' => 'video',
+            'is_primary' => false,
+            'order_position' => 1,
+        ]);
+
+        HeroSlide::create([
+            'title' => 'Hero Slide Static',
+            'slide_type' => 'with_text',
+            'image_path' => 'https://example.com/static-hero-should-be-replaced.jpg',
+            'status' => 'active',
+            'order_position' => 1,
+        ]);
+
+        $response = $this->get('/');
+        $response->assertStatus(200);
+        $response->assertSee('https://example.com/product-hero-photo.jpg', false);
+        $response->assertDontSee('https://example.com/static-hero-should-be-replaced.jpg', false);
+        $response->assertDontSee('https://example.com/product-video.mp4', false);
+    }
+
+    public function test_hero_fallback_uses_product_image_when_no_hero_slides_exist()
+    {
+        RoomMedia::query()->delete();
+        Room::query()->delete();
+        HeroSlide::query()->delete();
+
+        $room = Room::create([
+            'name' => 'Meeting Room Hero Fallback',
+            'category' => 'meeting_room',
+            'price_hourly' => 200000,
+            'status' => 'available',
+        ]);
+
+        RoomMedia::create([
+            'room_id' => $room->id,
+            'file_path' => 'https://example.com/fallback-product-photo.jpg',
+            'file_name' => 'fallback-product-photo.jpg',
+            'file_type' => 'image',
+            'is_primary' => true,
+            'order_position' => 0,
+        ]);
+
+        $response = $this->get('/');
+        $response->assertStatus(200);
+        $response->assertSee('https://example.com/fallback-product-photo.jpg', false);
+    }
+
+    public function test_global_font_uses_geist_instead_of_outfit()
+    {
+        $publicResponse = $this->get('/');
+        $publicResponse->assertStatus(200);
+        $publicResponse->assertSee('family=Geist:', false);
+        $publicResponse->assertSee("font-family: 'Geist'", false);
+        $publicResponse->assertDontSee('Outfit');
+
+        $loginResponse = $this->get('/admin/login');
+        $loginResponse->assertStatus(200);
+        $loginResponse->assertSee('family=Geist:', false);
+        $loginResponse->assertDontSee('Outfit');
+
+        $adminResponse = $this->actingAs($this->admin)->get('/admin');
+        $adminResponse->assertStatus(200);
+        $adminResponse->assertSee('family=Geist:', false);
+        $adminResponse->assertDontSee('Outfit');
     }
 }
