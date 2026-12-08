@@ -12,10 +12,10 @@ class HomeController extends Controller
 {
     public function index(Request $request)
     {
-        // Pilihan Ruangan: hanya tampil 4 terpopuler dari layanan yang ready (Private Office & Meeting Room fasilitas)
+        // Pilihan Ruangan: tampil 4 terpopuler dari Private Office & Meeting Room (prioritaskan yang tersedia, namun tetap tampilkan unit terisi/tidak tersedia)
         $popularRooms = Room::with('media')
-            ->where('status', 'available')
             ->whereIn('category', ['private_office', 'meeting_room'])
+            ->orderByRaw("CASE WHEN status = 'available' THEN 0 ELSE 1 END")
             ->orderBy('is_featured', 'desc')
             ->orderBy('order_position', 'asc')
             ->take(4)
@@ -25,8 +25,8 @@ class HomeController extends Controller
 
         $featuredRooms = Room::with('media')
             ->where('is_featured', true)
-            ->where('status', 'available')
             ->whereIn('category', ['private_office', 'meeting_room'])
+            ->orderByRaw("CASE WHEN status = 'available' THEN 0 ELSE 1 END")
             ->take(4)
             ->get();
 
@@ -50,7 +50,7 @@ class HomeController extends Controller
         $allowedCategories = ['private_office', 'meeting_room'];
 
         $query = Room::with('media')
-            ->where('status', 'available')
+            ->orderByRaw("CASE WHEN status = 'available' THEN 0 ELSE 1 END")
             ->orderBy('is_featured', 'desc')
             ->orderBy('order_position', 'asc');
 
@@ -93,8 +93,8 @@ class HomeController extends Controller
         
         $relatedRooms = Room::with('media')
             ->where('id', '!=', $room->id)
-            ->where('status', 'available')
             ->whereIn('category', ['private_office', 'meeting_room'])
+            ->orderByRaw("CASE WHEN status = 'available' THEN 0 ELSE 1 END")
             ->take(3)
             ->get();
 
@@ -103,8 +103,8 @@ class HomeController extends Controller
 
     public function contact()
     {
-        $rooms = Room::where('status', 'available')
-            ->whereIn('category', ['private_office', 'meeting_room'])
+        $rooms = Room::whereIn('category', ['private_office', 'meeting_room'])
+            ->orderByRaw("CASE WHEN status = 'available' THEN 0 ELSE 1 END")
             ->orderBy('order_position', 'asc')
             ->get();
 

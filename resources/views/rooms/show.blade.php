@@ -26,7 +26,14 @@
 
             <!-- Title & Room Info -->
             <div>
-                <p class="text-xs font-semibold uppercase tracking-wider text-[#0353a4] mb-1.5">{{ $room->category_label }}</p>
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-[#0353a4]">{{ $room->category_label }}</p>
+                    @if($room->status !== 'available')
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-600 text-white">
+                        Tidak Tersedia
+                    </span>
+                    @endif
+                </div>
                 <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">{{ $room->name }}</h1>
                 <p class="text-xs sm:text-sm text-slate-500 mt-1 flex items-center gap-1.5">
                     <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
@@ -125,6 +132,13 @@
 
                 <!-- Pricing / Facility Card -->
                 <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-lg space-y-6">
+                    @if($room->status !== 'available')
+                    <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
+                        <span class="font-bold block">Status: Tidak Tersedia</span>
+                        <span class="block mt-0.5 text-rose-600">Unit ruangan ini sedang terisi / tidak tersedia saat ini. Anda dapat menghubungi Admin untuk daftar tunggu atau opsi unit lainnya.</span>
+                    </div>
+                    @endif
+
                     @if($room->category === 'meeting_room')
                     <div class="border-b border-slate-100 pb-4">
                         <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Skema Fasilitas</span>

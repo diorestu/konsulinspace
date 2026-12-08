@@ -690,6 +690,34 @@ class KonsulinSpaceTest extends TestCase
         }
     }
 
+    public function test_home_page_displays_unavailable_office_cards_instead_of_empty_message()
+    {
+        Room::create([
+            'name' => 'Private Office Suite 301',
+            'category' => 'private_office',
+            'capacity' => '6 Orang',
+            'price_monthly' => 8500000,
+            'status' => 'booked',
+            'order_position' => 1,
+        ]);
+
+        Room::create([
+            'name' => 'Private Office Suite 302',
+            'category' => 'private_office',
+            'capacity' => '8 Orang',
+            'price_monthly' => 10500000,
+            'status' => 'maintenance',
+            'order_position' => 2,
+        ]);
+
+        $response = $this->get('/');
+        $response->assertStatus(200);
+        $response->assertSee('Private Office Suite 301');
+        $response->assertSee('Private Office Suite 302');
+        $response->assertSee('Tidak Tersedia');
+        $response->assertDontSee('Belum ada ruangan yang ditampilkan.');
+    }
+
     public function test_dedicated_rooms_catalog_page_loads_and_filters()
     {
         $cowork = Room::create([
