@@ -18,9 +18,8 @@
             </div>
         </div>
 
-        <div class="mt-6 mb-6 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-wrap items-baseline gap-2">
+        <div class="mt-6 mb-6 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-wrap items-baseline gap-2.5">
             <span class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">{{ $package->formatted_price_monthly }}</span>
-            <span class="text-sm font-medium text-slate-500">/ {{ $package->billing_period ?: 'tahun' }}</span>
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border {{ $isIncludePpn ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200' }}">
                 {{ $priceNote }}
             </span>

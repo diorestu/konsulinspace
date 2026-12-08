@@ -533,7 +533,7 @@ class KonsulinSpaceTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Rp 2.600.000');
         $response->assertSee('exclude PPn');
-        $response->assertSee('/ tahun');
+        $response->assertDontSee('/ tahun');
         $response->assertSee('Meeting Room Facility 4 hours/month');
         $response->assertSee('PT. Address & Mail');
         $response->assertDontSee('Surat Keterangan Domisili Gedung (SKDU)');
