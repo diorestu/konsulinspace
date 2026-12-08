@@ -365,73 +365,9 @@ class DatabaseSeeder extends Seeder
 
         // 4. Create Virtual Office Packages
         VirtualOfficePackage::query()->delete();
-        VirtualOfficePackage::create([
-            'name' => 'Virtual Office',
-            'slug' => 'virtual-office',
-            'tagline' => 'Alamat domisili komersial resmi untuk legalitas perusahaan & pendirian PT/CV Anda di BSD City.',
-            'price_monthly' => 2600000,
-            'price_yearly' => 2600000,
-            'price_note' => 'exclude PPn',
-            'billing_period' => 'tahun',
-            'features' => [
-                'Meeting Room Facility 4 hours/month',
-                'PT. Address & Mail',
-                'Layanan Resepsionis & Penerimaan Tamu Profesional',
-                'Zonasi Perkantoran Komersial untuk Pengurusan PKP',
-            ],
-            'is_popular' => false,
-            'status' => 'active',
-            'order_position' => 1,
-            'cta_text' => 'Pilih Paket Virtual Office',
-        ]);
-
-        VirtualOfficePackage::create([
-            'name' => 'Penerbitan CV + VO',
-            'slug' => 'penerbitan-cv-vo',
-            'tagline' => 'Paket pendirian legalitas CV resmi Kemenkumham & alamat domisili Virtual Office 1 tahun di BSD.',
-            'price_monthly' => 4900000,
-            'price_yearly' => 4900000,
-            'price_note' => 'exclude PPn',
-            'billing_period' => 'tahun',
-            'features' => [
-                'Akta Notaris & SK Kemenkumham Pendirian CV',
-                'NIB (Nomor Induk Berusaha) & OSS RBA',
-                'NPWP Badan Usaha & SKT Pajak',
-                'Virtual Office 1 Tahun di BSD City',
-                'Meeting Room Facility 4 hours/month',
-                'PT. Address & Mail',
-                'Layanan Resepsionis & Tamu Profesional',
-                'Zonasi Perkantoran Komersial untuk Pengurusan PKP',
-            ],
-            'is_popular' => false,
-            'status' => 'active',
-            'order_position' => 2,
-            'cta_text' => 'Pilih Paket CV + VO',
-        ]);
-
-        VirtualOfficePackage::create([
-            'name' => 'Penerbitan PT + VO',
-            'slug' => 'penerbitan-pt-vo',
-            'tagline' => 'Solusi terlengkap pendirian PT resmi Kemenkumham & alamat domisili Virtual Office 1 tahun di BSD.',
-            'price_monthly' => 6900000,
-            'price_yearly' => 6900000,
-            'price_note' => 'exclude PPn',
-            'billing_period' => 'tahun',
-            'features' => [
-                'Akta Notaris & SK Kemenkumham Pendirian PT',
-                'NIB (Nomor Induk Berusaha) & OSS RBA',
-                'NPWP Badan Usaha & SKT Pajak',
-                'Virtual Office 1 Tahun di BSD City',
-                'Meeting Room Facility 4 hours/month',
-                'PT. Address & Mail',
-                'Layanan Resepsionis & Tamu Profesional',
-                'Zonasi Perkantoran Komersial untuk Pengurusan PKP',
-            ],
-            'is_popular' => true,
-            'status' => 'active',
-            'order_position' => 3,
-            'cta_text' => 'Pilih Paket PT + VO',
-        ]);
+        foreach (self::defaultVirtualOfficePackagesData() as $pkgData) {
+            VirtualOfficePackage::create($pkgData);
+        }
 
         // 5. Create Default Hero Carousel Slides
         $heroSlidesData = [
@@ -503,6 +439,123 @@ class DatabaseSeeder extends Seeder
                 $articleData
             );
         }
+    }
+
+    /**
+     * Default Virtual Office packages (VO tiers + Paket Pendirian).
+     */
+    public static function defaultVirtualOfficePackagesData(): array
+    {
+        return [
+            [
+                'name' => 'Virtual Office',
+                'slug' => 'virtual-office',
+                'tagline' => 'Alamat domisili komersial resmi untuk legalitas perusahaan & pendirian PT/CV Anda di BSD City.',
+                'price_monthly' => 2600000,
+                'price_yearly' => 2600000,
+                'price_note' => 'exclude PPn',
+                'billing_period' => 'tahun',
+                'features' => [
+                    'Meeting Room Facility 4 hours/month',
+                    'PT. Address & Mail',
+                    'Layanan Resepsionis & Penerimaan Tamu Profesional',
+                    'Zonasi Perkantoran Komersial untuk Pengurusan PKP',
+                ],
+                'is_popular' => false,
+                'status' => 'active',
+                'order_position' => 1,
+                'cta_text' => 'Pilih Paket Virtual Office',
+            ],
+            [
+                'name' => 'VO Gold',
+                'slug' => 'vo-gold',
+                'tagline' => 'Paket Virtual Office bernilai terbaik sudah termasuk PPN dengan kuota meeting room lebih luas.',
+                'price_monthly' => 4500000,
+                'price_yearly' => 4500000,
+                'price_note' => 'inc PPN',
+                'billing_period' => 'tahun',
+                'features' => [
+                    'Meeting Room Facility 8 hours/month',
+                    'PT. Address & Mail',
+                    'Layanan Resepsionis & Penerimaan Tamu Profesional',
+                    'Zonasi Perkantoran Komersial untuk Pengurusan PKP',
+                    'Dedicated Telephone & Call Handling',
+                    'Prioritas Reservasi Ruang Rapat',
+                ],
+                'is_popular' => true,
+                'status' => 'active',
+                'order_position' => 2,
+                'cta_text' => 'Pilih VO Gold',
+            ],
+            [
+                'name' => 'VO Platinum',
+                'slug' => 'vo-platinum',
+                'tagline' => 'Paket Virtual Office premium all-in termasuk PPN, kuota meeting 12 jam, dan signage perusahaan.',
+                'price_monthly' => 5000000,
+                'price_yearly' => 5000000,
+                'price_note' => 'inc PPN',
+                'billing_period' => 'tahun',
+                'features' => [
+                    'Meeting Room Facility 12 hours/month',
+                    'PT. Address & Mail',
+                    'Layanan Resepsionis & Penerimaan Tamu Profesional',
+                    'Zonasi Perkantoran Komersial untuk Pengurusan PKP',
+                    'Dedicated Telephone Number & Call Forwarding',
+                    'Signage Nama Perusahaan di Area Lobby',
+                    'Free Flow Kopi & Teh Saat Berkunjung',
+                ],
+                'is_popular' => false,
+                'status' => 'active',
+                'order_position' => 3,
+                'cta_text' => 'Pilih VO Platinum',
+            ],
+            [
+                'name' => 'Penerbitan CV + VO',
+                'slug' => 'penerbitan-cv-vo',
+                'tagline' => 'Paket pendirian legalitas CV resmi Kemenkumham & alamat domisili Virtual Office 1 tahun di BSD.',
+                'price_monthly' => 4900000,
+                'price_yearly' => 4900000,
+                'price_note' => 'exclude PPn',
+                'billing_period' => 'tahun',
+                'features' => [
+                    'Akta Notaris & SK Kemenkumham Pendirian CV',
+                    'NIB (Nomor Induk Berusaha) & OSS RBA',
+                    'NPWP Badan Usaha & SKT Pajak',
+                    'Virtual Office 1 Tahun di BSD City',
+                    'Meeting Room Facility 4 hours/month',
+                    'PT. Address & Mail',
+                    'Layanan Resepsionis & Tamu Profesional',
+                    'Zonasi Perkantoran Komersial untuk Pengurusan PKP',
+                ],
+                'is_popular' => false,
+                'status' => 'active',
+                'order_position' => 4,
+                'cta_text' => 'Pilih Paket CV + VO',
+            ],
+            [
+                'name' => 'Penerbitan PT + VO',
+                'slug' => 'penerbitan-pt-vo',
+                'tagline' => 'Solusi terlengkap pendirian PT resmi Kemenkumham & alamat domisili Virtual Office 1 tahun di BSD.',
+                'price_monthly' => 6900000,
+                'price_yearly' => 6900000,
+                'price_note' => 'exclude PPn',
+                'billing_period' => 'tahun',
+                'features' => [
+                    'Akta Notaris & SK Kemenkumham Pendirian PT',
+                    'NIB (Nomor Induk Berusaha) & OSS RBA',
+                    'NPWP Badan Usaha & SKT Pajak',
+                    'Virtual Office 1 Tahun di BSD City',
+                    'Meeting Room Facility 4 hours/month',
+                    'PT. Address & Mail',
+                    'Layanan Resepsionis & Tamu Profesional',
+                    'Zonasi Perkantoran Komersial untuk Pengurusan PKP',
+                ],
+                'is_popular' => true,
+                'status' => 'active',
+                'order_position' => 5,
+                'cta_text' => 'Pilih Paket PT + VO',
+            ],
+        ];
     }
 
     /**

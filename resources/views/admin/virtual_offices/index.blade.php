@@ -91,8 +91,12 @@
 
                         <!-- Note -->
                         <td class="py-4 px-4">
-                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
-                                {{ $package->price_note ?: 'exclude PPn' }}
+                            @php
+                                $note = $package->price_note ?: 'exclude PPn';
+                                $isInc = str_contains(strtolower($note), 'inc');
+                            @endphp
+                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold border {{ $isInc ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200' }}">
+                                {{ $note }}
                             </span>
                         </td>
 

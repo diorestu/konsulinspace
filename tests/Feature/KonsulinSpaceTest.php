@@ -588,6 +588,41 @@ class KonsulinSpaceTest extends TestCase
         $response->assertSee('Akta Notaris & SK Kemenkumham Pendirian PT');
     }
 
+    public function test_vo_gold_and_platinum_appear_above_paket_pendirian()
+    {
+        $response = $this->get('/');
+        $response->assertStatus(200);
+
+        $content = $response->getContent();
+        $response->assertSee('Virtual Office');
+        $response->assertSee('VO Gold');
+        $response->assertSee('Rp 4.500.000');
+        $response->assertSee('VO Platinum');
+        $response->assertSee('Rp 5.000.000');
+        $response->assertSee('inc PPN');
+        $response->assertSee('Paket Pendirian Perusahaan + Virtual Office');
+        $response->assertSee('Penerbitan CV + VO');
+        $response->assertSee('Penerbitan PT + VO');
+
+        // Paket pendirian must be placed below VO Gold and VO Platinum
+        $posVoGold = strpos($content, 'VO Gold');
+        $posVoPlatinum = strpos($content, 'VO Platinum');
+        $posPendirianSection = strpos($content, 'Paket Pendirian Perusahaan + Virtual Office');
+        $posPenerbitanCv = strpos($content, 'Penerbitan CV + VO');
+        $posPenerbitanPt = strpos($content, 'Penerbitan PT + VO');
+
+        $this->assertNotFalse($posVoGold);
+        $this->assertNotFalse($posVoPlatinum);
+        $this->assertNotFalse($posPendirianSection);
+        $this->assertNotFalse($posPenerbitanCv);
+        $this->assertNotFalse($posPenerbitanPt);
+
+        $this->assertLessThan($posPendirianSection, $posVoGold);
+        $this->assertLessThan($posPendirianSection, $posVoPlatinum);
+        $this->assertLessThan($posPenerbitanCv, $posPendirianSection);
+        $this->assertLessThan($posPenerbitanPt, $posPendirianSection);
+    }
+
     public function test_header_menu_contains_only_specified_items_and_no_faq()
     {
         $response = $this->get('/');
