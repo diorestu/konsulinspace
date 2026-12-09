@@ -624,17 +624,23 @@ class KonsulinSpaceTest extends TestCase
         $this->assertLessThan($posPenerbitanPt, $posPendirianSection);
     }
 
-    public function test_all_virtual_office_cards_use_uniform_pilih_paket_vo_cta_with_arrow_and_hover_animation()
+    public function test_all_virtual_office_cards_use_cta_text_and_link_from_database_with_arrow_and_hover_animation()
     {
+        $goldPackage = VirtualOfficePackage::where('slug', 'vo-gold')->firstOrFail();
+        $goldPackage->update([
+            'cta_text' => 'Daftar VO Gold Sekarang',
+            'cta_link' => 'https://example.com/order-vo-gold',
+        ]);
+
         $response = $this->get('/');
         $response->assertStatus(200);
 
-        $content = $response->getContent();
-        $this->assertSame(5, substr_count($content, '<span>Pilih Paket VO</span>'));
-        $response->assertDontSee('Pilih VO Gold');
-        $response->assertDontSee('Pilih VO Platinum');
-        $response->assertDontSee('Pilih Paket CV + VO');
-        $response->assertDontSee('Pilih Paket PT + VO');
+        $response->assertSee('<span>Pilih Paket Virtual Office</span>', false);
+        $response->assertSee('<span>Daftar VO Gold Sekarang</span>', false);
+        $response->assertSee('href="https://example.com/order-vo-gold"', false);
+        $response->assertSee('<span>Pilih VO Platinum</span>', false);
+        $response->assertSee('<span>Pilih Paket CV + VO</span>', false);
+        $response->assertSee('<span>Pilih Paket PT + VO</span>', false);
         $response->assertSee('motion-safe:group-hover:translate-x-1', false);
         $response->assertSee('d="M14 5l7 7m0 0l-7 7m7-7H3"', false);
     }
@@ -1338,7 +1344,7 @@ class KonsulinSpaceTest extends TestCase
         $updateResponse = $this->actingAs($this->admin)->put('/admin/popup', [
             'status' => 'active',
             'title' => 'Promo Rich Text',
-            'description' => '<p class="ql-align-center"><strong style="color: rgb(3, 83, 164);">Diskon 20%</strong> <em onclick="alert(1)">khusus bulan ini</em><script>alert(1)</script></p><ul><li>Gratis 2 bulan</li></ul>',
+            'description' => '<p class="ql-align-center"><span class="ql-badge-blue arbitrary-class">PROMO TERBATAS</span> <strong style="color: rgb(3, 83, 164);">Diskon 20%</strong> <em onclick="alert(1)">khusus bulan ini</em><script>alert(1)</script></p><ul><li>Gratis 2 bulan</li></ul>',
             'link_url' => '#virtual-office',
             'cta_text' => 'Ambil Promo',
         ]);
@@ -1350,13 +1356,16 @@ class KonsulinSpaceTest extends TestCase
         $this->assertNotNull($popup);
         $this->assertStringNotContainsString('<script>', $popup->description);
         $this->assertStringNotContainsString('onclick', $popup->description);
+        $this->assertStringNotContainsString('arbitrary-class', $popup->description);
         $this->assertStringContainsString('class="ql-align-center"', $popup->description);
+        $this->assertStringContainsString('class="ql-badge-blue"', $popup->description);
         $this->assertStringContainsString('style="color: rgb(3, 83, 164)"', $popup->description);
         $this->assertStringContainsString('<ul><li>Gratis 2 bulan</li></ul>', $popup->description);
 
         $homeResponse = $this->get('/');
         $homeResponse->assertStatus(200);
         $homeResponse->assertSee('popup-rich-content', false);
+        $homeResponse->assertSee('<span class="ql-badge-blue">PROMO TERBATAS</span>', false);
         $homeResponse->assertSee('<strong style="color: rgb(3, 83, 164)">Diskon 20%</strong>', false);
         $homeResponse->assertSee('<ul><li>Gratis 2 bulan</li></ul>', false);
         $homeResponse->assertDontSee('<script>alert(1)</script>', false);

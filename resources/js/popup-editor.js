@@ -1,5 +1,12 @@
-import Quill from 'quill';
+import Quill, { Parchment } from 'quill';
 import 'quill/dist/quill.snow.css';
+
+const PopupBadgeClass = new Parchment.ClassAttributor('popup-badge', 'ql-badge', {
+    scope: Parchment.Scope.INLINE,
+    whitelist: ['blue', 'emerald', 'amber', 'rose', 'dark'],
+});
+
+Quill.register('formats/popup-badge', PopupBadgeClass, true);
 
 document.addEventListener('DOMContentLoaded', () => {
     const editorEl = document.getElementById('popupDescriptionEditor');
@@ -16,6 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 [{ header: [2, 3, false] }, { size: ['small', false, 'large', 'huge'] }],
                 ['bold', 'italic', 'underline', 'strike'],
                 [{ color: [] }, { background: [] }],
+                [{ 'popup-badge': [false, 'blue', 'emerald', 'amber', 'rose', 'dark'] }],
                 [{ align: [] }],
                 [{ list: 'ordered' }, { list: 'bullet' }],
                 ['link', 'clean'],

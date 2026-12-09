@@ -374,4 +374,156 @@ dialog#landingPopupDialog[open]:not([data-closing])::backdrop {
     color: #94a3b8;
 }
 
+/* Inline Badge UI format (Popup frontend & Quill editor) */
+.popup-rich-content [class*="ql-badge-"],
+.popup-quill-wrapper .ql-editor [class*="ql-badge-"] {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    border-radius: 0;
+    border: 1px solid transparent;
+    vertical-align: baseline;
+}
+
+.popup-rich-content .ql-badge-blue,
+.popup-quill-wrapper .ql-editor .ql-badge-blue {
+    background-color: #edf4fc;
+    color: #0353a4;
+    border-color: #b0d0f4;
+}
+
+.popup-rich-content .ql-badge-emerald,
+.popup-quill-wrapper .ql-editor .ql-badge-emerald {
+    background-color: #ecfdf5;
+    color: #047857;
+    border-color: #a7f3d0;
+}
+
+.popup-rich-content .ql-badge-amber,
+.popup-quill-wrapper .ql-editor .ql-badge-amber {
+    background-color: #fffbeb;
+    color: #b45309;
+    border-color: #fde68a;
+}
+
+.popup-rich-content .ql-badge-rose,
+.popup-quill-wrapper .ql-editor .ql-badge-rose {
+    background-color: #fff1f2;
+    color: #be123c;
+    border-color: #fecdd3;
+}
+
+.popup-rich-content .ql-badge-dark,
+.popup-quill-wrapper .ql-editor .ql-badge-dark {
+    background-color: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+}
+
+/* Quill Snow toolbar picker labels for Badge UI */
+.popup-quill-wrapper .ql-snow .ql-picker.ql-popup-badge {
+    width: 112px;
+}
+
+.popup-quill-wrapper .ql-snow .ql-picker.ql-popup-badge .ql-picker-label::before {
+    content: 'Badge UI';
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.popup-quill-wrapper .ql-snow .ql-picker.ql-popup-badge .ql-picker-label[data-value="blue"]::before {
+    content: 'Badge Biru';
+    color: #0353a4;
+}
+
+.popup-quill-wrapper .ql-snow .ql-picker.ql-popup-badge .ql-picker-label[data-value="emerald"]::before {
+    content: 'Badge Hijau';
+    color: #047857;
+}
+
+.popup-quill-wrapper .ql-snow .ql-picker.ql-popup-badge .ql-picker-label[data-value="amber"]::before {
+    content: 'Badge Kuning';
+    color: #b45309;
+}
+
+.popup-quill-wrapper .ql-snow .ql-picker.ql-popup-badge .ql-picker-label[data-value="rose"]::before {
+    content: 'Badge Merah';
+    color: #be123c;
+}
+
+.popup-quill-wrapper .ql-snow .ql-picker.ql-popup-badge .ql-picker-label[data-value="dark"]::before {
+    content: 'Badge Gelap';
+    color: #0f172a;
+}
+
+.popup-quill-wrapper .ql-snow .ql-picker.ql-popup-badge .ql-picker-options {
+    min-width: 132px;
+    padding: 6px;
+}
+
+.popup-quill-wrapper .ql-snow .ql-picker.ql-popup-badge .ql-picker-item::before {
+    content: 'Tanpa Badge';
+    font-size: 12px;
+    font-weight: 500;
+    color: #475569;
+}
+
+.popup-quill-wrapper .ql-snow .ql-picker.ql-popup-badge .ql-picker-item[data-value="blue"]::before {
+    content: 'Badge Biru';
+    display: inline-block;
+    padding: 1px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    background-color: #edf4fc;
+    color: #0353a4;
+    border: 1px solid #b0d0f4;
+}
+
+.popup-quill-wrapper .ql-snow .ql-picker.ql-popup-badge .ql-picker-item[data-value="emerald"]::before {
+    content: 'Badge Hijau';
+    display: inline-block;
+    padding: 1px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    background-color: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+
+.popup-quill-wrapper .ql-snow .ql-picker.ql-popup-badge .ql-picker-item[data-value="amber"]::before {
+    content: 'Badge Kuning';
+    display: inline-block;
+    padding: 1px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    background-color: #fffbeb;
+    color: #b45309;
+    border: 1px solid #fde68a;
+}
+
+.popup-quill-wrapper .ql-snow .ql-picker.ql-popup-badge .ql-picker-item[data-value="rose"]::before {
+    content: 'Badge Merah';
+    display: inline-block;
+    padding: 1px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    background-color: #fff1f2;
+    color: #be123c;
+    border: 1px solid #fecdd3;
+}
+
+.popup-quill-wrapper .ql-snow .ql-picker.ql-popup-badge .ql-picker-item[data-value="dark"]::before {
+    content: 'Badge Gelap';
+    display: inline-block;
+    padding: 1px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    background-color: #0f172a;
+    color: #ffffff;
+    border: 1px solid #0f172a;
+}
+
 

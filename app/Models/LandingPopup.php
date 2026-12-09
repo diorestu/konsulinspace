@@ -180,7 +180,7 @@ class LandingPopup extends Model
         if ($source->hasAttribute('class')) {
             $classes = preg_split('/\s+/', trim($source->getAttribute('class'))) ?: [];
             $safeClasses = array_values(array_filter($classes, function ($cls) {
-                return (bool) preg_match('/^ql-(align-(left|center|right|justify)|size-(small|large|huge)|indent-[1-8])$/', $cls);
+                return (bool) preg_match('/^ql-(align-(left|center|right|justify)|size-(small|large|huge)|indent-[1-8]|badge-(blue|emerald|amber|rose|dark))$/', $cls);
             }));
             if (!empty($safeClasses)) {
                 $target->setAttribute('class', implode(' ', $safeClasses));

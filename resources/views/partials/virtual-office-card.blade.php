@@ -56,13 +56,20 @@
 
     <div class="pt-8">
         @php
-            $targetLink = $package->cta_link ?: ('https://wa.me/' . config('services.whatsapp.number', '6285183440300') . '?text=' . urlencode('Halo Admin K-Space, saya tertarik dengan paket ' . $package->name . ' (' . $package->formatted_price_monthly . ' ' . $priceNote . ').'));
-            $isWa = str_contains($targetLink, 'wa.me') || str_contains($targetLink, 'whatsapp.com');
+            $rawCtaLink = trim((string) ($package->cta_link ?? ''));
+            $isSafeCtaLink = $rawCtaLink !== '' && preg_match('/^(https?:\/\/|\/|#|tel:|mailto:)/i', $rawCtaLink);
+            $targetLink = $isSafeCtaLink
+                ? $rawCtaLink
+                : ('https://wa.me/' . config('services.whatsapp.number', '6285183440300') . '?text=' . urlencode('Halo Admin K-Space, saya tertarik dengan paket ' . $package->name . ' (' . $package->formatted_price_monthly . ' ' . $priceNote . ').'));
+            $isExternal = str_starts_with(strtolower($targetLink), 'http://') || str_starts_with(strtolower($targetLink), 'https://');
+            $isWa = str_contains(strtolower($targetLink), 'wa.me') || str_contains(strtolower($targetLink), 'whatsapp.com');
+            $ctaLabelText = trim((string) ($package->cta_text ?? '')) !== '' ? trim((string) $package->cta_text) : 'Pilih Paket VO';
         @endphp
         <a href="{{ $targetLink }}" 
-           @if($isWa) target="_blank" rel="noopener noreferrer" data-track-cta="whatsapp" data-cta-label="virtual_office_{{ $package->slug }}" @endif 
+           @if($isExternal) target="_blank" rel="noopener noreferrer" @endif
+           @if($isWa) data-track-cta="whatsapp" data-cta-label="virtual_office_{{ $package->slug }}" @endif 
            class="group w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl font-bold text-sm text-center bg-[#0353a4] hover:bg-[#023e7d] text-white shadow-md shadow-[#0353a4]/20 hover:shadow-lg hover:shadow-[#0353a4]/30 transition-all duration-200 ease-out motion-safe:hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0353a4]">
-            <span>Pilih Paket VO</span>
+            <span>{{ $ctaLabelText }}</span>
             <svg class="w-4 h-4 shrink-0 transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
             </svg>

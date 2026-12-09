@@ -127,7 +127,7 @@
                         <div id="popupDescriptionEditor"></div>
                     </div>
                     <textarea name="description" id="description" class="hidden" aria-hidden="true">{{ old('description', $popup->description) }}</textarea>
-                    <p class="text-[11px] text-slate-400 mt-1.5">Atur gaya teks (tebal, miring, warna teks, sorotan warna, perataan, ukuran, atau daftar poin) langsung pada editor.</p>
+                    <p class="text-[11px] text-slate-400 mt-1.5">Atur gaya teks (tebal, miring, warna teks, sorotan warna, <strong>Badge UI</strong>, perataan, ukuran, atau daftar poin) langsung pada editor.</p>
                     @error('description')
                     <p class="text-xs text-rose-600 mt-1.5">{{ $message }}</p>
                     @enderror
