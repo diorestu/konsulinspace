@@ -60,7 +60,7 @@
                 @endif
             </div>
 
-            <div id="popupImagePreviewContainer" class="w-full max-w-xs aspect-square rounded-none overflow-hidden bg-slate-100 border border-slate-200 shadow-xs {{ $popup->image_url ? '' : 'hidden' }}">
+            <div id="popupImagePreviewContainer" class="w-full max-w-md aspect-[4/2] rounded-none overflow-hidden bg-slate-100 border border-slate-200 shadow-xs {{ $popup->image_url ? '' : 'hidden' }}">
                 <img id="popupImagePreview" src="{{ $popup->image_url ?? '' }}" alt="{{ $popup->title ?: 'Preview Popup' }}" class="w-full h-full object-cover rounded-none">
             </div>
 
@@ -70,7 +70,7 @@
                         Upload File Gambar Baru
                     </label>
                     <input type="file" name="image_file" id="image_file" accept="image/jpeg,image/png,image/webp,image/gif,image/*" class="w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#edf4fc] file:text-[#0353a4] hover:file:bg-[#d6e6f9] file:cursor-pointer border border-slate-200 rounded-xl p-2">
-                    <p id="imageFileHint" class="text-[11px] text-slate-400 mt-1">Format: JPG, PNG, WebP, GIF (rasio ideal 1:1, otomatis dikompres jika &gt; 1,5 MB).</p>
+                    <p id="imageFileHint" class="text-[11px] text-slate-400 mt-1">Format: JPG, PNG, WebP, GIF (rasio ideal 4:2, otomatis dikompres jika &gt; 1,5 MB).</p>
                     @error('image_file')
                     <p class="text-xs text-rose-600 mt-1.5">{{ $message }}</p>
                     @enderror
@@ -118,12 +118,16 @@
                     @enderror
                 </div>
 
-                <!-- Description -->
+                <!-- Description (Rich Text Editor) -->
                 <div class="sm:col-span-2">
-                    <label for="description" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                    <label for="popupDescriptionEditor" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
                         Deskripsi / Isi Pesan Popup (Opsional)
                     </label>
-                    <textarea name="description" id="description" rows="3" placeholder="Tulis pesan promo atau pengumuman singkat untuk pengunjung landing page..." class="w-full p-4 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#0353a4] focus:border-[#0353a4] outline-none">{{ old('description', $popup->description) }}</textarea>
+                    <div class="popup-quill-wrapper">
+                        <div id="popupDescriptionEditor"></div>
+                    </div>
+                    <textarea name="description" id="description" class="hidden" aria-hidden="true">{{ old('description', $popup->description) }}</textarea>
+                    <p class="text-[11px] text-slate-400 mt-1.5">Atur gaya teks (tebal, miring, warna teks, sorotan warna, perataan, ukuran, atau daftar poin) langsung pada editor.</p>
                     @error('description')
                     <p class="text-xs text-rose-600 mt-1.5">{{ $message }}</p>
                     @enderror
@@ -164,6 +168,7 @@
 </form>
 
 @push('scripts')
+@vite(['resources/js/popup-editor.js'])
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const form = document.getElementById('landingPopupForm');
@@ -260,7 +265,7 @@
                 })
                 .catch(() => {
                     if (hintEl) {
-                        hintEl.textContent = 'Format: JPG, PNG, WebP, GIF (rasio ideal 1:1, otomatis dikompres jika > 1,5 MB).';
+                        hintEl.textContent = 'Format: JPG, PNG, WebP, GIF (rasio ideal 4:2, otomatis dikompres jika > 1,5 MB).';
                     }
                 })
                 .finally(() => {

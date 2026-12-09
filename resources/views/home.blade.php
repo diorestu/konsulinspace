@@ -355,11 +355,12 @@
     $isPopupExternal = $landingPopup->is_external_link;
     $hasTextContent = !empty(trim((string) $landingPopup->badge_text))
         || !empty(trim((string) $landingPopup->title))
-        || !empty(trim((string) $landingPopup->description))
+        || $landingPopup->has_description
         || (!empty(trim((string) $landingPopup->cta_text)) && $popupLink);
 @endphp
 <dialog id="landingPopupDialog"
         closedby="any"
+        data-lenis-prevent
         @if($landingPopup->title) aria-labelledby="landingPopupTitle" @else aria-label="Informasi Promo KonsulinSpace" @endif
         class="w-[calc(100%-2rem)] max-w-lg max-h-[90vh] overflow-y-auto p-0 rounded-none bg-white text-slate-800 shadow-2xl border border-slate-200/80 m-auto">
     <div class="relative rounded-none">
@@ -384,7 +385,7 @@
         @endif
 
             @if($landingPopup->image_url)
-            <div class="relative w-full aspect-square rounded-none bg-slate-100 overflow-hidden">
+            <div class="relative w-full aspect-[4/2] rounded-none bg-slate-100 overflow-hidden">
                 <img src="{{ $landingPopup->image_url }}"
                      alt="{{ $landingPopup->title ?: 'Promo KonsulinSpace' }}"
                      class="w-full h-full object-cover rounded-none {{ $popupLink ? 'transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.02]' : '' }}">
@@ -392,7 +393,7 @@
             @endif
 
             @if($hasTextContent)
-            <div class="p-6 sm:p-7 space-y-3 rounded-none">
+            <div class="p-5 sm:p-6 space-y-2.5 rounded-none">
                 @if($landingPopup->badge_text)
                 <span class="inline-block px-3 py-1 rounded-none text-[11px] font-bold uppercase tracking-wider bg-[#edf4fc] text-[#0353a4]">
                     {{ $landingPopup->badge_text }}
@@ -405,10 +406,10 @@
                 </h1>
                 @endif
 
-                @if($landingPopup->description)
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    {{ $landingPopup->description }}
-                </p>
+                @if($landingPopup->has_description)
+                <div class="popup-rich-content text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {!! $landingPopup->renderDescription((bool) $popupLink) !!}
+                </div>
                 @endif
 
                 @if($popupLink && !empty(trim((string) $landingPopup->cta_text)))

@@ -1272,7 +1272,7 @@ class KonsulinSpaceTest extends TestCase
         $homeDisabled->assertDontSee('id="landingPopupDialog"', false);
     }
 
-    public function test_landing_page_popup_uses_square_image_and_zero_border_radius()
+    public function test_landing_page_popup_uses_4_by_2_image_and_zero_border_radius()
     {
         $response = $this->get('/');
         $response->assertStatus(200);
@@ -1284,7 +1284,9 @@ class KonsulinSpaceTest extends TestCase
         $this->assertNotFalse($end);
 
         $dialogHtml = substr($content, $start, $end - $start + 9);
-        $this->assertStringContainsString('aspect-square', $dialogHtml);
+        $this->assertStringContainsString('aspect-[4/2]', $dialogHtml);
+        $this->assertStringContainsString('data-lenis-prevent', $dialogHtml);
+        $this->assertStringNotContainsString('aspect-square', $dialogHtml);
         $this->assertStringNotContainsString('aspect-[16/10]', $dialogHtml);
         $this->assertStringContainsString('rounded-none', $dialogHtml);
         $this->assertDoesNotMatchRegularExpression('/\brounded-(?!none\b)[a-z0-9\[\]-]+/', $dialogHtml);
@@ -1324,5 +1326,52 @@ class KonsulinSpaceTest extends TestCase
 
         $popup->refresh();
         $this->assertNull($popup->image_path);
+    }
+
+    public function test_admin_popup_description_uses_rich_text_editor_and_renders_sanitized_styling()
+    {
+        $editResponse = $this->actingAs($this->admin)->get('/admin/popup');
+        $editResponse->assertStatus(200);
+        $editResponse->assertSee('id="popupDescriptionEditor"', false);
+        $editResponse->assertSee('popup-editor', false);
+
+        $updateResponse = $this->actingAs($this->admin)->put('/admin/popup', [
+            'status' => 'active',
+            'title' => 'Promo Rich Text',
+            'description' => '<p class="ql-align-center"><strong style="color: rgb(3, 83, 164);">Diskon 20%</strong> <em onclick="alert(1)">khusus bulan ini</em><script>alert(1)</script></p><ul><li>Gratis 2 bulan</li></ul>',
+            'link_url' => '#virtual-office',
+            'cta_text' => 'Ambil Promo',
+        ]);
+
+        $updateResponse->assertRedirect('/admin/popup');
+        $updateResponse->assertSessionHas('success');
+
+        $popup = LandingPopup::first();
+        $this->assertNotNull($popup);
+        $this->assertStringNotContainsString('<script>', $popup->description);
+        $this->assertStringNotContainsString('onclick', $popup->description);
+        $this->assertStringContainsString('class="ql-align-center"', $popup->description);
+        $this->assertStringContainsString('style="color: rgb(3, 83, 164)"', $popup->description);
+        $this->assertStringContainsString('<ul><li>Gratis 2 bulan</li></ul>', $popup->description);
+
+        $homeResponse = $this->get('/');
+        $homeResponse->assertStatus(200);
+        $homeResponse->assertSee('popup-rich-content', false);
+        $homeResponse->assertSee('<strong style="color: rgb(3, 83, 164)">Diskon 20%</strong>', false);
+        $homeResponse->assertSee('<ul><li>Gratis 2 bulan</li></ul>', false);
+        $homeResponse->assertDontSee('<script>alert(1)</script>', false);
+
+        // Empty Quill markup normalizes description to null
+        $clearResponse = $this->actingAs($this->admin)->put('/admin/popup', [
+            'status' => 'active',
+            'title' => 'Promo Tanpa Deskripsi',
+            'description' => '<p><br></p>',
+            'link_url' => '#virtual-office',
+        ]);
+        $clearResponse->assertRedirect('/admin/popup');
+
+        $popup->refresh();
+        $this->assertNull($popup->description);
+        $this->assertFalse($popup->has_description);
     }
 }

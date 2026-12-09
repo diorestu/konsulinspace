@@ -30,7 +30,7 @@ class LandingPopupController extends Controller
             'status' => 'required|in:active,inactive',
             'badge_text' => 'nullable|string|max:100',
             'title' => 'nullable|string|max:200',
-            'description' => 'nullable|string|max:1000',
+            'description' => 'nullable|string|max:10000',
             'image_file' => 'nullable|image|mimes:jpeg,png,jpg,webp,gif|max:5120',
             'image_url_input' => 'nullable|url|max:500',
             'remove_image' => 'nullable|boolean',
@@ -75,7 +75,7 @@ class LandingPopupController extends Controller
         $popup->status = $validated['status'];
         $popup->badge_text = $validated['badge_text'] ?? null;
         $popup->title = $validated['title'] ?? null;
-        $popup->description = $validated['description'] ?? null;
+        $popup->description = LandingPopup::sanitizeRichHtml($validated['description'] ?? null);
         $popup->link_url = !empty(trim((string) ($validated['link_url'] ?? ''))) ? trim($validated['link_url']) : null;
         $popup->cta_text = $validated['cta_text'] ?? null;
         $popup->save();
