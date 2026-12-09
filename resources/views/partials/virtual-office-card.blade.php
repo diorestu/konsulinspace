@@ -1,6 +1,8 @@
 @php
     $priceNote = $package->price_note ?: 'exclude PPn';
     $isIncludePpn = str_contains(strtolower($priceNote), 'inc');
+    $haystack = strtolower(($package->slug ?? '') . ' ' . ($package->name ?? ''));
+    $isLegalBundling = $isLegalBundling ?? (str_contains($haystack, 'penerbitan') || str_contains($haystack, 'pendirian'));
 @endphp
 <div class="{{ $package->is_popular ? 'relative rounded-3xl p-8 border-2 border-[#0353a4] bg-gradient-to-b from-white to-[#edf4fc]/40 flex flex-col justify-between shadow-lg' : 'rounded-3xl p-8 border border-slate-200 bg-white flex flex-col justify-between hover:border-[#0353a4] transition shadow-xs' }}">
     @if($package->is_popular)
@@ -18,8 +20,11 @@
             </div>
         </div>
 
-        <div class="mt-6 mb-6 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-wrap items-baseline gap-2.5">
-            <span class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">{{ $package->formatted_price_monthly }}</span>
+        <div class="mt-6 mb-6 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col items-start gap-2">
+            @if($isLegalBundling)
+            <span class="text-xs font-semibold text-slate-500">Mulai dari</span>
+            @endif
+            <span class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-none">{{ $package->formatted_price_monthly }}</span>
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border {{ $isIncludePpn ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200' }}">
                 {{ $priceNote }}
             </span>

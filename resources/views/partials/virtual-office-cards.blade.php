@@ -25,7 +25,7 @@
     @if($voPackages->isNotEmpty())
     <div class="{{ $gridClass($voPackages) }}">
         @foreach($voPackages as $package)
-            @include('partials.virtual-office-card', ['package' => $package])
+            @include('partials.virtual-office-card', ['package' => $package, 'isLegalBundling' => false])
         @endforeach
     </div>
     @endif
@@ -44,7 +44,7 @@
 
         <div class="{{ $gridClass($pendirianPackages) }}">
             @foreach($pendirianPackages as $package)
-                @include('partials.virtual-office-card', ['package' => $package])
+                @include('partials.virtual-office-card', ['package' => $package, 'isLegalBundling' => true])
             @endforeach
         </div>
     </div>

@@ -1090,4 +1090,30 @@ class KonsulinSpaceTest extends TestCase
         $adminResponse->assertSee('family=Geist:', false);
         $adminResponse->assertDontSee('Outfit');
     }
+
+    public function test_legal_bundling_cards_show_mulai_dari_above_price_and_ppn_note_below_price()
+    {
+        $response = $this->get('/');
+        $response->assertStatus(200);
+
+        $content = $response->getContent();
+        // Only the 2 bundling legal packages (CV + VO and PT + VO) should have 'Mulai dari'
+        $this->assertSame(2, substr_count($content, '>Mulai dari<'));
+        $response->assertSee('flex flex-col items-start gap-2', false);
+
+        // Ensure 'Mulai dari' appears after the Bundling Legalitas Usaha section heading
+        $posBundlingSection = strpos($content, 'Bundling Legalitas Usaha');
+        $posFirstMulaiDari = strpos($content, '>Mulai dari<');
+        $this->assertNotFalse($posBundlingSection);
+        $this->assertNotFalse($posFirstMulaiDari);
+        $this->assertGreaterThan($posBundlingSection, $posFirstMulaiDari);
+
+        // Ensure 'Mulai dari' appears above 'Rp 4.900.000' and 'exclude PPn' appears below it
+        $posCvPrice = strpos($content, 'Rp 4.900.000');
+        $posCvExcludePpn = strpos($content, 'exclude PPn', $posCvPrice);
+        $this->assertNotFalse($posCvPrice);
+        $this->assertNotFalse($posCvExcludePpn);
+        $this->assertLessThan($posCvPrice, $posFirstMulaiDari);
+        $this->assertGreaterThan($posCvPrice, $posCvExcludePpn);
+    }
 }
