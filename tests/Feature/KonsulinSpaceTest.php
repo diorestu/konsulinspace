@@ -1271,4 +1271,58 @@ class KonsulinSpaceTest extends TestCase
         $homeDisabled->assertStatus(200);
         $homeDisabled->assertDontSee('id="landingPopupDialog"', false);
     }
+
+    public function test_landing_page_popup_uses_square_image_and_zero_border_radius()
+    {
+        $response = $this->get('/');
+        $response->assertStatus(200);
+
+        $content = $response->getContent();
+        $start = strpos($content, '<dialog id="landingPopupDialog"');
+        $end = strpos($content, '</dialog>', $start);
+        $this->assertNotFalse($start);
+        $this->assertNotFalse($end);
+
+        $dialogHtml = substr($content, $start, $end - $start + 9);
+        $this->assertStringContainsString('aspect-square', $dialogHtml);
+        $this->assertStringNotContainsString('aspect-[16/10]', $dialogHtml);
+        $this->assertStringContainsString('rounded-none', $dialogHtml);
+        $this->assertDoesNotMatchRegularExpression('/\brounded-(?!none\b)[a-z0-9\[\]-]+/', $dialogHtml);
+    }
+
+    public function test_admin_popup_remove_image_clears_image_even_when_url_input_present_and_file_upload_overrides_url()
+    {
+        Storage::fake('public');
+
+        $uploadedImage = UploadedFile::fake()->image('promo-square.png', 1000, 1000);
+
+        $uploadResponse = $this->actingAs($this->admin)->put('/admin/popup', [
+            'status' => 'active',
+            'title' => 'Promo 1:1',
+            'image_file' => $uploadedImage,
+            'image_url_input' => 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
+        ]);
+
+        $uploadResponse->assertRedirect('/admin/popup');
+        $uploadResponse->assertSessionHas('success');
+
+        $popup = LandingPopup::first();
+        $this->assertNotNull($popup);
+        $this->assertStringStartsWith('popups/', $popup->image_path);
+        Storage::disk('public')->assertExists($popup->image_path);
+        $this->assertStringContainsString('/storage/' . $popup->image_path, $popup->image_url);
+
+        $removeResponse = $this->actingAs($this->admin)->put('/admin/popup', [
+            'status' => 'active',
+            'title' => 'Promo Tanpa Gambar',
+            'remove_image' => '1',
+            'image_url_input' => 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
+        ]);
+
+        $removeResponse->assertRedirect('/admin/popup');
+        $removeResponse->assertSessionHas('success');
+
+        $popup->refresh();
+        $this->assertNull($popup->image_path);
+    }
 }

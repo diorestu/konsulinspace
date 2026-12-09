@@ -12,7 +12,7 @@
 @endsection
 
 @section('content')
-<form action="{{ route('admin.popup.update') }}" method="POST" enctype="multipart/form-data" class="max-w-4xl space-y-6">
+<form id="landingPopupForm" action="{{ route('admin.popup.update') }}" method="POST" enctype="multipart/form-data" class="max-w-4xl space-y-6">
     @csrf
     @method('PUT')
 
@@ -60,19 +60,17 @@
                 @endif
             </div>
 
-            @if($popup->image_url)
-            <div class="w-full max-w-md aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-xs">
-                <img src="{{ $popup->image_url }}" alt="{{ $popup->title ?: 'Preview Popup' }}" class="w-full h-full object-cover">
+            <div id="popupImagePreviewContainer" class="w-full max-w-xs aspect-square rounded-none overflow-hidden bg-slate-100 border border-slate-200 shadow-xs {{ $popup->image_url ? '' : 'hidden' }}">
+                <img id="popupImagePreview" src="{{ $popup->image_url ?? '' }}" alt="{{ $popup->title ?: 'Preview Popup' }}" class="w-full h-full object-cover rounded-none">
             </div>
-            @endif
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                 <div>
                     <label for="image_file" class="block text-xs font-semibold text-slate-700 mb-1.5">
                         Upload File Gambar Baru
                     </label>
-                    <input type="file" name="image_file" id="image_file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#edf4fc] file:text-[#0353a4] hover:file:bg-[#d6e6f9] file:cursor-pointer border border-slate-200 rounded-xl p-2">
-                    <p class="text-[11px] text-slate-400 mt-1">Format: JPG, PNG, WebP (maks. 5 MB).</p>
+                    <input type="file" name="image_file" id="image_file" accept="image/jpeg,image/png,image/webp,image/gif,image/*" class="w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#edf4fc] file:text-[#0353a4] hover:file:bg-[#d6e6f9] file:cursor-pointer border border-slate-200 rounded-xl p-2">
+                    <p id="imageFileHint" class="text-[11px] text-slate-400 mt-1">Format: JPG, PNG, WebP, GIF (rasio ideal 1:1, otomatis dikompres jika &gt; 1,5 MB).</p>
                     @error('image_file')
                     <p class="text-xs text-rose-600 mt-1.5">{{ $message }}</p>
                     @enderror
@@ -159,9 +157,126 @@
     </div>
 
     <div class="flex items-center justify-end gap-3">
-        <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#0353a4] hover:bg-[#023e7d] text-white font-semibold text-xs transition shadow-sm shadow-[#0353a4]/30">
+        <button id="popupSubmitBtn" type="submit" class="px-6 py-2.5 rounded-xl bg-[#0353a4] hover:bg-[#023e7d] text-white font-semibold text-xs transition shadow-sm shadow-[#0353a4]/30">
             Simpan Pengaturan Popup
         </button>
     </div>
 </form>
+
+@push('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const form = document.getElementById('landingPopupForm');
+        const fileInput = document.getElementById('image_file');
+        const previewContainer = document.getElementById('popupImagePreviewContainer');
+        const previewImg = document.getElementById('popupImagePreview');
+        const hintEl = document.getElementById('imageFileHint');
+        const submitBtn = document.getElementById('popupSubmitBtn');
+        const removeCheckbox = document.querySelector('input[name="remove_image"]');
+
+        if (!form || !fileInput) return;
+
+        const MAX_DIRECT_BYTES = 1.5 * 1024 * 1024;
+        const SUPPORTED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+        let pendingOptimization = null;
+
+        async function optimizeImageFile(file) {
+            const bitmap = await createImageBitmap(file).catch(() => null);
+            if (!bitmap) return file;
+
+            const maxDim = 1600;
+            const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
+            const targetW = Math.max(1, Math.round(bitmap.width * scale));
+            const targetH = Math.max(1, Math.round(bitmap.height * scale));
+
+            const canvas = document.createElement('canvas');
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) {
+                bitmap.close();
+                return file;
+            }
+            ctx.drawImage(bitmap, 0, 0, targetW, targetH);
+            bitmap.close();
+
+            const outType = 'image/webp';
+            let blob = null;
+            for (const quality of [0.88, 0.78, 0.65, 0.5]) {
+                blob = await new Promise((resolve) => canvas.toBlob(resolve, outType, quality));
+                if (blob && blob.size <= MAX_DIRECT_BYTES) break;
+            }
+
+            if (!blob || blob.size === 0) {
+                blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.8));
+            }
+            if (!blob || blob.size >= file.size && SUPPORTED_TYPES.includes(file.type)) {
+                return file;
+            }
+
+            const ext = blob.type === 'image/webp' ? 'webp' : 'jpg';
+            const baseName = (file.name || 'popup').replace(/\.[^.]+$/, '');
+            return new File([blob], `${baseName}.${ext}`, {
+                type: blob.type,
+                lastModified: Date.now(),
+            });
+        }
+
+        fileInput.addEventListener('change', function () {
+            const file = fileInput.files && fileInput.files[0];
+            if (!file) return;
+
+            if (removeCheckbox) {
+                removeCheckbox.checked = false;
+            }
+
+            if (previewContainer && previewImg) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    previewImg.src = e.target.result;
+                    previewContainer.classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+
+            const needsOptimize = file.size > MAX_DIRECT_BYTES || !SUPPORTED_TYPES.includes(file.type);
+            if (!needsOptimize || typeof DataTransfer === 'undefined') {
+                return;
+            }
+
+            if (submitBtn) submitBtn.disabled = true;
+            if (hintEl) hintEl.textContent = 'Mengoptimalkan ukuran gambar agar siap diunggah...';
+
+            pendingOptimization = optimizeImageFile(file)
+                .then((optimized) => {
+                    const dt = new DataTransfer();
+                    dt.items.add(optimized);
+                    fileInput.files = dt.files;
+
+                    if (hintEl) {
+                        const kb = Math.round(optimized.size / 1024);
+                        hintEl.textContent = `Gambar siap diunggah (${kb} KB).`;
+                    }
+                })
+                .catch(() => {
+                    if (hintEl) {
+                        hintEl.textContent = 'Format: JPG, PNG, WebP, GIF (rasio ideal 1:1, otomatis dikompres jika > 1,5 MB).';
+                    }
+                })
+                .finally(() => {
+                    if (submitBtn) submitBtn.disabled = false;
+                    pendingOptimization = null;
+                });
+        });
+
+        form.addEventListener('submit', async function (e) {
+            if (pendingOptimization) {
+                e.preventDefault();
+                await pendingOptimization;
+                form.submit();
+            }
+        });
+    });
+</script>
+@endpush
 @endsection

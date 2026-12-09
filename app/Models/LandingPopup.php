@@ -32,7 +32,7 @@ class LandingPopup extends Model
         }
 
         if (Storage::disk('public')->exists($this->image_path)) {
-            return Storage::disk('public')->url($this->image_path);
+            return asset('storage/' . ltrim($this->image_path, '/'));
         }
 
         return asset($this->image_path);

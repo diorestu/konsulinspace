@@ -31,7 +31,7 @@ class LandingPopupController extends Controller
             'badge_text' => 'nullable|string|max:100',
             'title' => 'nullable|string|max:200',
             'description' => 'nullable|string|max:1000',
-            'image_file' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
+            'image_file' => 'nullable|image|mimes:jpeg,png,jpg,webp,gif|max:5120',
             'image_url_input' => 'nullable|url|max:500',
             'remove_image' => 'nullable|boolean',
             'link_url' => [
@@ -46,16 +46,27 @@ class LandingPopupController extends Controller
                 },
             ],
             'cta_text' => 'nullable|string|max:100',
+        ], [
+            'image_file.uploaded' => 'File gambar gagal diunggah. Pastikan ukuran file tidak melebihi batas upload server (maks. 2 MB per file jika tanpa kompresi) atau pilih file gambar lain.',
+            'image_file.image' => 'File yang diunggah harus berupa gambar yang valid.',
+            'image_file.mimes' => 'Format gambar harus berupa JPG, JPEG, PNG, WebP, atau GIF.',
+            'image_file.max' => 'Ukuran file gambar maksimal 5 MB.',
         ]);
 
         $popup = LandingPopup::first() ?? new LandingPopup();
 
-        if ($request->boolean('remove_image') && !$request->hasFile('image_file') && empty($validated['image_url_input'])) {
+        if ($request->hasFile('image_file')) {
+            $storedPath = $request->file('image_file')->store('popups', 'public');
+            if ($storedPath === false) {
+                return back()->withInput()->withErrors([
+                    'image_file' => 'Gagal menyimpan gambar popup ke penyimpanan server.',
+                ]);
+            }
+            $this->deleteLocalImage($popup->image_path);
+            $popup->image_path = $storedPath;
+        } elseif ($request->boolean('remove_image')) {
             $this->deleteLocalImage($popup->image_path);
             $popup->image_path = null;
-        } elseif ($request->hasFile('image_file')) {
-            $this->deleteLocalImage($popup->image_path);
-            $popup->image_path = $request->file('image_file')->store('popups', 'public');
         } elseif (!empty($validated['image_url_input'])) {
             $this->deleteLocalImage($popup->image_path);
             $popup->image_path = $validated['image_url_input'];

@@ -361,13 +361,13 @@
 <dialog id="landingPopupDialog"
         closedby="any"
         @if($landingPopup->title) aria-labelledby="landingPopupTitle" @else aria-label="Informasi Promo KonsulinSpace" @endif
-        class="w-[calc(100%-2rem)] max-w-lg p-0 rounded-3xl bg-white text-slate-800 shadow-2xl border border-slate-200/80 overflow-hidden m-auto">
-    <div class="relative">
+        class="w-[calc(100%-2rem)] max-w-lg max-h-[90vh] overflow-y-auto p-0 rounded-none bg-white text-slate-800 shadow-2xl border border-slate-200/80 m-auto">
+    <div class="relative rounded-none">
         <button type="button"
                 id="landingPopupCloseBtn"
                 autofocus
                 aria-label="Tutup popup"
-                class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white backdrop-blur-sm flex items-center justify-center transition shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                class="absolute top-3 right-3 z-20 w-9 h-9 rounded-none bg-slate-900/75 hover:bg-slate-900 text-white backdrop-blur-sm flex items-center justify-center transition shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
             </svg>
@@ -378,23 +378,23 @@
            id="landingPopupLink"
            @if($isPopupExternal) target="_blank" rel="noopener noreferrer" @endif
            @if($isPopupWa) data-track-cta="whatsapp" data-cta-label="landing_popup" @endif
-           class="group block focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0353a4]">
+           class="group block rounded-none focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0353a4]">
         @else
-        <div class="block">
+        <div class="block rounded-none">
         @endif
 
             @if($landingPopup->image_url)
-            <div class="relative w-full {{ $hasTextContent ? 'aspect-[16/10]' : 'max-h-[80vh]' }} bg-slate-100 overflow-hidden">
+            <div class="relative w-full aspect-square rounded-none bg-slate-100 overflow-hidden">
                 <img src="{{ $landingPopup->image_url }}"
                      alt="{{ $landingPopup->title ?: 'Promo KonsulinSpace' }}"
-                     class="w-full h-full object-cover {{ $popupLink ? 'transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.02]' : '' }}">
+                     class="w-full h-full object-cover rounded-none {{ $popupLink ? 'transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.02]' : '' }}">
             </div>
             @endif
 
             @if($hasTextContent)
-            <div class="p-6 sm:p-7 space-y-3">
+            <div class="p-6 sm:p-7 space-y-3 rounded-none">
                 @if($landingPopup->badge_text)
-                <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#edf4fc] text-[#0353a4]">
+                <span class="inline-block px-3 py-1 rounded-none text-[11px] font-bold uppercase tracking-wider bg-[#edf4fc] text-[#0353a4]">
                     {{ $landingPopup->badge_text }}
                 </span>
                 @endif
@@ -413,7 +413,7 @@
 
                 @if($popupLink && !empty(trim((string) $landingPopup->cta_text)))
                 <div class="pt-2">
-                    <span class="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-2xl font-bold text-sm bg-[#0353a4] group-hover:bg-[#023e7d] text-white shadow-md shadow-[#0353a4]/20 transition-colors">
+                    <span class="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-none font-bold text-sm bg-[#0353a4] group-hover:bg-[#023e7d] text-white shadow-md shadow-[#0353a4]/20 transition-colors">
                         <span>{{ $landingPopup->cta_text }}</span>
                         <svg class="w-4 h-4 shrink-0 transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
