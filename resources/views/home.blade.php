@@ -348,6 +348,91 @@
     </div>
 </section>
 
+@if(isset($landingPopup) && $landingPopup->has_content)
+@php
+    $popupLink = $landingPopup->safe_link_url;
+    $isPopupWa = $popupLink && (str_contains($popupLink, 'wa.me') || str_contains($popupLink, 'whatsapp.com'));
+    $isPopupExternal = $landingPopup->is_external_link;
+    $hasTextContent = !empty(trim((string) $landingPopup->badge_text))
+        || !empty(trim((string) $landingPopup->title))
+        || !empty(trim((string) $landingPopup->description))
+        || (!empty(trim((string) $landingPopup->cta_text)) && $popupLink);
+@endphp
+<dialog id="landingPopupDialog"
+        closedby="any"
+        @if($landingPopup->title) aria-labelledby="landingPopupTitle" @else aria-label="Informasi Promo KonsulinSpace" @endif
+        class="w-[calc(100%-2rem)] max-w-lg p-0 rounded-3xl bg-white text-slate-800 shadow-2xl border border-slate-200/80 overflow-hidden m-auto">
+    <div class="relative">
+        <button type="button"
+                id="landingPopupCloseBtn"
+                autofocus
+                aria-label="Tutup popup"
+                class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white backdrop-blur-sm flex items-center justify-center transition shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        </button>
+
+        @if($popupLink)
+        <a href="{{ $popupLink }}"
+           id="landingPopupLink"
+           @if($isPopupExternal) target="_blank" rel="noopener noreferrer" @endif
+           @if($isPopupWa) data-track-cta="whatsapp" data-cta-label="landing_popup" @endif
+           class="group block focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0353a4]">
+        @else
+        <div class="block">
+        @endif
+
+            @if($landingPopup->image_url)
+            <div class="relative w-full {{ $hasTextContent ? 'aspect-[16/10]' : 'max-h-[80vh]' }} bg-slate-100 overflow-hidden">
+                <img src="{{ $landingPopup->image_url }}"
+                     alt="{{ $landingPopup->title ?: 'Promo KonsulinSpace' }}"
+                     class="w-full h-full object-cover {{ $popupLink ? 'transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.02]' : '' }}">
+            </div>
+            @endif
+
+            @if($hasTextContent)
+            <div class="p-6 sm:p-7 space-y-3">
+                @if($landingPopup->badge_text)
+                <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#edf4fc] text-[#0353a4]">
+                    {{ $landingPopup->badge_text }}
+                </span>
+                @endif
+
+                @if($landingPopup->title)
+                <h1 id="landingPopupTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-snug">
+                    {{ $landingPopup->title }}
+                </h1>
+                @endif
+
+                @if($landingPopup->description)
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {{ $landingPopup->description }}
+                </p>
+                @endif
+
+                @if($popupLink && !empty(trim((string) $landingPopup->cta_text)))
+                <div class="pt-2">
+                    <span class="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-2xl font-bold text-sm bg-[#0353a4] group-hover:bg-[#023e7d] text-white shadow-md shadow-[#0353a4]/20 transition-colors">
+                        <span>{{ $landingPopup->cta_text }}</span>
+                        <svg class="w-4 h-4 shrink-0 transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </span>
+                </div>
+                @endif
+            </div>
+            @endif
+
+        @if($popupLink)
+        </a>
+        @else
+        </div>
+        @endif
+    </div>
+</dialog>
+@endif
+
 @push('scripts')
 <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -468,6 +553,90 @@
 
         // Start auto slide
         startAutoSlide();
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const popupDialog = document.getElementById('landingPopupDialog');
+        if (!popupDialog || typeof popupDialog.showModal !== 'function') return;
+
+        const closeBtn = document.getElementById('landingPopupCloseBtn');
+        const popupLink = document.getElementById('landingPopupLink');
+
+        let supportsDisplayTransition;
+        function canTransitionDisplay() {
+            if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+            if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+                return false;
+            }
+            const probe = document.createElement('div');
+            probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+            document.body.appendChild(probe);
+            getComputedStyle(probe).display;
+            probe.style.display = 'none';
+            supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+            probe.remove();
+            return supportsDisplayTransition;
+        }
+
+        function supportsTopLayerExit() {
+            return window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay();
+        }
+
+        async function closeLandingPopup() {
+            if (!popupDialog.open) return;
+            if (!supportsTopLayerExit()) {
+                popupDialog.setAttribute('data-closing', '');
+                const animations = popupDialog.getAnimations({ subtree: true });
+                if (animations.length > 0) {
+                    await Promise.race([
+                        Promise.allSettled(animations.map((a) => a.finished)),
+                        new Promise((r) => setTimeout(r, 1000)),
+                    ]);
+                }
+                if (!popupDialog.hasAttribute('data-closing')) return;
+                popupDialog.removeAttribute('data-closing');
+            }
+            popupDialog.close();
+        }
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', function () {
+                closeLandingPopup();
+            });
+        }
+
+        if (popupLink) {
+            popupLink.addEventListener('click', function () {
+                closeLandingPopup();
+            });
+        }
+
+        popupDialog.addEventListener('cancel', function (event) {
+            event.preventDefault();
+            closeLandingPopup();
+        });
+
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+            const isOutside = (e) => {
+                const r = popupDialog.getBoundingClientRect();
+                return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+            };
+            let pressedOutside = false;
+            popupDialog.addEventListener('pointerdown', (e) => {
+                pressedOutside = isOutside(e);
+            });
+            popupDialog.addEventListener('pointerup', (e) => {
+                if (pressedOutside && isOutside(e)) {
+                    closeLandingPopup();
+                }
+            });
+        }
+
+        setTimeout(function () {
+            if (!popupDialog.open) {
+                popupDialog.showModal();
+            }
+        }, 1000);
     });
 </script>
 @endpush

@@ -190,3 +190,77 @@ input[data-theme="dark"][type="date"]::-webkit-calendar-picker-indicator:hover {
     margin: 1.5rem 0;
 }
 
+/* Landing Page Popup Modal (Native <dialog> with smooth top-layer entry & exit) */
+dialog#landingPopupDialog {
+    margin: auto;
+    inset: 0;
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: 0.35s;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    dialog#landingPopupDialog {
+        transform: translateY(10px) scale(0.95);
+    }
+}
+
+dialog#landingPopupDialog[open]:not([data-closing]) {
+    opacity: 1;
+}
+
+@starting-style {
+    dialog#landingPopupDialog[open]:not([data-closing]) {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    dialog#landingPopupDialog[open]:not([data-closing]) {
+        transform: translateY(0) scale(1);
+    }
+
+    @starting-style {
+        dialog#landingPopupDialog[open]:not([data-closing]) {
+            transform: translateY(10px) scale(0.95);
+        }
+    }
+}
+
+dialog#landingPopupDialog:modal {
+    overscroll-behavior: contain;
+}
+
+dialog#landingPopupDialog::backdrop {
+    background-color: rgb(0 8 20 / 0);
+    backdrop-filter: blur(0px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+    transition-property: background-color, backdrop-filter, display, overlay;
+    transition-duration: 0.35s;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    transition-behavior: allow-discrete;
+}
+
+dialog#landingPopupDialog[open]:not([data-closing])::backdrop {
+    background-color: rgb(0 8 20 / 0.65);
+    backdrop-filter: blur(4px);
+}
+
+@starting-style {
+    dialog#landingPopupDialog[open]:not([data-closing])::backdrop {
+        background-color: rgb(0 8 20 / 0);
+        backdrop-filter: blur(0px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    dialog#landingPopupDialog,
+    dialog#landingPopupDialog::backdrop {
+        transition-duration: 0.1s;
+    }
+}
+
+

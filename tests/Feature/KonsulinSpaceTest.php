@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Article;
 use App\Models\HeroSlide;
 use App\Models\Inquiry;
+use App\Models\LandingPopup;
 use App\Models\Room;
 use App\Models\RoomMedia;
 use App\Models\User;
@@ -1117,6 +1118,59 @@ class KonsulinSpaceTest extends TestCase
         $this->assertGreaterThan($posCvPrice, $posCvExcludePpn);
     }
 
+    public function test_virtual_office_cards_show_per_tahun_below_price_only_for_non_bundling_packages()
+    {
+        $response = $this->get('/');
+        $response->assertStatus(200);
+
+        $content = $response->getContent();
+        // Only the 3 Paket Virtual Office cards (Virtual Office, VO Gold, VO Platinum) should show 'per tahun'
+        $this->assertSame(3, substr_count($content, '>per tahun<'));
+
+        // Ensure 'per tahun' appears below the price and above the PPN note, and before the Bundling section
+        $posVoPrice = strpos($content, 'Rp 2.600.000');
+        $posPerTahun = strpos($content, '>per tahun<', $posVoPrice);
+        $posVoExcludePpn = strpos($content, 'exclude PPn', $posVoPrice);
+        $posBundlingSection = strpos($content, 'Bundling Legalitas Usaha');
+
+        $this->assertNotFalse($posVoPrice);
+        $this->assertNotFalse($posPerTahun);
+        $this->assertNotFalse($posVoExcludePpn);
+        $this->assertNotFalse($posBundlingSection);
+
+        $this->assertGreaterThan($posVoPrice, $posPerTahun);
+        $this->assertLessThan($posVoExcludePpn, $posPerTahun);
+        $this->assertLessThan($posBundlingSection, $posPerTahun);
+    }
+
+    public function test_vo_platinum_card_shows_plus_2_bulan_gratis_below_price_only_for_platinum()
+    {
+        $response = $this->get('/');
+        $response->assertStatus(200);
+
+        $content = $response->getContent();
+        $this->assertSame(1, substr_count($content, '>+ 2 Bulan Gratis<'));
+
+        $posPlatinumTitle = strpos($content, 'VO Platinum');
+        $posPlatinumPrice = strpos($content, 'Rp 5.000.000', $posPlatinumTitle);
+        $posPerTahun = strpos($content, '>per tahun<', $posPlatinumPrice);
+        $posBonus = strpos($content, '>+ 2 Bulan Gratis<');
+        $posIncPpn = strpos($content, 'inc PPN', $posPlatinumPrice);
+        $posBundlingSection = strpos($content, 'Bundling Legalitas Usaha');
+
+        $this->assertNotFalse($posPlatinumTitle);
+        $this->assertNotFalse($posPlatinumPrice);
+        $this->assertNotFalse($posPerTahun);
+        $this->assertNotFalse($posBonus);
+        $this->assertNotFalse($posIncPpn);
+        $this->assertNotFalse($posBundlingSection);
+
+        $this->assertGreaterThan($posPlatinumPrice, $posBonus);
+        $this->assertGreaterThan($posPerTahun, $posBonus);
+        $this->assertLessThan($posIncPpn, $posBonus);
+        $this->assertLessThan($posBundlingSection, $posBonus);
+    }
+
     public function test_product_feature_points_use_uniform_regular_font_without_bold()
     {
         $response = $this->get('/');
@@ -1140,5 +1194,81 @@ class KonsulinSpaceTest extends TestCase
         $roomResponse->assertStatus(200);
         $roomResponse->assertSee('<span class="font-normal">WiFi High-Speed 300 Mbps</span>', false);
         $roomResponse->assertSee('<span class="font-normal">Akses 24 Jam</span>', false);
+    }
+
+    public function test_landing_page_displays_active_popup_with_1_second_delay_and_link()
+    {
+        $response = $this->get('/');
+        $response->assertStatus(200);
+        $response->assertSee('id="landingPopupDialog"', false);
+        $response->assertSee('id="landingPopupLink"', false);
+        $response->assertSee('href="#virtual-office"', false);
+        $response->assertSee('Promo Spesial BSD');
+        $response->assertSee('Paket Virtual Office &amp; Private Office Siap Pakai', false);
+        $response->assertSee('popupDialog.showModal();', false);
+        $response->assertSee('}, 1000);', false);
+    }
+
+    public function test_admin_can_update_and_toggle_landing_popup_content_and_link()
+    {
+        Storage::fake('public');
+
+        $editResponse = $this->actingAs($this->admin)->get('/admin/popup');
+        $editResponse->assertStatus(200);
+        $editResponse->assertSee('Popup Landing Page');
+
+        $badLinkResponse = $this->actingAs($this->admin)->put('/admin/popup', [
+            'status' => 'active',
+            'title' => 'Test Invalid Link',
+            'link_url' => 'javascript:alert(1)',
+        ]);
+        $badLinkResponse->assertSessionHasErrors(['link_url']);
+
+        $uploadedImage = UploadedFile::fake()->image('promo-popup.jpg', 800, 500);
+
+        $updateResponse = $this->actingAs($this->admin)->put('/admin/popup', [
+            'status' => 'active',
+            'badge_text' => 'Diskon Tahun Baru',
+            'title' => 'Promo Sewa Private Office BSD',
+            'description' => 'Gratis setup dan meeting room 10 jam/bulan untuk pendaftar bulan ini.',
+            'image_file' => $uploadedImage,
+            'link_url' => 'https://wa.me/6285183440300?text=Halo%20Promo',
+            'cta_text' => 'Klaim Promo Sekarang',
+        ]);
+
+        $updateResponse->assertRedirect('/admin/popup');
+        $updateResponse->assertSessionHas('success');
+
+        $popup = LandingPopup::first();
+        $this->assertNotNull($popup);
+        $this->assertEquals('Diskon Tahun Baru', $popup->badge_text);
+        $this->assertEquals('Promo Sewa Private Office BSD', $popup->title);
+        $this->assertEquals('https://wa.me/6285183440300?text=Halo%20Promo', $popup->link_url);
+        $this->assertEquals('Klaim Promo Sekarang', $popup->cta_text);
+        $this->assertEquals('active', $popup->status);
+        Storage::disk('public')->assertExists($popup->image_path);
+
+        $homeResponse = $this->get('/');
+        $homeResponse->assertStatus(200);
+        $homeResponse->assertSee('Diskon Tahun Baru');
+        $homeResponse->assertSee('Promo Sewa Private Office BSD');
+        $homeResponse->assertSee('https://wa.me/6285183440300?text=Halo%20Promo', false);
+        $homeResponse->assertSee('Klaim Promo Sekarang');
+        $homeResponse->assertSee('data-cta-label="landing_popup"', false);
+
+        // Disable popup and verify it no longer renders on landing page
+        $disableResponse = $this->actingAs($this->admin)->put('/admin/popup', [
+            'status' => 'inactive',
+            'badge_text' => 'Diskon Tahun Baru',
+            'title' => 'Promo Sewa Private Office BSD',
+            'description' => 'Gratis setup.',
+            'link_url' => 'https://wa.me/6285183440300',
+            'cta_text' => 'Klaim Promo Sekarang',
+        ]);
+        $disableResponse->assertRedirect('/admin/popup');
+
+        $homeDisabled = $this->get('/');
+        $homeDisabled->assertStatus(200);
+        $homeDisabled->assertDontSee('id="landingPopupDialog"', false);
     }
 }

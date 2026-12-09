@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\HeroSlideController;
 use App\Http\Controllers\Admin\InquiryController;
+use App\Http\Controllers\Admin\LandingPopupController;
 use App\Http\Controllers\Admin\RoomController;
 use App\Http\Controllers\Admin\VirtualOfficePackageController;
 use App\Http\Controllers\BlogController;
@@ -59,6 +60,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Hero Carousel Slides CRUD
         Route::resource('hero-slides', HeroSlideController::class)->names('hero-slides');
+
+        // Landing Page Popup
+        Route::get('/popup', [LandingPopupController::class, 'edit'])->name('popup.edit');
+        Route::put('/popup', [LandingPopupController::class, 'update'])->name('popup.update');
 
         // Blog Articles CRUD
         Route::resource('articles', ArticleController::class)->names('articles');

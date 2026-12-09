@@ -1,0 +1,167 @@
+@extends('layouts.admin')
+
+@section('title', 'Kelola Popup Landing Page')
+@section('page_title', 'Popup Landing Page')
+@section('page_subtitle', 'Atur konten, gambar, status aktif, dan link tujuan popup yang muncul 1 detik setelah halaman dibuka')
+
+@section('topbar_actions')
+<a href="{{ route('home') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50 transition">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+    <span>Preview Landing Page</span>
+</a>
+@endsection
+
+@section('content')
+<form action="{{ route('admin.popup.update') }}" method="POST" enctype="multipart/form-data" class="max-w-4xl space-y-6">
+    @csrf
+    @method('PUT')
+
+    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-xs space-y-6">
+
+        <!-- Status Popup -->
+        <div class="border-b border-slate-100 pb-6">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-3">
+                Status Tampil Popup <span class="text-rose-500">*</span>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="relative flex items-start p-4 rounded-xl border-2 cursor-pointer transition has-[:checked]:border-[#0353a4] has-[:checked]:bg-[#edf4fc]/30 border-slate-200 hover:border-slate-300">
+                    <input type="radio" name="status" value="active" {{ old('status', $popup->status) === 'active' ? 'checked' : '' }} class="mt-1 text-[#0353a4] focus:ring-[#0353a4]">
+                    <div class="ml-3">
+                        <span class="block text-sm font-bold text-slate-900">Aktif (Tampilkan)</span>
+                        <span class="block text-xs text-slate-500 mt-0.5">Popup muncul otomatis di tengah layar 1 detik setelah pengunjung membuka landing page.</span>
+                    </div>
+                </label>
+
+                <label class="relative flex items-start p-4 rounded-xl border-2 cursor-pointer transition has-[:checked]:border-[#0353a4] has-[:checked]:bg-[#edf4fc]/30 border-slate-200 hover:border-slate-300">
+                    <input type="radio" name="status" value="inactive" {{ old('status', $popup->status) === 'inactive' ? 'checked' : '' }} class="mt-1 text-[#0353a4] focus:ring-[#0353a4]">
+                    <div class="ml-3">
+                        <span class="block text-sm font-bold text-slate-900">Nonaktif (Sembunyikan)</span>
+                        <span class="block text-xs text-slate-500 mt-0.5">Popup tidak akan ditampilkan di landing page sementara waktu.</span>
+                    </div>
+                </label>
+            </div>
+            @error('status')
+            <p class="text-xs text-rose-600 mt-1.5">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <!-- Gambar Popup -->
+        <div class="border-b border-slate-100 pb-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h3 class="text-sm font-bold text-slate-900">Gambar Popup (Opsional)</h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Bisa diisi banner promo saja, atau dikombinasikan dengan teks di bawah.</p>
+                </div>
+                @if($popup->image_url)
+                <label class="inline-flex items-center gap-2 text-xs font-semibold text-rose-600 cursor-pointer select-none">
+                    <input type="checkbox" name="remove_image" value="1" {{ old('remove_image') ? 'checked' : '' }} class="rounded border-slate-300 text-rose-600 focus:ring-rose-500">
+                    <span>Hapus gambar saat ini</span>
+                </label>
+                @endif
+            </div>
+
+            @if($popup->image_url)
+            <div class="w-full max-w-md aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-xs">
+                <img src="{{ $popup->image_url }}" alt="{{ $popup->title ?: 'Preview Popup' }}" class="w-full h-full object-cover">
+            </div>
+            @endif
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                <div>
+                    <label for="image_file" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Upload File Gambar Baru
+                    </label>
+                    <input type="file" name="image_file" id="image_file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#edf4fc] file:text-[#0353a4] hover:file:bg-[#d6e6f9] file:cursor-pointer border border-slate-200 rounded-xl p-2">
+                    <p class="text-[11px] text-slate-400 mt-1">Format: JPG, PNG, WebP (maks. 5 MB).</p>
+                    @error('image_file')
+                    <p class="text-xs text-rose-600 mt-1.5">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="image_url_input" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Atau URL Gambar Eksternal
+                    </label>
+                    <input type="url" name="image_url_input" id="image_url_input" value="{{ old('image_url_input', str_starts_with((string) $popup->image_path, 'http') ? $popup->image_path : '') }}" placeholder="https://images.unsplash.com/photo-..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-[#0353a4] focus:border-[#0353a4] outline-none">
+                    @error('image_url_input')
+                    <p class="text-xs text-rose-600 mt-1.5">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+        </div>
+
+        <!-- Konten Teks & Link Tujuan -->
+        <div class="space-y-6">
+            <div>
+                <h3 class="text-sm font-bold text-slate-900">Konten &amp; Link Klik Popup</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Kosongkan kolom teks jika ingin menampilkan popup gambar penuh saja.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <!-- Badge Text -->
+                <div>
+                    <label for="badge_text" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                        Label / Badge Atas (Opsional)
+                    </label>
+                    <input type="text" name="badge_text" id="badge_text" value="{{ old('badge_text', $popup->badge_text) }}" placeholder="Contoh: Promo Spesial BSD" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#0353a4] focus:border-[#0353a4] outline-none">
+                    @error('badge_text')
+                    <p class="text-xs text-rose-600 mt-1.5">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Title -->
+                <div>
+                    <label for="title" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                        Judul Popup (Opsional)
+                    </label>
+                    <input type="text" name="title" id="title" value="{{ old('title', $popup->title) }}" placeholder="Contoh: Diskon Sewa Virtual Office" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#0353a4] focus:border-[#0353a4] outline-none">
+                    @error('title')
+                    <p class="text-xs text-rose-600 mt-1.5">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Description -->
+                <div class="sm:col-span-2">
+                    <label for="description" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                        Deskripsi / Isi Pesan Popup (Opsional)
+                    </label>
+                    <textarea name="description" id="description" rows="3" placeholder="Tulis pesan promo atau pengumuman singkat untuk pengunjung landing page..." class="w-full p-4 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#0353a4] focus:border-[#0353a4] outline-none">{{ old('description', $popup->description) }}</textarea>
+                    @error('description')
+                    <p class="text-xs text-rose-600 mt-1.5">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Link Tujuan ketika popup diklik -->
+                <div>
+                    <label for="link_url" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                        Link Tujuan Saat Popup Diklik
+                    </label>
+                    <input type="text" name="link_url" id="link_url" value="{{ old('link_url', $popup->link_url) }}" placeholder="Contoh: #virtual-office, /rooms, atau https://wa.me/6285183440300" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-mono focus:ring-2 focus:ring-[#0353a4] focus:border-[#0353a4] outline-none">
+                    <p class="text-[11px] text-slate-400 mt-1">Seluruh area konten popup akan mengarah ke link ini saat diklik.</p>
+                    @error('link_url')
+                    <p class="text-xs text-rose-600 mt-1.5">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- CTA Button Text -->
+                <div>
+                    <label for="cta_text" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                        Teks Tombol CTA (Opsional)
+                    </label>
+                    <input type="text" name="cta_text" id="cta_text" value="{{ old('cta_text', $popup->cta_text) }}" placeholder="Contoh: Lihat Penawaran" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#0353a4] focus:border-[#0353a4] outline-none">
+                    <p class="text-[11px] text-slate-400 mt-1">Tombol tampil jika teks CTA dan link tujuan diisi.</p>
+                    @error('cta_text')
+                    <p class="text-xs text-rose-600 mt-1.5">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex items-center justify-end gap-3">
+        <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#0353a4] hover:bg-[#023e7d] text-white font-semibold text-xs transition shadow-sm shadow-[#0353a4]/30">
+            Simpan Pengaturan Popup
+        </button>
+    </div>
+</form>
+@endsection
