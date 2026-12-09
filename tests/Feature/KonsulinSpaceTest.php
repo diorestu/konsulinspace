@@ -1116,4 +1116,29 @@ class KonsulinSpaceTest extends TestCase
         $this->assertLessThan($posCvPrice, $posFirstMulaiDari);
         $this->assertGreaterThan($posCvPrice, $posCvExcludePpn);
     }
+
+    public function test_product_feature_points_use_uniform_regular_font_without_bold()
+    {
+        $response = $this->get('/');
+        $response->assertStatus(200);
+
+        $response->assertSee('<span class="font-normal">Meeting Room Facility 4 hours/month</span>', false);
+        $response->assertSee('<span class="font-normal">PT. Address &amp; Mail</span>', false);
+        $response->assertSee('<span class="font-normal">Akta Notaris &amp; SK Kemenkumham Pendirian PT</span>', false);
+        $response->assertDontSee('<span class="text-slate-900 font-bold">', false);
+        $response->assertDontSee('<span class="font-medium">Layanan Resepsionis', false);
+
+        $room = Room::create([
+            'name' => 'Regular Font Room',
+            'category' => 'private_office',
+            'price_monthly' => 5000000,
+            'amenities' => ['WiFi High-Speed 300 Mbps', 'Akses 24 Jam'],
+            'status' => 'available',
+        ]);
+
+        $roomResponse = $this->get('/rooms/' . $room->slug);
+        $roomResponse->assertStatus(200);
+        $roomResponse->assertSee('<span class="font-normal">WiFi High-Speed 300 Mbps</span>', false);
+        $roomResponse->assertSee('<span class="font-normal">Akses 24 Jam</span>', false);
+    }
 }
