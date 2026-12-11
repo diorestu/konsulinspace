@@ -5,7 +5,7 @@
 @section('page_subtitle', 'Atur gambar banner carousel 21:9 di halaman depan, pilih opsi tampilan teks atau gambar saja')
 
 @section('topbar_actions')
-<a href="{{ route('admin.hero-slides.create') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0353a4] text-white text-xs font-semibold hover:bg-[#023e7d] transition shadow-sm shadow-[#0353a4]/30">
+<a href="{{ route('admin.hero-slides.create') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#001845] border border-[#d49f4a]/50 text-white text-xs font-semibold hover:bg-[#050820] transition shadow-sm shadow-[#050820]/20">
     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
     <span>Tambah Slide Baru</span>
 </a>
@@ -57,7 +57,7 @@
                             <div class="max-w-md">
                                 @if($slide->slide_type === 'with_text')
                                     @if($slide->badge_text)
-                                    <span class="text-[10px] font-semibold text-[#0353a4] uppercase tracking-wider block mb-0.5">{{ $slide->badge_text }}</span>
+                                    <span class="text-[10px] font-semibold text-[#001845] uppercase tracking-wider block mb-0.5">{{ $slide->badge_text }}</span>
                                     @endif
                                     <h4 class="font-bold text-slate-900 truncate">{{ $slide->title }}</h4>
                                     <p class="text-xs text-slate-500 line-clamp-1 mt-0.5">{{ $slide->subtitle }}</p>
@@ -95,7 +95,7 @@
                         <!-- Actions -->
                         <td class="py-4 px-4 sm:px-6 text-right">
                             <div class="flex items-center justify-end gap-2">
-                                <a href="{{ route('admin.hero-slides.edit', $slide->id) }}" class="p-2 rounded-lg text-slate-500 hover:text-[#0353a4] hover:bg-[#edf4fc] transition" title="Edit Slide">
+                                <a href="{{ route('admin.hero-slides.edit', $slide->id) }}" class="p-2 rounded-lg text-slate-500 hover:text-[#9a6922] hover:bg-[#fdf8ee] transition" title="Edit Slide">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                 </a>
 
@@ -114,7 +114,7 @@
                         <td colspan="6" class="py-12 text-center text-slate-400">
                             <div class="max-w-xs mx-auto space-y-3">
                                 <p class="text-sm font-semibold text-slate-600">Belum ada slide hero carousel</p>
-                                <a href="{{ route('admin.hero-slides.create') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0353a4] text-white text-xs font-semibold hover:bg-[#023e7d] transition">
+                                <a href="{{ route('admin.hero-slides.create') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#001845] border border-[#d49f4a]/50 text-white text-xs font-semibold hover:bg-[#050820] transition">
                                     Tambah Slide Pertama
                                 </a>
                             </div>

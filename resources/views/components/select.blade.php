@@ -22,8 +22,8 @@
     };
 
     $themeClasses = $isDark
-        ? 'bg-[#002855] border border-[#023e7d] text-white focus:ring-1 focus:ring-[#0466c8]'
-        : 'bg-white border border-slate-300 text-slate-800 focus:ring-2 focus:ring-[#0353a4] focus:border-[#0353a4]';
+        ? 'bg-[#001845] border border-[#d49f4a]/30 text-white focus:ring-1 focus:ring-[#e7af52] focus:border-[#e7af52]'
+        : 'bg-white border border-slate-300 text-slate-800 focus:ring-2 focus:ring-[#d49f4a]/40 focus:border-[#001845]';
 
     $chevronColor = $isDark ? 'text-slate-300' : 'text-slate-400';
 @endphp

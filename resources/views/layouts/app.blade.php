@@ -36,7 +36,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
     <link rel="manifest" href="{{ asset('site.webmanifest') }}">
-    <meta name="theme-color" content="#001845">
+    <meta name="theme-color" content="#050820">
 
     <!-- Google Search Console Verification -->
     @if(config('services.google.site_verification'))
@@ -112,7 +112,8 @@
     <!-- End Google Tag Manager (noscript) -->
 
     <!-- Navigation Header -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 transition-all shadow-xs">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#d49f4a]/30 transition-all shadow-xs">
+        <div class="h-1 w-full bg-gradient-to-r from-[#050820] via-[#d49f4a] to-[#050820]"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20 md:h-[88px]">
                 <!-- Brand Logo -->
@@ -122,27 +123,27 @@
 
                 <!-- Desktop Nav Items: Beranda, Virtual Office, Our Space, Blog, Kontak -->
                 <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-                    <a href="{{ route('home') }}" class="hover:text-[#0353a4] transition {{ request()->routeIs('home') && !request('category') ? 'text-[#0353a4] font-semibold' : '' }}">
+                    <a href="{{ route('home') }}" class="hover:text-[#001845] transition py-1 {{ request()->routeIs('home') && !request('category') ? 'text-[#001845] font-semibold border-b-2 border-[#d49f4a]' : '' }}">
                         Beranda
                     </a>
-                    <a href="{{ route('home') }}#virtual-office" class="hover:text-[#0353a4] transition">
+                    <a href="{{ route('home') }}#virtual-office" class="hover:text-[#001845] transition py-1">
                         Virtual Office
                     </a>
-                    <a href="{{ route('rooms.catalog') }}" class="hover:text-[#0353a4] transition {{ request()->routeIs('rooms.catalog') ? 'text-[#0353a4] font-semibold' : '' }}">
+                    <a href="{{ route('rooms.catalog') }}" class="hover:text-[#001845] transition py-1 {{ request()->routeIs('rooms.catalog') ? 'text-[#001845] font-semibold border-b-2 border-[#d49f4a]' : '' }}">
                         Our Space
                     </a>
-                    <a href="{{ route('blog.index') }}" class="hover:text-[#0353a4] transition {{ request()->routeIs('blog.*') ? 'text-[#0353a4] font-semibold' : '' }}">
+                    <a href="{{ route('blog.index') }}" class="hover:text-[#001845] transition py-1 {{ request()->routeIs('blog.*') ? 'text-[#001845] font-semibold border-b-2 border-[#d49f4a]' : '' }}">
                         Blog
                     </a>
-                    <a href="{{ route('contact') }}" class="hover:text-[#0353a4] transition {{ request()->routeIs('contact') ? 'text-[#0353a4] font-semibold' : '' }}">
+                    <a href="{{ route('contact') }}" class="hover:text-[#001845] transition py-1 {{ request()->routeIs('contact') ? 'text-[#001845] font-semibold border-b-2 border-[#d49f4a]' : '' }}">
                         Kontak
                     </a>
                 </nav>
 
                 <!-- Action Button: Pesan Ruangan with Call Icon -->
                 <div class="hidden md:flex items-center gap-4">
-                    <a href="{{ route('contact') }}" data-track-cta="whatsapp" data-cta-label="header_pesan_ruangan" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0353a4] hover:bg-[#023e7d] text-white font-semibold text-sm active:scale-95 transition shadow-xs">
-                        <svg class="w-4 h-4 shrink-0 fill-none stroke-current" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <a href="{{ route('contact') }}" data-track-cta="whatsapp" data-cta-label="header_pesan_ruangan" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#001845] hover:bg-[#050820] border border-[#d49f4a]/50 text-white font-semibold text-sm active:scale-95 transition shadow-xs">
+                        <svg class="w-4 h-4 shrink-0 fill-none stroke-current text-[#e7af52]" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
                         </svg>
                         <span>Pesan Ruangan</span>
@@ -151,7 +152,7 @@
 
                 <!-- Mobile Menu Button -->
                 <div class="md:hidden flex items-center">
-                    <button id="mobileMenuBtn" type="button" class="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none">
+                    <button id="mobileMenuBtn" type="button" class="p-2 rounded-lg text-[#001845] hover:text-[#050820] hover:bg-[#fdf8ee] focus:outline-none">
                         <svg id="hamburgerIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                         <svg id="closeIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
@@ -159,15 +160,15 @@
             </div>
 
             <!-- Mobile Dropdown: Beranda, Virtual Office, Our Space, Blog, Kontak -->
-            <div id="mobileMenu" class="hidden md:hidden pb-6 pt-2 border-t border-slate-100 flex flex-col gap-3 text-sm font-medium text-slate-700">
-                <a href="{{ route('home') }}" class="py-2 hover:text-[#0353a4]">Beranda</a>
-                <a href="{{ route('home') }}#virtual-office" class="py-2 hover:text-[#0353a4]">Virtual Office</a>
-                <a href="{{ route('rooms.catalog') }}" class="py-2 hover:text-[#0353a4]">Our Space</a>
-                <a href="{{ route('blog.index') }}" class="py-2 hover:text-[#0353a4]">Blog</a>
-                <a href="{{ route('contact') }}" class="py-2 hover:text-[#0353a4]">Kontak</a>
+            <div id="mobileMenu" class="hidden md:hidden pb-6 pt-2 border-t border-[#d49f4a]/20 flex flex-col gap-3 text-sm font-medium text-slate-700">
+                <a href="{{ route('home') }}" class="py-2 hover:text-[#9a6922]">Beranda</a>
+                <a href="{{ route('home') }}#virtual-office" class="py-2 hover:text-[#9a6922]">Virtual Office</a>
+                <a href="{{ route('rooms.catalog') }}" class="py-2 hover:text-[#9a6922]">Our Space</a>
+                <a href="{{ route('blog.index') }}" class="py-2 hover:text-[#9a6922]">Blog</a>
+                <a href="{{ route('contact') }}" class="py-2 hover:text-[#9a6922]">Kontak</a>
                 <div class="pt-2">
-                    <a href="{{ route('contact') }}" data-track-cta="whatsapp" data-cta-label="mobile_pesan_ruangan" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#0353a4] text-white font-semibold">
-                        <svg class="w-4 h-4 shrink-0 fill-none stroke-current" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <a href="{{ route('contact') }}" data-track-cta="whatsapp" data-cta-label="mobile_pesan_ruangan" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#001845] border border-[#d49f4a]/50 text-white font-semibold">
+                        <svg class="w-4 h-4 shrink-0 fill-none stroke-current text-[#e7af52]" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
                         </svg>
                         <span>Pesan Ruangan</span>
@@ -180,19 +181,19 @@
     <!-- Global Alert / Flash Messages -->
     @if(session('success'))
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
-        <div class="bg-[#edf4fc] border border-[#b0d0f4] text-[#023e7d] px-5 py-4 rounded-xl shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="bg-[#fdf8ee] border border-[#e8d09e] text-[#050820] px-5 py-4 rounded-xl shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-full bg-[#d6e6f9] flex items-center justify-center text-[#0353a4] shrink-0">
+                <div class="w-8 h-8 rounded-full bg-[#001845] flex items-center justify-center text-[#e7af52] shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                 </div>
                 <div>
-                    <p class="font-semibold text-[#002855]">{{ session('success') }}</p>
-                    <p class="text-xs text-[#023e7d]">Reservasi Anda telah tersimpan ke sistem kami.</p>
+                    <p class="font-semibold text-[#050820]">{{ session('success') }}</p>
+                    <p class="text-xs text-[#9a6922]">Reservasi Anda telah tersimpan ke sistem kami.</p>
                 </div>
             </div>
             @if(session('wa_url'))
-            <a href="{{ session('wa_url') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0353a4] hover:bg-[#023e7d] text-white font-semibold text-xs transition shrink-0">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            <a href="{{ session('wa_url') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#001845] hover:bg-[#050820] border border-[#d49f4a]/50 text-white font-semibold text-xs transition shrink-0">
+                <svg class="w-4 h-4 fill-current text-[#e7af52]" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
                 Chat WhatsApp Sekarang
             </a>
             @endif
@@ -206,7 +207,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-[#001845] text-slate-400 pt-16 pb-12 border-t border-[#002855]">
+    <footer class="bg-[#050820] text-slate-400 pt-16 pb-12 border-t-2 border-[#d49f4a]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
                 <!-- Brand Info -->
@@ -218,36 +219,45 @@
                         Penyedia private office siap huni, virtual office legalitas resmi PT/CV, dan fasilitas meeting room di BSD, Tangerang.
                     </p>
                     <div class="pt-2 flex items-center gap-2.5 text-slate-400">
-                        <span class="w-2 h-2 rounded-full bg-[#0466c8]"></span>
+                        <span class="w-2 h-2 rounded-full bg-[#e7af52]"></span>
                         <span class="text-xs text-slate-300">Jam Operasional: 08:00 - 20:00 WIB</span>
                     </div>
                 </div>
 
                 <!-- Nav Column 1 -->
                 <div>
-                    <h4 class="text-white text-sm font-semibold tracking-wider uppercase mb-4">Layanan Ruangan</h4>
+                    <h4 class="text-white text-sm font-semibold tracking-wider uppercase mb-4 flex items-center gap-2">
+                        <span class="w-1.5 h-3.5 bg-[#d49f4a] inline-block"></span>
+                        <span>Layanan Ruangan</span>
+                    </h4>
                     <ul class="space-y-2.5 text-sm">
-                        <li><a href="{{ route('rooms.catalog', ['category' => 'private_office']) }}" class="hover:text-[#75afee] transition">Private Office Suite</a></li>
-                        <li><a href="{{ route('rooms.catalog', ['category' => 'meeting_room']) }}" class="hover:text-[#75afee] transition">Meeting Room (Fasilitas)</a></li>
-                        <li><a href="{{ route('rooms.catalog') }}" class="hover:text-[#75afee] transition">Katalog Our Space</a></li>
+                        <li><a href="{{ route('rooms.catalog', ['category' => 'private_office']) }}" class="hover:text-[#e7af52] transition">Private Office Suite</a></li>
+                        <li><a href="{{ route('rooms.catalog', ['category' => 'meeting_room']) }}" class="hover:text-[#e7af52] transition">Meeting Room (Fasilitas)</a></li>
+                        <li><a href="{{ route('rooms.catalog') }}" class="hover:text-[#e7af52] transition">Katalog Our Space</a></li>
                     </ul>
                 </div>
 
                 <!-- Nav Column 2 -->
                 <div>
-                    <h4 class="text-white text-sm font-semibold tracking-wider uppercase mb-4">Virtual Office</h4>
+                    <h4 class="text-white text-sm font-semibold tracking-wider uppercase mb-4 flex items-center gap-2">
+                        <span class="w-1.5 h-3.5 bg-[#d49f4a] inline-block"></span>
+                        <span>Virtual Office</span>
+                    </h4>
                     <ul class="space-y-2.5 text-sm">
-                        <li><a href="{{ route('home') }}#virtual-office" class="hover:text-[#75afee] transition">Alamat Domisili PT & CV</a></li>
-                        <li><a href="{{ route('home') }}#virtual-office" class="hover:text-[#75afee] transition">Pengurusan Zonasi PKP</a></li>
-                        <li><a href="{{ route('home') }}#virtual-office" class="hover:text-[#75afee] transition">Layanan Penanganan Surat</a></li>
-                        <li><a href="{{ route('home') }}#virtual-office" class="hover:text-[#75afee] transition">Nomor Telepon Khusus & Kuota</a></li>
-                        <li><a href="{{ route('blog.index') }}" class="hover:text-[#75afee] transition">Blog & Artikel Bisnis</a></li>
+                        <li><a href="{{ route('home') }}#virtual-office" class="hover:text-[#e7af52] transition">Alamat Domisili PT & CV</a></li>
+                        <li><a href="{{ route('home') }}#virtual-office" class="hover:text-[#e7af52] transition">Pengurusan Zonasi PKP</a></li>
+                        <li><a href="{{ route('home') }}#virtual-office" class="hover:text-[#e7af52] transition">Layanan Penanganan Surat</a></li>
+                        <li><a href="{{ route('home') }}#virtual-office" class="hover:text-[#e7af52] transition">Nomor Telepon Khusus & Kuota</a></li>
+                        <li><a href="{{ route('blog.index') }}" class="hover:text-[#e7af52] transition">Blog & Artikel Bisnis</a></li>
                     </ul>
                 </div>
 
                 <!-- Contact & Office -->
                 <div>
-                    <h4 class="text-white text-sm font-semibold tracking-wider uppercase mb-4">Hubungi Kami</h4>
+                    <h4 class="text-white text-sm font-semibold tracking-wider uppercase mb-4 flex items-center gap-2">
+                        <span class="w-1.5 h-3.5 bg-[#d49f4a] inline-block"></span>
+                        <span>Hubungi Kami</span>
+                    </h4>
                     <p class="text-sm text-slate-300 mb-2"><strong>KonsulinSpace Hub:</strong></p>
                     <p class="text-xs text-slate-400 leading-relaxed mb-4">
                         Greenwich Business Park, Blok B1<br>
@@ -255,20 +265,20 @@
                     </p>
                     <div class="space-y-1.5 text-xs">
                         <p class="flex items-center gap-2 text-slate-300">
-                            <span class="text-[#75afee]">WA:</span> <a href="https://wa.me/{{ config('services.whatsapp.number', '6285183440300') }}" target="_blank" rel="noopener noreferrer" data-track-cta="whatsapp" data-cta-label="footer_whatsapp_admin_kspace" class="hover:text-white transition">Admin K-Space: {{ config('services.whatsapp.display', '085183440300') }}</a>
+                            <span class="text-[#e7af52] font-semibold">WA:</span> <a href="https://wa.me/{{ config('services.whatsapp.number', '6285183440300') }}" target="_blank" rel="noopener noreferrer" data-track-cta="whatsapp" data-cta-label="footer_whatsapp_admin_kspace" class="hover:text-[#f7c666] transition">Admin K-Space: {{ config('services.whatsapp.display', '085183440300') }}</a>
                         </p>
                         <p class="flex items-center gap-2 text-slate-300">
-                            <span class="text-[#75afee]">Email:</span> hello@konsulinspace.com
+                            <span class="text-[#e7af52] font-semibold">Email:</span> hello@konsulinspace.com
                         </p>
                     </div>
                 </div>
             </div>
 
-            <div class="pt-8 border-t border-[#002855] text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="pt-8 border-t border-[#d49f4a]/20 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <p>&copy; {{ date('Y') }} KonsulinSpace. Hak Cipta Dilindungi Undang-Undang.</p>
                 <div class="flex items-center gap-6">
-                    <a href="{{ route('home') }}#faq" class="hover:text-slate-400 transition">FAQ</a>
-                    <a href="{{ route('contact') }}" class="hover:text-slate-400 transition">Kontak & Reservasi</a>
+                    <a href="{{ route('home') }}#faq" class="hover:text-[#e7af52] transition">FAQ</a>
+                    <a href="{{ route('contact') }}" class="hover:text-[#e7af52] transition">Kontak & Reservasi</a>
                 </div>
             </div>
         </div>
@@ -278,15 +288,15 @@
     <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 select-none">
         
         <!-- Scroll to Top Button (Diatas Button WhatsApp) -->
-        <button type="button" id="scrollToTopBtn" aria-label="Scroll ke Atas" title="Kembali ke atas" class="opacity-0 pointer-events-none translate-y-3 transition-all duration-300 w-11 h-11 rounded-full bg-white text-slate-700 hover:text-[#0353a4] hover:bg-slate-50 border border-slate-200 shadow-md flex items-center justify-center active:scale-95 group focus:outline-none cursor-pointer">
+        <button type="button" id="scrollToTopBtn" aria-label="Scroll ke Atas" title="Kembali ke atas" class="opacity-0 pointer-events-none translate-y-3 transition-all duration-300 w-11 h-11 rounded-full bg-white text-[#001845] hover:text-[#9a6922] hover:bg-[#fdf8ee] border border-[#d49f4a]/40 shadow-md flex items-center justify-center active:scale-95 group focus:outline-none cursor-pointer">
             <svg class="w-5 h-5 transform group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/>
             </svg>
         </button>
 
         <!-- Floating WhatsApp CTA Button -->
-        <a href="https://wa.me/{{ config('services.whatsapp.number', '6285183440300') }}?text=Halo%20Admin%20K-Space,%20saya%20tertarik%20dengan%20layanan%20Private%20Office%20/%20Virtual%20Office." target="_blank" rel="noopener noreferrer" data-track-cta="whatsapp" data-cta-label="floating_whatsapp_admin_kspace" class="flex items-center gap-2.5 bg-[#0353a4] hover:bg-[#023e7d] text-white px-4 py-3 rounded-full shadow-lg shadow-[#0353a4]/40 hover:scale-105 active:scale-95 transition">
-            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+        <a href="https://wa.me/{{ config('services.whatsapp.number', '6285183440300') }}?text=Halo%20Admin%20K-Space,%20saya%20tertarik%20dengan%20layanan%20Private%20Office%20/%20Virtual%20Office." target="_blank" rel="noopener noreferrer" data-track-cta="whatsapp" data-cta-label="floating_whatsapp_admin_kspace" class="flex items-center gap-2.5 bg-[#001845] hover:bg-[#050820] border border-[#d49f4a]/60 text-white px-4 py-3 rounded-full shadow-lg shadow-[#050820]/30 hover:scale-105 active:scale-95 transition">
+            <svg class="w-6 h-6 fill-current text-[#e7af52]" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
             <span class="text-sm font-semibold hidden sm:inline">WhatsApp Admin K-Space</span>
         </a>
     </div>

@@ -1383,4 +1383,61 @@ class KonsulinSpaceTest extends TestCase
         $this->assertNull($popup->description);
         $this->assertFalse($popup->has_description);
     }
+
+    public function test_all_pages_apply_logo_matching_navy_and_gold_accents()
+    {
+        $room = Room::create([
+            'name' => 'Navy Gold Suite',
+            'category' => 'private_office',
+            'price_monthly' => 5500000,
+            'status' => 'available',
+        ]);
+        $article = Article::create([
+            'title' => 'Panduan Bisnis Navy Gold',
+            'category' => 'Tips Bisnis',
+            'content' => '<p>Konten artikel.</p>',
+            'status' => 'published',
+            'published_at' => now(),
+        ]);
+
+        $publicPages = [
+            '/',
+            '/rooms',
+            '/rooms/' . $room->slug,
+            '/blog',
+            '/blog/' . $article->slug,
+            '/kontak',
+        ];
+
+        foreach ($publicPages as $url) {
+            $res = $this->get($url);
+            $res->assertStatus(200);
+            $res->assertSee('#050820', false);
+            $res->assertSee('#001845', false);
+            $res->assertSee('#d49f4a', false);
+        }
+
+        $loginRes = $this->get('/admin/login');
+        $loginRes->assertStatus(200);
+        $loginRes->assertSee('#050820', false);
+        $loginRes->assertSee('#d49f4a', false);
+
+        $adminPages = [
+            '/admin',
+            '/admin/rooms',
+            '/admin/virtual-offices',
+            '/admin/hero-slides',
+            '/admin/popup',
+            '/admin/articles',
+            '/admin/inquiries',
+            '/admin/profile',
+        ];
+
+        foreach ($adminPages as $url) {
+            $res = $this->actingAs($this->admin)->get($url);
+            $res->assertStatus(200);
+            $res->assertSee('#050820', false);
+            $res->assertSee('#d49f4a', false);
+        }
+    }
 }

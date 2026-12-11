@@ -5,7 +5,7 @@
 @section('page_subtitle', 'Atur harga paket domisili, daftar fasilitas yang didapat, status paket, dan badge populer')
 
 @section('topbar_actions')
-<a href="{{ route('admin.virtual-offices.create') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0353a4] text-white text-xs font-semibold hover:bg-[#023e7d] transition shadow-sm shadow-[#0353a4]/30">
+<a href="{{ route('admin.virtual-offices.create') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#001845] border border-[#d49f4a]/50 text-white text-xs font-semibold hover:bg-[#050820] transition shadow-sm shadow-[#050820]/20">
     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
     <span>Tambah Paket Baru</span>
 </a>
@@ -18,7 +18,7 @@
     <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs">
         <form method="GET" action="{{ route('admin.virtual-offices.index') }}" class="flex flex-col sm:flex-row gap-3 items-center justify-between">
             <div class="w-full sm:w-80 relative">
-                <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama atau tagline paket..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#0353a4] focus:border-[#0353a4] outline-none">
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama atau tagline paket..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#d49f4a]/40 focus:border-[#001845] outline-none">
                 <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
             </div>
 
@@ -62,16 +62,16 @@
                         <!-- Package Name & Badges -->
                         <td class="py-4 px-4 sm:px-6">
                             <div class="flex items-start gap-3">
-                                <div class="w-10 h-10 rounded-xl bg-[#edf4fc] text-[#0353a4] flex items-center justify-center font-bold text-sm shrink-0 border border-[#b0d0f4]">
+                                <div class="w-10 h-10 rounded-xl bg-[#fdf8ee] text-[#001845] flex items-center justify-center font-bold text-sm shrink-0 border border-[#e8d09e]">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
                                 </div>
                                 <div class="min-w-0">
                                     <div class="flex items-center gap-2">
-                                        <a href="{{ route('admin.virtual-offices.edit', $package->id) }}" class="font-bold text-slate-900 hover:text-[#0353a4] transition block truncate">
+                                        <a href="{{ route('admin.virtual-offices.edit', $package->id) }}" class="font-bold text-slate-900 hover:text-[#9a6922] transition block truncate">
                                             {{ $package->name }}
                                         </a>
                                         @if($package->is_popular)
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#0353a4] text-white">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#001845] border border-[#d49f4a]/50 text-white">
                                             Populer
                                         </span>
                                         @endif
@@ -108,7 +108,7 @@
                             @if($featuresCount > 0)
                             <div class="space-y-1 max-w-xs">
                                 <div class="flex items-center gap-1.5">
-                                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#edf4fc] text-[#023e7d] border border-[#b0d0f4]">
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#fdf8ee] text-[#9a6922] border border-[#e8d09e]">
                                         {{ $featuresCount }} Fasilitas
                                     </span>
                                 </div>
@@ -151,7 +151,7 @@
                         <!-- Actions -->
                         <td class="py-4 px-4 sm:px-6 text-right">
                             <div class="flex items-center justify-end gap-2">
-                                <a href="{{ route('admin.virtual-offices.edit', $package->id) }}" class="p-2 rounded-lg text-slate-500 hover:text-[#0353a4] hover:bg-[#edf4fc] transition" title="Edit Paket">
+                                <a href="{{ route('admin.virtual-offices.edit', $package->id) }}" class="p-2 rounded-lg text-slate-500 hover:text-[#9a6922] hover:bg-[#fdf8ee] transition" title="Edit Paket">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                 </a>
 
@@ -171,7 +171,7 @@
                             <div class="max-w-xs mx-auto space-y-3">
                                 <svg class="w-10 h-10 mx-auto text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/></svg>
                                 <p class="text-sm font-semibold text-slate-600">Tidak ada paket Virtual Office yang ditemukan</p>
-                                <a href="{{ route('admin.virtual-offices.create') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0353a4] text-white text-xs font-semibold hover:bg-[#023e7d] transition">
+                                <a href="{{ route('admin.virtual-offices.create') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#001845] border border-[#d49f4a]/50 text-white text-xs font-semibold hover:bg-[#050820] transition">
                                     Tambah Paket Pertama
                                 </a>
                             </div>

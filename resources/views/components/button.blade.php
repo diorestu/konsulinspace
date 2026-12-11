@@ -15,13 +15,13 @@
     };
 
     $variantClasses = match($variant) {
-        'primary' => 'bg-[#0353a4] hover:bg-[#023e7d] text-white shadow-xs',
-        'secondary' => 'bg-[#0466c8] hover:bg-[#0353a4] text-white shadow-xs',
-        'outline' => 'border border-slate-300 hover:border-slate-400 text-slate-700 hover:bg-slate-50',
-        'outline-primary' => 'border border-[#0353a4] text-[#0353a4] hover:bg-[#edf4fc]',
-        'dark' => 'bg-[#001845] hover:bg-[#002855] text-white',
+        'primary' => 'bg-[#001845] hover:bg-[#050820] border border-[#d49f4a]/50 text-white shadow-xs',
+        'secondary' => 'bg-[#d49f4a] hover:bg-[#e7af52] text-[#050820] font-bold shadow-xs',
+        'outline' => 'border border-slate-300 hover:border-[#d49f4a] text-[#050820] hover:bg-[#fdf8ee]',
+        'outline-primary' => 'border border-[#001845] text-[#001845] hover:bg-[#fdf8ee] hover:border-[#d49f4a]',
+        'dark' => 'bg-[#050820] hover:bg-[#001845] border border-[#d49f4a]/40 text-white',
         'danger' => 'bg-rose-600 hover:bg-rose-700 text-white shadow-xs',
-        default => 'bg-[#0353a4] hover:bg-[#023e7d] text-white',
+        default => 'bg-[#001845] hover:bg-[#050820] border border-[#d49f4a]/50 text-white',
     };
 @endphp
 

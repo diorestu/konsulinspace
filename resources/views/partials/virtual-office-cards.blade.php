@@ -34,10 +34,10 @@
     <div class="{{ $voPackages->isNotEmpty() ? 'mt-14 pt-12 border-t border-slate-200/80' : '' }}">
         @if($voPackages->isNotEmpty())
         <div class="mb-8 text-center max-w-xl mx-auto">
-            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#edf4fc] text-[#0353a4] mb-2">
+            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#fdf8ee] text-[#9a6922] border border-[#e8d09e] mb-2">
                 Bundling Legalitas Usaha
             </span>
-            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Paket Pendirian Perusahaan + Virtual Office</h3>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-[#050820] tracking-tight">Paket Pendirian Perusahaan + Virtual Office</h3>
             <p class="text-xs sm:text-sm text-slate-500 mt-1.5">Solusi satu atap pendirian badan usaha resmi beserta alamat domisili komersial 1 tahun di BSD City.</p>
         </div>
         @endif

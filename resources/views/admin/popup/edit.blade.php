@@ -24,16 +24,16 @@
                 Status Tampil Popup <span class="text-rose-500">*</span>
             </label>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <label class="relative flex items-start p-4 rounded-xl border-2 cursor-pointer transition has-[:checked]:border-[#0353a4] has-[:checked]:bg-[#edf4fc]/30 border-slate-200 hover:border-slate-300">
-                    <input type="radio" name="status" value="active" {{ old('status', $popup->status) === 'active' ? 'checked' : '' }} class="mt-1 text-[#0353a4] focus:ring-[#0353a4]">
+                <label class="relative flex items-start p-4 rounded-xl border-2 cursor-pointer transition has-[:checked]:border-[#d49f4a] has-[:checked]:bg-[#fdf8ee]/60 border-slate-200 hover:border-slate-300">
+                    <input type="radio" name="status" value="active" {{ old('status', $popup->status) === 'active' ? 'checked' : '' }} class="mt-1 text-[#001845] focus:ring-[#d49f4a]/40">
                     <div class="ml-3">
                         <span class="block text-sm font-bold text-slate-900">Aktif (Tampilkan)</span>
                         <span class="block text-xs text-slate-500 mt-0.5">Popup muncul otomatis di tengah layar 1 detik setelah pengunjung membuka landing page.</span>
                     </div>
                 </label>
 
-                <label class="relative flex items-start p-4 rounded-xl border-2 cursor-pointer transition has-[:checked]:border-[#0353a4] has-[:checked]:bg-[#edf4fc]/30 border-slate-200 hover:border-slate-300">
-                    <input type="radio" name="status" value="inactive" {{ old('status', $popup->status) === 'inactive' ? 'checked' : '' }} class="mt-1 text-[#0353a4] focus:ring-[#0353a4]">
+                <label class="relative flex items-start p-4 rounded-xl border-2 cursor-pointer transition has-[:checked]:border-[#d49f4a] has-[:checked]:bg-[#fdf8ee]/60 border-slate-200 hover:border-slate-300">
+                    <input type="radio" name="status" value="inactive" {{ old('status', $popup->status) === 'inactive' ? 'checked' : '' }} class="mt-1 text-[#001845] focus:ring-[#d49f4a]/40">
                     <div class="ml-3">
                         <span class="block text-sm font-bold text-slate-900">Nonaktif (Sembunyikan)</span>
                         <span class="block text-xs text-slate-500 mt-0.5">Popup tidak akan ditampilkan di landing page sementara waktu.</span>
@@ -69,7 +69,7 @@
                     <label for="image_file" class="block text-xs font-semibold text-slate-700 mb-1.5">
                         Upload File Gambar Baru
                     </label>
-                    <input type="file" name="image_file" id="image_file" accept="image/jpeg,image/png,image/webp,image/gif,image/*" class="w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#edf4fc] file:text-[#0353a4] hover:file:bg-[#d6e6f9] file:cursor-pointer border border-slate-200 rounded-xl p-2">
+                    <input type="file" name="image_file" id="image_file" accept="image/jpeg,image/png,image/webp,image/gif,image/*" class="w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#fdf8ee] file:text-[#001845] hover:file:bg-[#fbf1da] file:cursor-pointer border border-slate-200 rounded-xl p-2">
                     <p id="imageFileHint" class="text-[11px] text-slate-400 mt-1">Format: JPG, PNG, WebP, GIF (rasio ideal 4:2, otomatis dikompres jika &gt; 1,5 MB).</p>
                     @error('image_file')
                     <p class="text-xs text-rose-600 mt-1.5">{{ $message }}</p>
@@ -80,7 +80,7 @@
                     <label for="image_url_input" class="block text-xs font-semibold text-slate-700 mb-1.5">
                         Atau URL Gambar Eksternal
                     </label>
-                    <input type="url" name="image_url_input" id="image_url_input" value="{{ old('image_url_input', str_starts_with((string) $popup->image_path, 'http') ? $popup->image_path : '') }}" placeholder="https://images.unsplash.com/photo-..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-[#0353a4] focus:border-[#0353a4] outline-none">
+                    <input type="url" name="image_url_input" id="image_url_input" value="{{ old('image_url_input', str_starts_with((string) $popup->image_path, 'http') ? $popup->image_path : '') }}" placeholder="https://images.unsplash.com/photo-..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-[#d49f4a]/40 focus:border-[#001845] outline-none">
                     @error('image_url_input')
                     <p class="text-xs text-rose-600 mt-1.5">{{ $message }}</p>
                     @enderror
@@ -101,7 +101,7 @@
                     <label for="badge_text" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
                         Label / Badge Atas (Opsional)
                     </label>
-                    <input type="text" name="badge_text" id="badge_text" value="{{ old('badge_text', $popup->badge_text) }}" placeholder="Contoh: Promo Spesial BSD" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#0353a4] focus:border-[#0353a4] outline-none">
+                    <input type="text" name="badge_text" id="badge_text" value="{{ old('badge_text', $popup->badge_text) }}" placeholder="Contoh: Promo Spesial BSD" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#d49f4a]/40 focus:border-[#001845] outline-none">
                     @error('badge_text')
                     <p class="text-xs text-rose-600 mt-1.5">{{ $message }}</p>
                     @enderror
@@ -112,7 +112,7 @@
                     <label for="title" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
                         Judul Popup (Opsional)
                     </label>
-                    <input type="text" name="title" id="title" value="{{ old('title', $popup->title) }}" placeholder="Contoh: Diskon Sewa Virtual Office" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#0353a4] focus:border-[#0353a4] outline-none">
+                    <input type="text" name="title" id="title" value="{{ old('title', $popup->title) }}" placeholder="Contoh: Diskon Sewa Virtual Office" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#d49f4a]/40 focus:border-[#001845] outline-none">
                     @error('title')
                     <p class="text-xs text-rose-600 mt-1.5">{{ $message }}</p>
                     @enderror
@@ -138,7 +138,7 @@
                     <label for="link_url" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
                         Link Tujuan Saat Popup Diklik
                     </label>
-                    <input type="text" name="link_url" id="link_url" value="{{ old('link_url', $popup->link_url) }}" placeholder="Contoh: #virtual-office, /rooms, atau https://wa.me/6285183440300" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-mono focus:ring-2 focus:ring-[#0353a4] focus:border-[#0353a4] outline-none">
+                    <input type="text" name="link_url" id="link_url" value="{{ old('link_url', $popup->link_url) }}" placeholder="Contoh: #virtual-office, /rooms, atau https://wa.me/6285183440300" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-mono focus:ring-2 focus:ring-[#d49f4a]/40 focus:border-[#001845] outline-none">
                     <p class="text-[11px] text-slate-400 mt-1">Seluruh area konten popup akan mengarah ke link ini saat diklik.</p>
                     @error('link_url')
                     <p class="text-xs text-rose-600 mt-1.5">{{ $message }}</p>
@@ -150,7 +150,7 @@
                     <label for="cta_text" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
                         Teks Tombol CTA (Opsional)
                     </label>
-                    <input type="text" name="cta_text" id="cta_text" value="{{ old('cta_text', $popup->cta_text) }}" placeholder="Contoh: Lihat Penawaran" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#0353a4] focus:border-[#0353a4] outline-none">
+                    <input type="text" name="cta_text" id="cta_text" value="{{ old('cta_text', $popup->cta_text) }}" placeholder="Contoh: Lihat Penawaran" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#d49f4a]/40 focus:border-[#001845] outline-none">
                     <p class="text-[11px] text-slate-400 mt-1">Tombol tampil jika teks CTA dan link tujuan diisi.</p>
                     @error('cta_text')
                     <p class="text-xs text-rose-600 mt-1.5">{{ $message }}</p>
@@ -161,7 +161,7 @@
     </div>
 
     <div class="flex items-center justify-end gap-3">
-        <button id="popupSubmitBtn" type="submit" class="px-6 py-2.5 rounded-xl bg-[#0353a4] hover:bg-[#023e7d] text-white font-semibold text-xs transition shadow-sm shadow-[#0353a4]/30">
+        <button id="popupSubmitBtn" type="submit" class="px-6 py-2.5 rounded-xl bg-[#001845] hover:bg-[#050820] border border-[#d49f4a]/50 text-white font-semibold text-xs transition shadow-sm shadow-[#050820]/20">
             Simpan Pengaturan Popup
         </button>
     </div>

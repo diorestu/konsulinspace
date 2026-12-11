@@ -28,31 +28,31 @@
         }
     </style>
 </head>
-<body class="bg-[#001845] min-h-screen flex items-center justify-center p-4">
+<body class="bg-[#050820] min-h-screen flex items-center justify-center p-4">
 
     <div class="w-full max-w-md">
         <!-- Logo & Brand Header -->
         <div class="text-center mb-8">
             <img src="{{ asset('images/konsulinspace-logo-white.png') }}" alt="KonsulinSpace Logo" class="h-[100px] w-auto object-contain mx-auto mb-3">
-            <p class="text-slate-400 text-sm">Portal Admin & Manajemen Ruangan</p>
+            <p class="text-[#e7af52]/90 text-sm font-medium">Portal Admin & Manajemen Ruangan</p>
         </div>
 
         <!-- Login Card -->
-        <div class="bg-white rounded-2xl shadow-2xl p-8 border border-slate-100">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 border border-[#d49f4a]/30 border-t-4 border-t-[#d49f4a]">
             <div class="mb-6">
-                <h2 class="text-lg font-bold text-slate-900">Masuk ke Dashboard</h2>
+                <h2 class="text-lg font-bold text-[#050820]">Masuk ke Dashboard</h2>
                 <p class="text-xs text-slate-500 mt-1">Masukkan kredensial administrator Anda untuk melanjutkan.</p>
             </div>
 
             <!-- Demo Credentials Helper -->
-            <div class="mb-6 p-3.5 bg-[#edf4fc] rounded-xl border border-[#b0d0f4] text-xs text-[#023e7d]">
-                <div class="flex items-center gap-1.5 font-bold mb-1 text-[#002855]">
-                    <svg class="w-4 h-4 text-[#0353a4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div class="mb-6 p-3.5 bg-[#fdf8ee] rounded-xl border border-[#e8d09e] text-xs text-[#001845]">
+                <div class="flex items-center gap-1.5 font-bold mb-1 text-[#050820]">
+                    <svg class="w-4 h-4 text-[#9a6922]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     Kredensial Default:
                 </div>
                 <div class="flex flex-col gap-0.5 text-slate-700">
-                    <p><span class="font-medium">Email:</span> <code class="bg-[#d6e6f9] px-1.5 py-0.5 rounded text-[#002855] font-mono">admin@konsulinspace.com</code></p>
-                    <p><span class="font-medium">Password:</span> <code class="bg-[#d6e6f9] px-1.5 py-0.5 rounded text-[#002855] font-mono">password</code></p>
+                    <p><span class="font-medium">Email:</span> <code class="bg-[#fbf1da] px-1.5 py-0.5 rounded text-[#050820] font-mono">admin@konsulinspace.com</code></p>
+                    <p><span class="font-medium">Password:</span> <code class="bg-[#fbf1da] px-1.5 py-0.5 rounded text-[#050820] font-mono">password</code></p>
                 </div>
             </div>
 
@@ -71,10 +71,10 @@
 
                 <div class="flex items-center justify-between text-xs pt-1">
                     <label class="flex items-center gap-2 text-slate-600 cursor-pointer">
-                        <input type="checkbox" name="remember" class="w-4 h-4 rounded text-[#0353a4] focus:ring-[#0353a4] border-slate-300" checked>
+                        <input type="checkbox" name="remember" class="w-4 h-4 rounded text-[#001845] focus:ring-[#d49f4a] border-slate-300" checked>
                         <span>Ingat Sesi Saya</span>
                     </label>
-                    <a href="{{ route('home') }}" class="text-[#0353a4] hover:text-[#023e7d] font-medium">Kembali ke Web</a>
+                    <a href="{{ route('home') }}" class="text-[#001845] hover:text-[#9a6922] font-medium">Kembali ke Web</a>
                 </div>
 
                 <div class="pt-2">

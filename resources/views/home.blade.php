@@ -8,7 +8,7 @@
 @section('content')
 
 <!-- Hero Carousel Section (Full-Width 21:9, Auto-Sliding 6s) -->
-<section id="heroCarousel" class="relative w-full overflow-hidden bg-[#000814] select-none min-h-[460px] sm:min-h-[500px] md:min-h-0 md:aspect-[21/9]" aria-label="Hero Carousel">
+<section id="heroCarousel" class="relative w-full overflow-hidden bg-[#050820] select-none min-h-[460px] sm:min-h-[500px] md:min-h-0 md:aspect-[21/9]" aria-label="Hero Carousel">
     
     <!-- Slides Container -->
     <div class="relative w-full h-full">
@@ -17,14 +17,14 @@
             <img src="{{ $slide->random_product_image_url ?? $slide->image_url }}" alt="{{ $slide->title ?: 'Banner KonsulinSpace' }}" class="w-full h-full object-cover">
             
             @if($slide->slide_type === 'with_text')
-            <div class="absolute inset-0 bg-gradient-to-r from-[#000814]/95 via-[#001845]/80 to-transparent"></div>
-            <div class="absolute inset-0 bg-gradient-to-t from-[#000814]/80 via-transparent to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#050820]/95 via-[#001845]/80 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#050820]/80 via-transparent to-transparent"></div>
             
             <div class="absolute inset-0 flex items-center">
                 <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-12 py-10">
                     <div class="max-w-2xl space-y-4 sm:space-y-5 text-white">
                         @if($slide->badge_text)
-                        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#0353a4]/60 border border-[#75afee]/40 text-[#75afee] tracking-wide">
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#050820]/75 border border-[#e7af52]/60 text-[#f7c666] tracking-wide">
                             {{ $slide->badge_text }}
                         </span>
                         @endif
@@ -47,7 +47,7 @@
                                 $isPrimaryWa = str_contains($slide->cta_primary_link ?? '', 'wa.me');
                                 $isPrimaryCall = str_contains(strtolower($slide->cta_primary_text), 'pesan');
                             @endphp
-                            <a href="{{ $slide->cta_primary_link ?: '#ruangan' }}" @if($isPrimaryWa) target="_blank" rel="noopener noreferrer" data-track-cta="whatsapp" data-cta-label="hero_slide_{{ $index }}_cta_primary" @endif class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0353a4] hover:bg-[#023e7d] text-white font-semibold text-xs sm:text-sm text-center shadow-md shadow-[#0353a4]/30 transition">
+                            <a href="{{ $slide->cta_primary_link ?: '#ruangan' }}" @if($isPrimaryWa) target="_blank" rel="noopener noreferrer" data-track-cta="whatsapp" data-cta-label="hero_slide_{{ $index }}_cta_primary" @endif class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#d49f4a] hover:bg-[#e7af52] text-[#050820] font-bold text-xs sm:text-sm text-center shadow-md shadow-[#d49f4a]/25 transition">
                                 @if($isPrimaryCall)
                                 <svg class="w-4 h-4 shrink-0 fill-none stroke-current" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
@@ -62,9 +62,9 @@
                                 $isSecondaryWa = str_contains($slide->cta_secondary_link ?? '', 'wa.me');
                                 $isSecondaryCall = str_contains(strtolower($slide->cta_secondary_text), 'pesan');
                             @endphp
-                            <a href="{{ $slide->cta_secondary_link ?: route('contact') }}" @if($isSecondaryWa) target="_blank" rel="noopener noreferrer" data-track-cta="whatsapp" data-cta-label="hero_slide_{{ $index }}_cta_secondary" @endif class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/30 hover:border-white text-white font-semibold text-xs sm:text-sm text-center backdrop-blur-sm transition">
+                            <a href="{{ $slide->cta_secondary_link ?: route('contact') }}" @if($isSecondaryWa) target="_blank" rel="noopener noreferrer" data-track-cta="whatsapp" data-cta-label="hero_slide_{{ $index }}_cta_secondary" @endif class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-[#e7af52]/55 hover:border-[#f7c666] hover:bg-[#e7af52]/10 text-white font-semibold text-xs sm:text-sm text-center backdrop-blur-sm transition">
                                 @if($isSecondaryCall)
-                                <svg class="w-4 h-4 shrink-0 fill-none stroke-current" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <svg class="w-4 h-4 shrink-0 fill-none stroke-current text-[#e7af52]" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
                                 </svg>
                                 @endif
@@ -83,7 +83,7 @@
         <!-- Fallback if empty -->
         <div class="carousel-slide absolute inset-0 opacity-100 z-10" data-slide-index="0">
             <img src="{{ $fallbackHeroImage ?? 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2100&q=80' }}" alt="Ruang Kerja KonsulinSpace Greenwich BSD" class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-r from-[#000814]/95 via-[#001845]/80 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#050820]/95 via-[#001845]/80 to-transparent"></div>
             <div class="absolute inset-0 flex items-center">
                 <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-12 py-10 text-white">
                     <h1 class="text-3xl sm:text-5xl font-extrabold">Ruang Kerja & Virtual Office BSD</h1>
@@ -94,27 +94,27 @@
     </div>
 
     <!-- Navigation Arrows -->
-    <button type="button" id="carouselPrevBtn" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/35 hover:bg-[#0353a4] text-white border border-white/20 backdrop-blur-md flex items-center justify-center transition shadow-lg focus:outline-none" aria-label="Slide Sebelumnya">
+    <button type="button" id="carouselPrevBtn" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#050820]/50 hover:bg-[#001845] text-white hover:text-[#f7c666] border border-white/20 hover:border-[#d49f4a] backdrop-blur-md flex items-center justify-center transition shadow-lg focus:outline-none" aria-label="Slide Sebelumnya">
         <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
     </button>
-    <button type="button" id="carouselNextBtn" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/35 hover:bg-[#0353a4] text-white border border-white/20 backdrop-blur-md flex items-center justify-center transition shadow-lg focus:outline-none" aria-label="Slide Selanjutnya">
+    <button type="button" id="carouselNextBtn" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#050820]/50 hover:bg-[#001845] text-white hover:text-[#f7c666] border border-white/20 hover:border-[#d49f4a] backdrop-blur-md flex items-center justify-center transition shadow-lg focus:outline-none" aria-label="Slide Selanjutnya">
         <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
     </button>
 
     <!-- Indicators (Dots / Pills) -->
     <div id="carouselIndicators" class="absolute bottom-5 sm:bottom-7 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
         @foreach($heroSlides ?? [] as $index => $slide)
-        <button type="button" data-slide-to="{{ $index }}" class="carousel-dot h-2 {{ $index === 0 ? 'w-8 bg-[#75afee]' : 'w-2.5 bg-white/40 hover:bg-white/70' }} rounded-full transition-all duration-300 focus:outline-none" aria-label="Ke Slide {{ $index + 1 }}"></button>
+        <button type="button" data-slide-to="{{ $index }}" class="carousel-dot h-2 {{ $index === 0 ? 'w-8 bg-[#e7af52]' : 'w-2.5 bg-white/40 hover:bg-white/70' }} rounded-full transition-all duration-300 focus:outline-none" aria-label="Ke Slide {{ $index + 1 }}"></button>
         @endforeach
     </div>
 </section>
 
 <!-- Stats Bar below Carousel -->
-<div class="bg-[#001845] border-b border-slate-800 py-6 text-white">
+<div class="bg-[#050820] border-b-2 border-[#d49f4a]/50 py-6 text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div>
-                <p class="text-xl sm:text-2xl font-extrabold text-[#75afee]">Greenwich</p>
+                <p class="text-xl sm:text-2xl font-extrabold text-[#e7af52]">Greenwich</p>
                 <p class="text-xs text-slate-400 mt-0.5">Business Park BSD</p>
             </div>
             <div>
@@ -126,7 +126,7 @@
                 <p class="text-xs text-slate-400 mt-0.5">Internet Fiber</p>
             </div>
             <div>
-                <p class="text-xl sm:text-2xl font-extrabold text-white">24/7</p>
+                <p class="text-xl sm:text-2xl font-extrabold text-[#e7af52]">24/7</p>
                 <p class="text-xs text-slate-400 mt-0.5">Akses Member</p>
             </div>
         </div>
@@ -137,42 +137,43 @@
 <section id="layanan" class="py-16 bg-white border-b border-slate-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-10 max-w-2xl">
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Layanan Kami</h2>
+            <div class="w-10 h-1 bg-[#d49f4a] mb-3"></div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#050820] tracking-tight">Layanan Kami</h2>
             <p class="text-xs sm:text-sm text-slate-500 mt-1.5">Layanan kantor privat dan domisili usaha resmi yang siap digunakan di Greenwich Business Park, BSD City.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <!-- 1. Private Office -->
-            <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-[#0353a4] transition group flex flex-col justify-between">
+            <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-[#d49f4a] transition group flex flex-col justify-between">
                 <div>
-                    <div class="w-11 h-11 rounded-xl bg-[#edf4fc] text-[#002855] flex items-center justify-center mb-4">
+                    <div class="w-11 h-11 rounded-xl bg-[#001845] text-[#e7af52] border border-[#d49f4a]/40 flex items-center justify-center mb-4">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/></svg>
                     </div>
-                    <h3 class="text-lg font-bold text-slate-900 group-hover:text-[#0353a4] transition">Private Office</h3>
+                    <h3 class="text-lg font-bold text-[#050820] group-hover:text-[#001845] transition">Private Office</h3>
                     <p class="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">
                         Ruang kantor privat siap pakai (fully-furnished) dengan akses kunci mandiri 24/7, internet fiber berkecepatan tinggi, serta akses fasilitas tambahan Meeting Room.
                     </p>
                 </div>
-                <a href="{{ route('rooms.catalog', ['category' => 'private_office']) }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0353a4] hover:text-[#023e7d] mt-5">
+                <a href="{{ route('rooms.catalog', ['category' => 'private_office']) }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#001845] hover:text-[#9a6922] mt-5 transition">
                     <span>Lihat Unit Private Office</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    <svg class="w-3.5 h-3.5 text-[#d49f4a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </a>
             </div>
 
             <!-- 2. Virtual Office -->
-            <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-[#0353a4] transition group flex flex-col justify-between">
+            <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-[#d49f4a] transition group flex flex-col justify-between">
                 <div>
-                    <div class="w-11 h-11 rounded-xl bg-[#edf4fc] text-[#023e7d] flex items-center justify-center mb-4">
+                    <div class="w-11 h-11 rounded-xl bg-[#001845] text-[#e7af52] border border-[#d49f4a]/40 flex items-center justify-center mb-4">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
                     </div>
-                    <h3 class="text-lg font-bold text-slate-900 group-hover:text-[#023e7d] transition">Virtual Office</h3>
+                    <h3 class="text-lg font-bold text-[#050820] group-hover:text-[#001845] transition">Virtual Office</h3>
                     <p class="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">
                         Alamat komersial resmi PT. Address &amp; Mail di zonasi perkantoran BSD untuk legalitas PT/CV dan pengurusan PKP, lengkap dengan fasilitas Meeting Room 4 jam/bulan.
                     </p>
                 </div>
-                <a href="#virtual-office" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0353a4] hover:text-[#023e7d] mt-5">
+                <a href="#virtual-office" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#001845] hover:text-[#9a6922] mt-5 transition">
                     <span>Pilih Paket Virtual Office</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    <svg class="w-3.5 h-3.5 text-[#d49f4a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </a>
             </div>
         </div>
@@ -184,15 +185,15 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-                <span class="text-xs font-bold text-[#0353a4] uppercase tracking-wider block mb-1">Rekomendasi Utama</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Pilihan Ruangan Terpopuler</h2>
+                <span class="text-xs font-bold text-[#9a6922] uppercase tracking-wider block mb-1">Rekomendasi Utama</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#050820] tracking-tight">Pilihan Ruangan Terpopuler</h2>
                 <p class="text-xs sm:text-sm text-slate-500 mt-1">4 Ruangan favorit profesional & tim berkembang di BSD City.</p>
             </div>
 
             <div>
-                <a href="{{ route('rooms.catalog') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0353a4] hover:text-[#023e7d] transition group">
+                <a href="{{ route('rooms.catalog') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#001845] hover:text-[#9a6922] transition group">
                     <span>Lihat Seluruh Ruangan (Katalog Lengkap)</span>
-                    <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-4 h-4 text-[#d49f4a] transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                     </svg>
                 </a>
@@ -211,13 +212,13 @@
         </div>
 
         <!-- Banner Arahkan ke Halaman Khusus Ruangan -->
-        <div class="mt-12 p-8 rounded-3xl bg-white border border-slate-200 text-center shadow-xs">
-            <h3 class="text-lg font-bold text-slate-900">Mencari Ruangan Lain?</h3>
+        <div class="mt-12 p-8 rounded-3xl bg-white border border-[#d49f4a]/35 text-center shadow-xs">
+            <h3 class="text-lg font-bold text-[#050820]">Mencari Ruangan Lain?</h3>
             <p class="text-xs text-slate-500 mt-1 max-w-lg mx-auto">Lihat pilihan lengkap unit Private Office dan fasilitas tambahan Meeting Room di KonsulinSpace BSD City.</p>
             <div class="mt-5">
-                <a href="{{ route('rooms.catalog') }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#001845] hover:bg-[#0353a4] text-white text-xs sm:text-sm font-semibold transition shadow-sm group">
+                <a href="{{ route('rooms.catalog') }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#001845] hover:bg-[#050820] border border-[#d49f4a]/50 text-white text-xs sm:text-sm font-semibold transition shadow-sm group">
                     <span>Buka Katalog Lengkap Seluruh Ruangan</span>
-                    <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-4 h-4 text-[#e7af52] transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                     </svg>
                 </a>
@@ -230,7 +231,8 @@
 <section id="virtual-office" class="py-16 bg-white border-t border-slate-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-10 text-center max-w-xl mx-auto">
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Paket Virtual Office</h2>
+            <div class="w-12 h-1 bg-[#d49f4a] mx-auto mb-3"></div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#050820] tracking-tight">Paket Virtual Office</h2>
             <p class="text-xs sm:text-sm text-slate-500 mt-2">Alamat domisili komersial resmi untuk legalitas perusahaan Anda di Greenwich Business Park, BSD City.</p>
         </div>
 
@@ -239,43 +241,44 @@
 </section>
 
 <!-- Fasilitas -->
-<section id="fasilitas" class="py-16 bg-[#001845] text-white">
+<section id="fasilitas" class="py-16 bg-[#050820] text-white border-t border-b border-[#d49f4a]/35">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-10 text-center">
+            <div class="w-12 h-1 bg-[#d49f4a] mx-auto mb-3"></div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Fasilitas Termasuk</h2>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-            <div class="p-4 rounded-xl bg-[#002855] border border-[#023e7d] text-center">
-                <div class="w-9 h-9 rounded-lg bg-[#0353a4]/40 text-[#75afee] flex items-center justify-center mx-auto mb-2">
+            <div class="p-4 rounded-xl bg-[#001845] border border-[#d49f4a]/25 hover:border-[#e7af52]/60 transition text-center">
+                <div class="w-9 h-9 rounded-lg bg-[#d49f4a]/15 text-[#e7af52] flex items-center justify-center mx-auto mb-2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                 </div>
                 <h4 class="text-xs font-bold">WiFi 300 Mbps</h4>
             </div>
 
-            <div class="p-4 rounded-xl bg-[#002855] border border-[#023e7d] text-center">
-                <div class="w-9 h-9 rounded-lg bg-[#0353a4]/40 text-[#75afee] flex items-center justify-center mx-auto mb-2">
+            <div class="p-4 rounded-xl bg-[#001845] border border-[#d49f4a]/25 hover:border-[#e7af52]/60 transition text-center">
+                <div class="w-9 h-9 rounded-lg bg-[#d49f4a]/15 text-[#e7af52] flex items-center justify-center mx-auto mb-2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 </div>
                 <h4 class="text-xs font-bold">Akses 24 Jam</h4>
             </div>
 
-            <div class="p-4 rounded-xl bg-[#002855] border border-[#023e7d] text-center">
-                <div class="w-9 h-9 rounded-lg bg-[#0353a4]/40 text-[#75afee] flex items-center justify-center mx-auto mb-2">
+            <div class="p-4 rounded-xl bg-[#001845] border border-[#d49f4a]/25 hover:border-[#e7af52]/60 transition text-center">
+                <div class="w-9 h-9 rounded-lg bg-[#d49f4a]/15 text-[#e7af52] flex items-center justify-center mx-auto mb-2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                 </div>
                 <h4 class="text-xs font-bold">Kopi & Teh Gratis</h4>
             </div>
 
-            <div class="p-4 rounded-xl bg-[#002855] border border-[#023e7d] text-center">
-                <div class="w-9 h-9 rounded-lg bg-[#0353a4]/40 text-[#75afee] flex items-center justify-center mx-auto mb-2">
+            <div class="p-4 rounded-xl bg-[#001845] border border-[#d49f4a]/25 hover:border-[#e7af52]/60 transition text-center">
+                <div class="w-9 h-9 rounded-lg bg-[#d49f4a]/15 text-[#e7af52] flex items-center justify-center mx-auto mb-2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                 </div>
                 <h4 class="text-xs font-bold">Print & Scan</h4>
             </div>
 
-            <div class="p-4 rounded-xl bg-[#002855] border border-[#023e7d] text-center">
-                <div class="w-9 h-9 rounded-lg bg-[#0353a4]/40 text-[#75afee] flex items-center justify-center mx-auto mb-2">
+            <div class="p-4 rounded-xl bg-[#001845] border border-[#d49f4a]/25 hover:border-[#e7af52]/60 transition text-center">
+                <div class="w-9 h-9 rounded-lg bg-[#d49f4a]/15 text-[#e7af52] flex items-center justify-center mx-auto mb-2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
                 </div>
                 <h4 class="text-xs font-bold">Musholla</h4>
@@ -288,16 +291,17 @@
 <section id="faq" class="py-16 bg-slate-50 border-t border-slate-200">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-8">
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Pertanyaan Umum</h2>
+            <div class="w-12 h-1 bg-[#d49f4a] mx-auto mb-3"></div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#050820] tracking-tight">Pertanyaan Umum</h2>
             <p class="text-xs sm:text-sm text-slate-500 mt-2">Jawaban seputar layanan sewa ruangan dan virtual office kami.</p>
         </div>
 
         <div class="space-y-3" id="faqAccordion">
             <!-- Item 1 -->
-            <details class="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs transition-all duration-200" open>
-                <summary class="flex items-center justify-between p-5 cursor-pointer list-none select-none hover:bg-slate-50/60 transition font-bold text-slate-900 text-sm">
+            <details class="group bg-white rounded-2xl border border-slate-200/90 hover:border-[#d49f4a]/60 overflow-hidden shadow-xs transition-all duration-200" open>
+                <summary class="flex items-center justify-between p-5 cursor-pointer list-none select-none hover:bg-[#fdf8ee]/50 transition font-bold text-[#050820] text-sm">
                     <span>Apakah alamat Virtual Office bisa digunakan untuk PKP dan izin resmi?</span>
-                    <span class="w-7 h-7 rounded-lg bg-[#edf4fc] text-[#0353a4] flex items-center justify-center shrink-0 ml-3 transition-transform duration-200 group-open:rotate-180">
+                    <span class="w-7 h-7 rounded-lg bg-[#fdf8ee] text-[#9a6922] border border-[#e8d09e] flex items-center justify-center shrink-0 ml-3 transition-transform duration-200 group-open:rotate-180">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                     </span>
                 </summary>
@@ -307,10 +311,10 @@
             </details>
 
             <!-- Item 2 -->
-            <details class="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs transition-all duration-200">
-                <summary class="flex items-center justify-between p-5 cursor-pointer list-none select-none hover:bg-slate-50/60 transition font-bold text-slate-900 text-sm">
+            <details class="group bg-white rounded-2xl border border-slate-200/90 hover:border-[#d49f4a]/60 overflow-hidden shadow-xs transition-all duration-200">
+                <summary class="flex items-center justify-between p-5 cursor-pointer list-none select-none hover:bg-[#fdf8ee]/50 transition font-bold text-[#050820] text-sm">
                     <span>Apakah member Private Office &amp; Virtual Office mendapatkan akses Meeting Room?</span>
-                    <span class="w-7 h-7 rounded-lg bg-[#edf4fc] text-[#0353a4] flex items-center justify-center shrink-0 ml-3 transition-transform duration-200 group-open:rotate-180">
+                    <span class="w-7 h-7 rounded-lg bg-[#fdf8ee] text-[#9a6922] border border-[#e8d09e] flex items-center justify-center shrink-0 ml-3 transition-transform duration-200 group-open:rotate-180">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                     </span>
                 </summary>
@@ -320,10 +324,10 @@
             </details>
 
             <!-- Item 3 -->
-            <details class="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs transition-all duration-200">
-                <summary class="flex items-center justify-between p-5 cursor-pointer list-none select-none hover:bg-slate-50/60 transition font-bold text-slate-900 text-sm">
+            <details class="group bg-white rounded-2xl border border-slate-200/90 hover:border-[#d49f4a]/60 overflow-hidden shadow-xs transition-all duration-200">
+                <summary class="flex items-center justify-between p-5 cursor-pointer list-none select-none hover:bg-[#fdf8ee]/50 transition font-bold text-[#050820] text-sm">
                     <span>Bagaimana penanganan surat dan paket untuk pelanggan Virtual Office?</span>
-                    <span class="w-7 h-7 rounded-lg bg-[#edf4fc] text-[#0353a4] flex items-center justify-center shrink-0 ml-3 transition-transform duration-200 group-open:rotate-180">
+                    <span class="w-7 h-7 rounded-lg bg-[#fdf8ee] text-[#9a6922] border border-[#e8d09e] flex items-center justify-center shrink-0 ml-3 transition-transform duration-200 group-open:rotate-180">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                     </span>
                 </summary>
@@ -333,15 +337,15 @@
             </details>
 
             <!-- Item 4 -->
-            <details class="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs transition-all duration-200">
-                <summary class="flex items-center justify-between p-5 cursor-pointer list-none select-none hover:bg-slate-50/60 transition font-bold text-slate-900 text-sm">
+            <details class="group bg-white rounded-2xl border border-slate-200/90 hover:border-[#d49f4a]/60 overflow-hidden shadow-xs transition-all duration-200">
+                <summary class="flex items-center justify-between p-5 cursor-pointer list-none select-none hover:bg-[#fdf8ee]/50 transition font-bold text-[#050820] text-sm">
                     <span>Bagaimana cara melakukan pemesanan ruangan dan jadwal survei lokasi?</span>
-                    <span class="w-7 h-7 rounded-lg bg-[#edf4fc] text-[#0353a4] flex items-center justify-center shrink-0 ml-3 transition-transform duration-200 group-open:rotate-180">
+                    <span class="w-7 h-7 rounded-lg bg-[#fdf8ee] text-[#9a6922] border border-[#e8d09e] flex items-center justify-center shrink-0 ml-3 transition-transform duration-200 group-open:rotate-180">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                     </span>
                 </summary>
                 <div class="px-5 pb-5 pt-1 text-xs text-slate-600 leading-relaxed border-t border-slate-100">
-                    Anda dapat mengisi formulir reservasi di <a href="{{ route('contact') }}" class="text-[#0353a4] font-semibold hover:underline">halaman kontak kami</a> atau menghubungi WhatsApp resmi KonsulinSpace. Tim kami siap mengatur jadwal survei fisik gedung pada jam operasional kerja.
+                    Anda dapat mengisi formulir reservasi di <a href="{{ route('contact') }}" class="text-[#001845] font-semibold underline decoration-[#d49f4a] hover:text-[#9a6922]">halaman kontak kami</a> atau menghubungi WhatsApp resmi KonsulinSpace. Tim kami siap mengatur jadwal survei fisik gedung pada jam operasional kerja.
                 </div>
             </details>
         </div>
@@ -362,13 +366,13 @@
         closedby="any"
         data-lenis-prevent
         @if($landingPopup->title) aria-labelledby="landingPopupTitle" @else aria-label="Informasi Promo KonsulinSpace" @endif
-        class="w-[calc(100%-2rem)] max-w-lg max-h-[90vh] overflow-y-auto p-0 rounded-none bg-white text-slate-800 shadow-2xl border border-slate-200/80 m-auto">
+        class="w-[calc(100%-2rem)] max-w-lg max-h-[90vh] overflow-y-auto p-0 rounded-none bg-white text-slate-800 shadow-2xl border border-[#d49f4a]/50 border-t-4 border-t-[#d49f4a] m-auto">
     <div class="relative rounded-none">
         <button type="button"
                 id="landingPopupCloseBtn"
                 autofocus
                 aria-label="Tutup popup"
-                class="absolute top-3 right-3 z-20 w-9 h-9 rounded-none bg-slate-900/75 hover:bg-slate-900 text-white backdrop-blur-sm flex items-center justify-center transition shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                class="absolute top-3 right-3 z-20 w-9 h-9 rounded-none bg-[#050820]/85 hover:bg-[#050820] text-[#e7af52] border border-[#d49f4a]/50 backdrop-blur-sm flex items-center justify-center transition shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d49f4a]">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
             </svg>
@@ -379,7 +383,7 @@
            id="landingPopupLink"
            @if($isPopupExternal) target="_blank" rel="noopener noreferrer" @endif
            @if($isPopupWa) data-track-cta="whatsapp" data-cta-label="landing_popup" @endif
-           class="group block rounded-none focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0353a4]">
+           class="group block rounded-none focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#001845]">
         @else
         <div class="block rounded-none">
         @endif
@@ -395,13 +399,13 @@
             @if($hasTextContent)
             <div class="p-5 sm:p-6 space-y-2.5 rounded-none">
                 @if($landingPopup->badge_text)
-                <span class="inline-block px-3 py-1 rounded-none text-[11px] font-bold uppercase tracking-wider bg-[#edf4fc] text-[#0353a4]">
+                <span class="inline-block px-3 py-1 rounded-none text-[11px] font-bold uppercase tracking-wider bg-[#fdf8ee] text-[#9a6922] border border-[#e8d09e]">
                     {{ $landingPopup->badge_text }}
                 </span>
                 @endif
 
                 @if($landingPopup->title)
-                <h1 id="landingPopupTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-snug">
+                <h1 id="landingPopupTitle" class="text-xl sm:text-2xl font-extrabold text-[#050820] tracking-tight leading-snug">
                     {{ $landingPopup->title }}
                 </h1>
                 @endif
@@ -414,9 +418,9 @@
 
                 @if($popupLink && !empty(trim((string) $landingPopup->cta_text)))
                 <div class="pt-2">
-                    <span class="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-none font-bold text-sm bg-[#0353a4] group-hover:bg-[#023e7d] text-white shadow-md shadow-[#0353a4]/20 transition-colors">
+                    <span class="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-none font-bold text-sm bg-[#001845] group-hover:bg-[#050820] border-b-2 border-[#d49f4a] text-white shadow-md shadow-[#050820]/20 transition-colors">
                         <span>{{ $landingPopup->cta_text }}</span>
-                        <svg class="w-4 h-4 shrink-0 transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <svg class="w-4 h-4 shrink-0 text-[#e7af52] transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                         </svg>
                     </span>
@@ -465,9 +469,9 @@
             dots.forEach((dot, i) => {
                 if (i === currentIndex) {
                     dot.classList.remove('w-2.5', 'bg-white/40');
-                    dot.classList.add('w-8', 'bg-[#75afee]');
+                    dot.classList.add('w-8', 'bg-[#e7af52]');
                 } else {
-                    dot.classList.remove('w-8', 'bg-[#75afee]');
+                    dot.classList.remove('w-8', 'bg-[#e7af52]');
                     dot.classList.add('w-2.5', 'bg-white/40');
                 }
             });
