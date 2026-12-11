@@ -51,6 +51,12 @@
                     @endforeach
                 @endif
             </ul>
+            @if(!empty($package->bonus))
+            <div class="border-t border-slate-200/80 pt-5 mt-4">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">Bonus:</p>
+                <div class="text-sm text-slate-700">{{ $package->bonus }}</div>
+            </div>
+            @endif
         </div>
     </div>
 
