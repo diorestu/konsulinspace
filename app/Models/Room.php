@@ -50,7 +50,7 @@ class Room extends Model
                 $slug = $baseSlug;
                 $counter = 1;
                 while (static::where('slug', $slug)->exists()) {
-                    $slug = $baseSlug . '-' . $counter++;
+                    $slug = $baseSlug.'-'.$counter++;
                 }
                 $room->slug = $slug;
             }
@@ -119,14 +119,15 @@ class Room extends Model
     public function getFormattedPriceAttribute(): string
     {
         if ($this->price_hourly && $this->price_hourly > 0) {
-            return 'Rp ' . number_format($this->price_hourly, 0, ',', '.') . ' / jam';
+            return 'Rp '.number_format($this->price_hourly, 0, ',', '.').' / jam';
         }
         if ($this->price_daily && $this->price_daily > 0) {
-            return 'Rp ' . number_format($this->price_daily, 0, ',', '.') . ' / hari';
+            return 'Rp '.number_format($this->price_daily, 0, ',', '.').' / hari';
         }
         if ($this->price_monthly && $this->price_monthly > 0) {
-            return 'Rp ' . number_format($this->price_monthly, 0, ',', '.') . ' / bulan';
+            return 'Rp '.number_format($this->price_monthly, 0, ',', '.').' / bulan';
         }
+
         return 'Hubungi Kami';
     }
 

@@ -49,6 +49,7 @@ class DashboardController extends Controller
     public function profile()
     {
         $user = Auth::user();
+
         return view('admin.profile', compact('user'));
     }
 
@@ -58,14 +59,14 @@ class DashboardController extends Controller
 
         $validated = $request->validate([
             'name' => 'required|string|max:100',
-            'email' => 'required|email|max:150|unique:users,email,' . $user->id,
+            'email' => 'required|email|max:150|unique:users,email,'.$user->id,
             'phone' => 'nullable|string|max:30',
             'current_password' => 'nullable|required_with:new_password',
             'new_password' => ['nullable', Password::min(6), 'confirmed'],
         ]);
 
-        if (!empty($validated['new_password'])) {
-            if (!Hash::check($validated['current_password'], $user->password)) {
+        if (! empty($validated['new_password'])) {
+            if (! Hash::check($validated['current_password'], $user->password)) {
                 return back()->withErrors(['current_password' => 'Password saat ini tidak cocok.']);
             }
             $user->password = Hash::make($validated['new_password']);

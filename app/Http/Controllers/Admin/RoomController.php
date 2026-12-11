@@ -19,8 +19,8 @@ class RoomController extends Controller
             $search = $request->query('search');
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('short_description', 'like', "%{$search}%")
-                  ->orWhere('location_floor', 'like', "%{$search}%");
+                    ->orWhere('short_description', 'like', "%{$search}%")
+                    ->orWhere('location_floor', 'like', "%{$search}%");
             });
         }
 
@@ -74,11 +74,11 @@ class RoomController extends Controller
 
         // Process amenities (comma-separated or line breaks)
         $amenities = [];
-        if (!empty($validated['amenities_input'])) {
+        if (! empty($validated['amenities_input'])) {
             $lines = preg_split('/[\r\n,]+/', $validated['amenities_input']);
             foreach ($lines as $line) {
                 $clean = trim($line);
-                if (!empty($clean)) {
+                if (! empty($clean)) {
                     $amenities[] = $clean;
                 }
             }
@@ -105,18 +105,18 @@ class RoomController extends Controller
         $order = 0;
 
         // Process Dropzone uploaded media JSON
-        if (!empty($validated['uploaded_media'])) {
+        if (! empty($validated['uploaded_media'])) {
             foreach ($validated['uploaded_media'] as $mediaJson) {
                 $data = json_decode($mediaJson, true);
-                if (is_array($data) && !empty($data['file_path'])) {
-                    $isPrimary = (!$hasPrimary && ($data['file_type'] ?? '') === 'image');
+                if (is_array($data) && ! empty($data['file_path'])) {
+                    $isPrimary = (! $hasPrimary && ($data['file_type'] ?? '') === 'image');
                     if ($isPrimary) {
                         $hasPrimary = true;
                     }
 
                     $room->media()->create([
                         'file_path' => $data['file_path'],
-                        'file_name' => $data['file_name'] ?? 'media-' . Str::random(8),
+                        'file_name' => $data['file_name'] ?? 'media-'.Str::random(8),
                         'file_type' => $data['file_type'] ?? 'image',
                         'mime_type' => $data['mime_type'] ?? null,
                         'file_size' => $data['file_size'] ?? null,
@@ -135,7 +135,7 @@ class RoomController extends Controller
                     $fileType = str_starts_with($mime, 'video/') ? 'video' : 'image';
                     $path = $file->store('rooms', 'public');
 
-                    $isPrimary = (!$hasPrimary && $fileType === 'image');
+                    $isPrimary = (! $hasPrimary && $fileType === 'image');
                     if ($isPrimary) {
                         $hasPrimary = true;
                     }
@@ -198,11 +198,11 @@ class RoomController extends Controller
         ]);
 
         $amenities = [];
-        if (!empty($validated['amenities_input'])) {
+        if (! empty($validated['amenities_input'])) {
             $lines = preg_split('/[\r\n,]+/', $validated['amenities_input']);
             foreach ($lines as $line) {
                 $clean = trim($line);
-                if (!empty($clean)) {
+                if (! empty($clean)) {
                     $amenities[] = $clean;
                 }
             }
@@ -226,14 +226,14 @@ class RoomController extends Controller
         ]);
 
         // Process additional Dropzone uploads if submitted via form
-        if (!empty($validated['uploaded_media'])) {
+        if (! empty($validated['uploaded_media'])) {
             $maxOrder = $room->media()->max('order_position') ?? 0;
             foreach ($validated['uploaded_media'] as $mediaJson) {
                 $data = json_decode($mediaJson, true);
-                if (is_array($data) && !empty($data['file_path'])) {
+                if (is_array($data) && ! empty($data['file_path'])) {
                     $room->media()->create([
                         'file_path' => $data['file_path'],
-                        'file_name' => $data['file_name'] ?? 'media-' . Str::random(8),
+                        'file_name' => $data['file_name'] ?? 'media-'.Str::random(8),
                         'file_type' => $data['file_type'] ?? 'image',
                         'mime_type' => $data['mime_type'] ?? null,
                         'file_size' => $data['file_size'] ?? null,
@@ -267,7 +267,7 @@ class RoomController extends Controller
         }
 
         // Update primary media if selected
-        if (!empty($validated['primary_media_id'])) {
+        if (! empty($validated['primary_media_id'])) {
             $room->media()->update(['is_primary' => false]);
             $room->media()->where('id', $validated['primary_media_id'])->update(['is_primary' => true]);
         }
@@ -279,10 +279,10 @@ class RoomController extends Controller
     public function destroy(Room $room)
     {
         $name = $room->name;
-        
+
         // Remove media files
         foreach ($room->media as $media) {
-            if (!str_starts_with($media->file_path, 'http')) {
+            if (! str_starts_with($media->file_path, 'http')) {
                 Storage::disk('public')->delete($media->file_path);
             }
         }
@@ -305,7 +305,7 @@ class RoomController extends Controller
         $file = $request->file('file');
         $mime = $file->getMimeType();
         $fileType = str_starts_with($mime, 'video/') ? 'video' : 'image';
-        
+
         $path = $file->store('rooms', 'public');
 
         return response()->json([
@@ -331,11 +331,11 @@ class RoomController extends Controller
         $file = $request->file('file');
         $mime = $file->getMimeType();
         $fileType = str_starts_with($mime, 'video/') ? 'video' : 'image';
-        
+
         $path = $file->store('rooms', 'public');
 
         $hasPrimary = $room->media()->where('is_primary', true)->exists();
-        $isPrimary = (!$hasPrimary && $fileType === 'image');
+        $isPrimary = (! $hasPrimary && $fileType === 'image');
         $order = ($room->media()->max('order_position') ?? 0) + 1;
 
         $media = $room->media()->create([
@@ -369,7 +369,7 @@ class RoomController extends Controller
         $room = $media->room;
         $wasPrimary = $media->is_primary;
 
-        if (!str_starts_with($media->file_path, 'http')) {
+        if (! str_starts_with($media->file_path, 'http')) {
             Storage::disk('public')->delete($media->file_path);
         }
 

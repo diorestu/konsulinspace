@@ -40,7 +40,7 @@ class LandingPopupController extends Controller
                 'max:500',
                 function ($attribute, $value, $fail) {
                     $trimmed = trim((string) $value);
-                    if ($trimmed !== '' && !preg_match('/^(https?:\/\/|\/|#|tel:|mailto:)/i', $trimmed)) {
+                    if ($trimmed !== '' && ! preg_match('/^(https?:\/\/|\/|#|tel:|mailto:)/i', $trimmed)) {
                         $fail('Link tujuan harus dimulai dengan https://, http://, /, #, tel:, atau mailto:.');
                     }
                 },
@@ -53,7 +53,7 @@ class LandingPopupController extends Controller
             'image_file.max' => 'Ukuran file gambar maksimal 5 MB.',
         ]);
 
-        $popup = LandingPopup::first() ?? new LandingPopup();
+        $popup = LandingPopup::first() ?? new LandingPopup;
 
         if ($request->hasFile('image_file')) {
             $storedPath = $request->file('image_file')->store('popups', 'public');
@@ -67,7 +67,7 @@ class LandingPopupController extends Controller
         } elseif ($request->boolean('remove_image')) {
             $this->deleteLocalImage($popup->image_path);
             $popup->image_path = null;
-        } elseif (!empty($validated['image_url_input'])) {
+        } elseif (! empty($validated['image_url_input'])) {
             $this->deleteLocalImage($popup->image_path);
             $popup->image_path = $validated['image_url_input'];
         }
@@ -76,7 +76,7 @@ class LandingPopupController extends Controller
         $popup->badge_text = $validated['badge_text'] ?? null;
         $popup->title = $validated['title'] ?? null;
         $popup->description = LandingPopup::sanitizeRichHtml($validated['description'] ?? null);
-        $popup->link_url = !empty(trim((string) ($validated['link_url'] ?? ''))) ? trim($validated['link_url']) : null;
+        $popup->link_url = ! empty(trim((string) ($validated['link_url'] ?? ''))) ? trim($validated['link_url']) : null;
         $popup->cta_text = $validated['cta_text'] ?? null;
         $popup->save();
 
@@ -86,7 +86,7 @@ class LandingPopupController extends Controller
 
     private function deleteLocalImage(?string $imagePath): void
     {
-        if (!empty($imagePath) && !str_starts_with($imagePath, 'http') && Storage::disk('public')->exists($imagePath)) {
+        if (! empty($imagePath) && ! str_starts_with($imagePath, 'http') && Storage::disk('public')->exists($imagePath)) {
             Storage::disk('public')->delete($imagePath);
         }
     }

@@ -32,7 +32,7 @@ class LandingPopup extends Model
         }
 
         if (Storage::disk('public')->exists($this->image_path)) {
-            return asset('storage/' . ltrim($this->image_path, '/'));
+            return asset('storage/'.ltrim($this->image_path, '/'));
         }
 
         return asset($this->image_path);
@@ -71,8 +71,8 @@ class LandingPopup extends Model
 
     public function getHasContentAttribute(): bool
     {
-        return !empty($this->image_url)
-            || !empty(trim((string) $this->title))
+        return ! empty($this->image_url)
+            || ! empty(trim((string) $this->title))
             || $this->has_description;
     }
 
@@ -92,19 +92,19 @@ class LandingPopup extends Model
             return null;
         }
 
-        if (!preg_match('/<[a-z][\s\S]*>/i', $raw)) {
+        if (! preg_match('/<[a-z][\s\S]*>/i', $raw)) {
             return nl2br(e($raw));
         }
 
         $doc = new \DOMDocument('1.0', 'UTF-8');
         $previousErrorSetting = libxml_use_internal_errors(true);
-        $wrapped = '<?xml encoding="utf-8" ?><div id="popup-rich-root">' . $raw . '</div>';
+        $wrapped = '<?xml encoding="utf-8" ?><div id="popup-rich-root">'.$raw.'</div>';
         $doc->loadHTML($wrapped, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
         libxml_clear_errors();
         libxml_use_internal_errors($previousErrorSetting);
 
         $root = $doc->getElementById('popup-rich-root');
-        if (!$root) {
+        if (! $root) {
             return nl2br(e($plainCheck));
         }
 
@@ -135,8 +135,9 @@ class LandingPopup extends Model
                 continue;
             }
 
-            if (!$node instanceof \DOMElement) {
+            if (! $node instanceof \DOMElement) {
                 $parent->removeChild($node);
+
                 continue;
             }
 
@@ -144,12 +145,13 @@ class LandingPopup extends Model
 
             if (in_array($tag, $dropWithContent, true)) {
                 $parent->removeChild($node);
+
                 continue;
             }
 
             static::sanitizeDomChildren($node, $doc, $stripLinks);
 
-            if (!in_array($tag, $allowedTags, true) || ($tag === 'a' && $stripLinks)) {
+            if (! in_array($tag, $allowedTags, true) || ($tag === 'a' && $stripLinks)) {
                 $replacement = $tag === 'a' && $stripLinks ? $doc->createElement('span') : null;
                 if ($replacement) {
                     static::filterElementAttributes($node, $replacement, 'span');
@@ -163,6 +165,7 @@ class LandingPopup extends Model
                     }
                     $parent->removeChild($node);
                 }
+
                 continue;
             }
 
@@ -182,7 +185,7 @@ class LandingPopup extends Model
             $safeClasses = array_values(array_filter($classes, function ($cls) {
                 return (bool) preg_match('/^ql-(align-(left|center|right|justify)|size-(small|large|huge)|indent-[1-8]|badge-(blue|emerald|amber|rose|dark))$/', $cls);
             }));
-            if (!empty($safeClasses)) {
+            if (! empty($safeClasses)) {
                 $target->setAttribute('class', implode(' ', $safeClasses));
             }
         }
@@ -212,14 +215,14 @@ class LandingPopup extends Model
         $safe = [];
 
         foreach (explode(';', $style) as $declaration) {
-            if (!str_contains($declaration, ':')) {
+            if (! str_contains($declaration, ':')) {
                 continue;
             }
             [$prop, $val] = explode(':', $declaration, 2);
             $prop = strtolower(trim($prop));
             $val = trim($val);
 
-            if (!in_array($prop, $allowedProps, true) || $val === '') {
+            if (! in_array($prop, $allowedProps, true) || $val === '') {
                 continue;
             }
 
@@ -228,7 +231,7 @@ class LandingPopup extends Model
             }
 
             if (preg_match('/^[#a-zA-Z0-9\s.,()%+-]+$/', $val)) {
-                $safe[] = $prop . ': ' . $val;
+                $safe[] = $prop.': '.$val;
             }
         }
 

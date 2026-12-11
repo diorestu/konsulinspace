@@ -39,7 +39,7 @@ class HeroSlideController extends Controller
         ]);
 
         // Validate image source
-        if (!$request->hasFile('image_file') && empty($validated['image_url_input'])) {
+        if (! $request->hasFile('image_file') && empty($validated['image_url_input'])) {
             return back()->withInput()->withErrors(['image_file' => 'Silakan upload file gambar atau masukkan URL gambar.']);
         }
 
@@ -51,7 +51,7 @@ class HeroSlideController extends Controller
             $imagePath = $validated['image_url_input'];
         }
 
-        $slide = new HeroSlide();
+        $slide = new HeroSlide;
         $slide->slide_type = $validated['slide_type'];
         $slide->title = $validated['title'] ?? null;
         $slide->badge_text = $validated['badge_text'] ?? null;
@@ -93,12 +93,12 @@ class HeroSlideController extends Controller
 
         if ($request->hasFile('image_file')) {
             // Delete old file if stored locally in public disk
-            if (!str_starts_with($heroSlide->image_path, 'http') && Storage::disk('public')->exists($heroSlide->image_path)) {
+            if (! str_starts_with($heroSlide->image_path, 'http') && Storage::disk('public')->exists($heroSlide->image_path)) {
                 Storage::disk('public')->delete($heroSlide->image_path);
             }
             $path = $request->file('image_file')->store('hero-carousel', 'public');
             $heroSlide->image_path = $path;
-        } elseif (!empty($validated['image_url_input'])) {
+        } elseif (! empty($validated['image_url_input'])) {
             $heroSlide->image_path = $validated['image_url_input'];
         }
 
@@ -120,7 +120,7 @@ class HeroSlideController extends Controller
 
     public function destroy(HeroSlide $heroSlide)
     {
-        if (!str_starts_with($heroSlide->image_path, 'http') && Storage::disk('public')->exists($heroSlide->image_path)) {
+        if (! str_starts_with($heroSlide->image_path, 'http') && Storage::disk('public')->exists($heroSlide->image_path)) {
             Storage::disk('public')->delete($heroSlide->image_path);
         }
 

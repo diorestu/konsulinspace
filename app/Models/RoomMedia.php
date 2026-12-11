@@ -47,7 +47,7 @@ class RoomMedia extends Model
 
     public function getFormattedSizeAttribute(): string
     {
-        if (!$this->file_size) {
+        if (! $this->file_size) {
             return '-';
         }
 
@@ -59,7 +59,7 @@ class RoomMedia extends Model
             $i++;
         }
 
-        return round($bytes, 1) . ' ' . $units[$i];
+        return round($bytes, 1).' '.$units[$i];
     }
 
     public function getIsVideoAttribute(): bool

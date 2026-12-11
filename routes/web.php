@@ -25,7 +25,7 @@ Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 Route::get('/kontak', [HomeController::class, 'contact'])->name('contact');
 Route::post('/inquiry', [HomeController::class, 'storeInquiry'])->name('inquiry.store');
 
-Route::get('/login', fn() => redirect()->route('admin.login'))->name('login');
+Route::get('/login', fn () => redirect()->route('admin.login'))->name('login');
 
 /*
 |--------------------------------------------------------------------------

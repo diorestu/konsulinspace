@@ -25,6 +25,7 @@ class VirtualOfficePackage extends Model
         'order_position',
         'cta_text',
         'cta_link',
+        'bonus',
     ];
 
     protected function casts(): array
@@ -46,7 +47,7 @@ class VirtualOfficePackage extends Model
                 $slug = $baseSlug;
                 $counter = 1;
                 while (static::where('slug', $slug)->exists()) {
-                    $slug = $baseSlug . '-' . $counter++;
+                    $slug = $baseSlug.'-'.$counter++;
                 }
                 $pkg->slug = $slug;
             }
@@ -55,7 +56,7 @@ class VirtualOfficePackage extends Model
 
     public function getFormattedPriceMonthlyAttribute(): string
     {
-        return 'Rp ' . number_format((float) $this->price_monthly, 0, ',', '.');
+        return 'Rp '.number_format((float) $this->price_monthly, 0, ',', '.');
     }
 
     public function getFormattedPriceYearlyAttribute(): ?string
@@ -64,7 +65,7 @@ class VirtualOfficePackage extends Model
             return null;
         }
 
-        return 'Rp ' . number_format((float) $this->price_yearly, 0, ',', '.');
+        return 'Rp '.number_format((float) $this->price_yearly, 0, ',', '.');
     }
 
     public function scopeActive(Builder $query): Builder

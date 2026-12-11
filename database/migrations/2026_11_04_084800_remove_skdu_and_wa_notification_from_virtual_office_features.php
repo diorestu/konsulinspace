@@ -21,6 +21,7 @@ return new class extends Migration
                     if (str_contains($f, 'notifikasi surat') || str_contains($f, 'whatsapp real-time')) {
                         return false;
                     }
+
                     return true;
                 }));
                 $pkg->update(['features' => $filtered]);

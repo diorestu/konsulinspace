@@ -72,7 +72,7 @@ class Article extends Model
                 ->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))
                 ->exists()
         ) {
-            $slug = $baseSlug . '-' . $counter++;
+            $slug = $baseSlug.'-'.$counter++;
         }
 
         return $slug;
@@ -98,12 +98,14 @@ class Article extends Model
     public function getReadingTimeAttribute(): int
     {
         $words = str_word_count(strip_tags((string) $this->content));
+
         return max(1, (int) ceil($words / 200));
     }
 
     public function getFormattedPublishedDateAttribute(): string
     {
         $date = $this->published_at ?? $this->created_at;
+
         return $date ? $date->translatedFormat('d M Y') : '-';
     }
 
@@ -120,7 +122,7 @@ class Article extends Model
 
         $paragraphs = preg_split('/\R{2,}/', trim($content));
         $html = array_map(function ($paragraph) {
-            return '<p>' . nl2br(e(trim($paragraph))) . '</p>';
+            return '<p>'.nl2br(e(trim($paragraph))).'</p>';
         }, $paragraphs ?: []);
 
         return implode("\n", $html);

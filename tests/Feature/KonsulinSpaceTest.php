@@ -160,7 +160,7 @@ class KonsulinSpaceTest extends TestCase
             'is_primary' => true,
         ]);
 
-        $response = $this->get('/rooms/' . $room->slug);
+        $response = $this->get('/rooms/'.$room->slug);
         $response->assertStatus(200);
         $response->assertSee('Boardroom Test');
         $response->assertSee('10 Orang');
@@ -236,7 +236,7 @@ class KonsulinSpaceTest extends TestCase
             'category' => 'coworking',
             'status' => 'available',
         ]);
-        $editResponse = $this->actingAs($this->admin)->get('/admin/rooms/' . $room->id . '/edit');
+        $editResponse = $this->actingAs($this->admin)->get('/admin/rooms/'.$room->id.'/edit');
         $editResponse->assertStatus(200);
         $editResponse->assertSee('Edit Ruangan');
     }
@@ -318,7 +318,7 @@ class KonsulinSpaceTest extends TestCase
             'status' => 'available',
         ]);
 
-        $response = $this->actingAs($this->admin)->put('/admin/rooms/' . $room->id, [
+        $response = $this->actingAs($this->admin)->put('/admin/rooms/'.$room->id, [
             'name' => 'Updated Room Name',
             'category' => 'coworking',
             'price_hourly' => 55000,
@@ -332,7 +332,7 @@ class KonsulinSpaceTest extends TestCase
             'status' => 'booked',
         ]);
 
-        $deleteResponse = $this->actingAs($this->admin)->delete('/admin/rooms/' . $room->id);
+        $deleteResponse = $this->actingAs($this->admin)->delete('/admin/rooms/'.$room->id);
         $deleteResponse->assertRedirect('/admin/rooms');
         $this->assertDatabaseMissing('rooms', ['id' => $room->id]);
     }
@@ -351,7 +351,7 @@ class KonsulinSpaceTest extends TestCase
         $indexResponse->assertStatus(200);
         $indexResponse->assertSee('Budi Client');
 
-        $statusResponse = $this->actingAs($this->admin)->patch('/admin/inquiries/' . $inquiry->id . '/status', [
+        $statusResponse = $this->actingAs($this->admin)->patch('/admin/inquiries/'.$inquiry->id.'/status', [
             'status' => 'contacted',
         ]);
         $statusResponse->assertRedirect();
@@ -439,11 +439,11 @@ class KonsulinSpaceTest extends TestCase
             'status' => 'active',
         ]);
 
-        $editPage = $this->actingAs($this->admin)->get('/admin/virtual-offices/' . $package->id . '/edit');
+        $editPage = $this->actingAs($this->admin)->get('/admin/virtual-offices/'.$package->id.'/edit');
         $editPage->assertStatus(200);
         $editPage->assertSee('Starter Pack VO');
 
-        $updateResponse = $this->actingAs($this->admin)->put('/admin/virtual-offices/' . $package->id, [
+        $updateResponse = $this->actingAs($this->admin)->put('/admin/virtual-offices/'.$package->id, [
             'name' => 'Starter Pack VO Revised',
             'tagline' => 'Tagline baru',
             'price_monthly' => 380000,
@@ -476,7 +476,7 @@ class KonsulinSpaceTest extends TestCase
             'status' => 'inactive',
         ]);
 
-        $response = $this->actingAs($this->admin)->delete('/admin/virtual-offices/' . $package->id);
+        $response = $this->actingAs($this->admin)->delete('/admin/virtual-offices/'.$package->id);
         $response->assertRedirect('/admin/virtual-offices');
         $this->assertDatabaseMissing('virtual_office_packages', ['id' => $package->id]);
     }
@@ -858,11 +858,11 @@ class KonsulinSpaceTest extends TestCase
 
         // 4. Admin edits slide
         $slide = HeroSlide::where('title', 'New Awesome Slide')->first();
-        $editPage = $this->actingAs($this->admin)->get('/admin/hero-slides/' . $slide->id . '/edit');
+        $editPage = $this->actingAs($this->admin)->get('/admin/hero-slides/'.$slide->id.'/edit');
         $editPage->assertStatus(200);
         $editPage->assertSee('New Awesome Slide');
 
-        $updateResponse = $this->actingAs($this->admin)->put('/admin/hero-slides/' . $slide->id, [
+        $updateResponse = $this->actingAs($this->admin)->put('/admin/hero-slides/'.$slide->id, [
             'slide_type' => 'with_text',
             'title' => 'New Awesome Slide Updated',
             'image_url_input' => 'https://images.unsplash.com/photo-12345678',
@@ -876,7 +876,7 @@ class KonsulinSpaceTest extends TestCase
         ]);
 
         // 5. Admin deletes slide
-        $deleteResponse = $this->actingAs($this->admin)->delete('/admin/hero-slides/' . $slide->id);
+        $deleteResponse = $this->actingAs($this->admin)->delete('/admin/hero-slides/'.$slide->id);
         $deleteResponse->assertRedirect('/admin/hero-slides');
         $this->assertDatabaseMissing('hero_slides', ['id' => $slide->id]);
     }
@@ -916,7 +916,7 @@ class KonsulinSpaceTest extends TestCase
         $indexResponse->assertSee('Tips Sukses Membangun Startup di BSD');
         $indexResponse->assertDontSee('Artikel Draft Rahasia');
 
-        $detailResponse = $this->get('/blog/' . $published->slug);
+        $detailResponse = $this->get('/blog/'.$published->slug);
         $detailResponse->assertStatus(200);
         $detailResponse->assertSee('Tips Sukses Membangun Startup di BSD');
         $detailResponse->assertSee('Isi lengkap panduan startup di kawasan Greenwich Business Park.');
@@ -925,7 +925,7 @@ class KonsulinSpaceTest extends TestCase
         $this->assertEquals(1, $published->views_count);
 
         // Guest cannot access draft article detail
-        $draftResponse = $this->get('/blog/' . $draft->slug);
+        $draftResponse = $this->get('/blog/'.$draft->slug);
         $draftResponse->assertStatus(404);
     }
 
@@ -978,11 +978,11 @@ class KonsulinSpaceTest extends TestCase
         $indexResponse->assertSee('Panduan Legalitas PT Perorangan 2026');
 
         // 3. Edit & Update
-        $editResponse = $this->actingAs($this->admin)->get('/admin/articles/' . $article->id . '/edit');
+        $editResponse = $this->actingAs($this->admin)->get('/admin/articles/'.$article->id.'/edit');
         $editResponse->assertStatus(200);
         $editResponse->assertSee('Panduan Legalitas PT Perorangan 2026');
 
-        $updateResponse = $this->actingAs($this->admin)->put('/admin/articles/' . $article->id, [
+        $updateResponse = $this->actingAs($this->admin)->put('/admin/articles/'.$article->id, [
             'title' => 'Panduan Legalitas PT Perorangan 2026 Revisi',
             'slug' => $article->slug,
             'category' => 'Virtual Office',
@@ -1000,7 +1000,7 @@ class KonsulinSpaceTest extends TestCase
 
         // 4. Delete
         $oldImage = $article->featured_image;
-        $deleteResponse = $this->actingAs($this->admin)->delete('/admin/articles/' . $article->id);
+        $deleteResponse = $this->actingAs($this->admin)->delete('/admin/articles/'.$article->id);
         $deleteResponse->assertRedirect('/admin/articles');
         $this->assertDatabaseMissing('articles', ['id' => $article->id]);
         Storage::disk('public')->assertMissing($oldImage);
@@ -1196,7 +1196,7 @@ class KonsulinSpaceTest extends TestCase
             'status' => 'available',
         ]);
 
-        $roomResponse = $this->get('/rooms/' . $room->slug);
+        $roomResponse = $this->get('/rooms/'.$room->slug);
         $roomResponse->assertStatus(200);
         $roomResponse->assertSee('<span class="font-normal">WiFi High-Speed 300 Mbps</span>', false);
         $roomResponse->assertSee('<span class="font-normal">Akses 24 Jam</span>', false);
@@ -1318,7 +1318,7 @@ class KonsulinSpaceTest extends TestCase
         $this->assertNotNull($popup);
         $this->assertStringStartsWith('popups/', $popup->image_path);
         Storage::disk('public')->assertExists($popup->image_path);
-        $this->assertStringContainsString('/storage/' . $popup->image_path, $popup->image_url);
+        $this->assertStringContainsString('/storage/'.$popup->image_path, $popup->image_url);
 
         $removeResponse = $this->actingAs($this->admin)->put('/admin/popup', [
             'status' => 'active',
@@ -1403,9 +1403,9 @@ class KonsulinSpaceTest extends TestCase
         $publicPages = [
             '/',
             '/rooms',
-            '/rooms/' . $room->slug,
+            '/rooms/'.$room->slug,
             '/blog',
-            '/blog/' . $article->slug,
+            '/blog/'.$article->slug,
             '/kontak',
         ];
 

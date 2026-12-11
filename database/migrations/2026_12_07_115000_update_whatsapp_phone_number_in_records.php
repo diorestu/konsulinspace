@@ -20,7 +20,7 @@ return new class extends Migration
             $updated = false;
             foreach (['cta_primary_link', 'cta_secondary_link'] as $field) {
                 $val = $slide->{$field};
-                if (!empty($val)) {
+                if (! empty($val)) {
                     $newVal = str_replace(array_keys($replacements), array_values($replacements), $val);
                     if ($newVal !== $val) {
                         $slide->{$field} = $newVal;
@@ -34,7 +34,7 @@ return new class extends Migration
         });
 
         VirtualOfficePackage::all()->each(function (VirtualOfficePackage $pkg) use ($replacements) {
-            if (!empty($pkg->cta_link)) {
+            if (! empty($pkg->cta_link)) {
                 $newVal = str_replace(array_keys($replacements), array_values($replacements), $pkg->cta_link);
                 if ($newVal !== $pkg->cta_link) {
                     $pkg->update(['cta_link' => $newVal]);

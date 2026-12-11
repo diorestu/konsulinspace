@@ -18,8 +18,8 @@ class ArticleController extends Controller
             $search = $request->query('search');
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")
-                  ->orWhere('excerpt', 'like', "%{$search}%")
-                  ->orWhere('author_name', 'like', "%{$search}%");
+                    ->orWhere('excerpt', 'like', "%{$search}%")
+                    ->orWhere('author_name', 'like', "%{$search}%");
             });
         }
 
@@ -45,7 +45,7 @@ class ArticleController extends Controller
     {
         $validated = $this->validateArticle($request);
 
-        $article = new Article();
+        $article = new Article;
         $this->fillAndSaveArticle($article, $request, $validated);
 
         return redirect()->route('admin.articles.index')
@@ -70,8 +70,8 @@ class ArticleController extends Controller
     public function destroy(Article $article)
     {
         if (
-            !empty($article->featured_image)
-            && !str_starts_with($article->featured_image, 'http')
+            ! empty($article->featured_image)
+            && ! str_starts_with($article->featured_image, 'http')
             && Storage::disk('public')->exists($article->featured_image)
         ) {
             Storage::disk('public')->delete($article->featured_image);
@@ -88,7 +88,7 @@ class ArticleController extends Controller
     {
         return $request->validate([
             'title' => 'required|string|max:255',
-            'slug' => 'nullable|string|max:255|unique:articles,slug' . ($ignoreId ? ',' . $ignoreId : ''),
+            'slug' => 'nullable|string|max:255|unique:articles,slug'.($ignoreId ? ','.$ignoreId : ''),
             'category' => 'required|string|max:100',
             'author_name' => 'nullable|string|max:100',
             'excerpt' => 'nullable|string|max:600',
@@ -108,32 +108,32 @@ class ArticleController extends Controller
     {
         if ($request->hasFile('image_file')) {
             if (
-                !empty($article->featured_image)
-                && !str_starts_with($article->featured_image, 'http')
+                ! empty($article->featured_image)
+                && ! str_starts_with($article->featured_image, 'http')
                 && Storage::disk('public')->exists($article->featured_image)
             ) {
                 Storage::disk('public')->delete($article->featured_image);
             }
             $article->featured_image = $request->file('image_file')->store('blog-images', 'public');
-        } elseif (!empty($validated['image_url_input'])) {
+        } elseif (! empty($validated['image_url_input'])) {
             $article->featured_image = $validated['image_url_input'];
         }
 
         $article->title = $validated['title'];
-        $article->slug = !empty($validated['slug'])
+        $article->slug = ! empty($validated['slug'])
             ? Str::slug($validated['slug'])
             : ($article->exists ? $article->slug : Article::generateUniqueSlug($validated['title']));
 
         $article->category = $validated['category'];
-        $article->author_name = !empty($validated['author_name']) ? $validated['author_name'] : 'Admin K-Space';
-        $article->excerpt = !empty($validated['excerpt'])
+        $article->author_name = ! empty($validated['author_name']) ? $validated['author_name'] : 'Admin K-Space';
+        $article->excerpt = ! empty($validated['excerpt'])
             ? $validated['excerpt']
             : Str::limit(trim(strip_tags($validated['content'])), 180);
         $article->content = $validated['content'];
         $article->status = $validated['status'];
         $article->is_featured = $request->boolean('is_featured');
 
-        if (!empty($validated['published_at'])) {
+        if (! empty($validated['published_at'])) {
             $article->published_at = $validated['published_at'];
         } elseif ($validated['status'] === 'published' && empty($article->published_at)) {
             $article->published_at = now();

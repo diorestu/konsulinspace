@@ -103,6 +103,20 @@
             @enderror
         </div>
 
+        <div class="border-t border-slate-100 pt-6">
+            <label for="bonus" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                Bonus / Fasilitas Tambahan
+            </label>
+            <textarea name="bonus" id="bonus" rows="3" class="w-full p-4 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#d49f4a]/40 focus:border-[#001845] outline-none font-mono text-xs leading-relaxed">{{ old('bonus', $package->bonus) }}</textarea>
+            <p class="text-[11px] text-slate-400 mt-1.5 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-[#001845] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Bonus tambahan yang diberikan kepada pelanggan paket ini (opsional).</span>
+            </p>
+            @error('bonus')
+            <p class="text-xs text-rose-600 mt-1.5">{{ $message }}</p>
+            @enderror
+        </div>
+
         <div class="border-t border-slate-100 pt-6 grid grid-cols-1 sm:grid-cols-3 gap-6">
             <!-- Status -->
             <div>

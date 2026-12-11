@@ -99,8 +99,8 @@ class HomeController extends Controller
                 $search = $request->query('search');
                 $query->where(function ($q) use ($search) {
                     $q->where('name', 'like', "%{$search}%")
-                      ->orWhere('short_description', 'like', "%{$search}%")
-                      ->orWhere('description', 'like', "%{$search}%");
+                        ->orWhere('short_description', 'like', "%{$search}%")
+                        ->orWhere('description', 'like', "%{$search}%");
                 });
             }
             $rooms = $query->paginate(12)->withQueryString();
@@ -111,8 +111,8 @@ class HomeController extends Controller
                 $search = $request->query('search');
                 $query->where(function ($q) use ($search) {
                     $q->where('name', 'like', "%{$search}%")
-                      ->orWhere('short_description', 'like', "%{$search}%")
-                      ->orWhere('description', 'like', "%{$search}%");
+                        ->orWhere('short_description', 'like', "%{$search}%")
+                        ->orWhere('description', 'like', "%{$search}%");
                 });
             }
             $rooms = $query->paginate(12)->withQueryString();
@@ -126,7 +126,7 @@ class HomeController extends Controller
     public function roomDetail(string $slug)
     {
         $room = Room::with('media')->where('slug', $slug)->firstOrFail();
-        
+
         $relatedRooms = Room::with('media')
             ->where('id', '!=', $room->id)
             ->whereIn('category', ['private_office', 'meeting_room'])
@@ -167,13 +167,13 @@ class HomeController extends Controller
         $phoneTarget = config('services.whatsapp.number', '6285183440300');
         $serviceText = $inquiry->room ? $inquiry->room->name : ($inquiry->service_type ?? 'Layanan Umum');
         $waMessage = rawurlencode(
-            "Halo Tim KonsulinSpace, saya telah mengisi formulir reservasi di website.\n\n" .
-            "Nama: {$inquiry->name}\n" .
-            "Email: {$inquiry->email}\n" .
-            "No. HP: {$inquiry->phone}\n" .
-            "Layanan/Ruangan: {$serviceText}\n" .
-            "Catatan: " . ($inquiry->notes ?: '-') . "\n\n" .
-            "Mohon konfirmasi dan info ketersediaan. Terima kasih!"
+            "Halo Tim KonsulinSpace, saya telah mengisi formulir reservasi di website.\n\n".
+            "Nama: {$inquiry->name}\n".
+            "Email: {$inquiry->email}\n".
+            "No. HP: {$inquiry->phone}\n".
+            "Layanan/Ruangan: {$serviceText}\n".
+            'Catatan: '.($inquiry->notes ?: '-')."\n\n".
+            'Mohon konfirmasi dan info ketersediaan. Terima kasih!'
         );
         $waUrl = "https://wa.me/{$phoneTarget}?text={$waMessage}";
 

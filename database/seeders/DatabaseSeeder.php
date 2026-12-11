@@ -6,7 +6,6 @@ use App\Models\Article;
 use App\Models\HeroSlide;
 use App\Models\Inquiry;
 use App\Models\Room;
-use App\Models\RoomMedia;
 use App\Models\User;
 use App\Models\VirtualOfficePackage;
 use Illuminate\Database\Seeder;

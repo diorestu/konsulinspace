@@ -17,7 +17,7 @@ class VirtualOfficePackageController extends Controller
             $search = $request->query('search');
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('tagline', 'like', "%{$search}%");
+                    ->orWhere('tagline', 'like', "%{$search}%");
             });
         }
 
@@ -50,19 +50,20 @@ class VirtualOfficePackageController extends Controller
             'order_position' => 'nullable|integer|min:0',
             'cta_text' => 'nullable|string|max:100',
             'cta_link' => 'nullable|string|max:255',
+            'bonus' => 'nullable|string|max:500',
         ]);
 
         $features = $this->parseFeatures($request->input('features_text'));
 
-        $package = new VirtualOfficePackage();
+        $package = new VirtualOfficePackage;
         $package->name = $validated['name'];
         $package->slug = Str::slug($validated['name']);
-        
+
         // Ensure unique slug
         $counter = 1;
         $originalSlug = $package->slug;
         while (VirtualOfficePackage::where('slug', $package->slug)->exists()) {
-            $package->slug = $originalSlug . '-' . $counter++;
+            $package->slug = $originalSlug.'-'.$counter++;
         }
 
         $package->tagline = $validated['tagline'] ?? null;
@@ -74,8 +75,9 @@ class VirtualOfficePackageController extends Controller
         $package->is_popular = $request->boolean('is_popular');
         $package->status = $validated['status'];
         $package->order_position = $validated['order_position'] ?? 0;
-        $package->cta_text = !empty($validated['cta_text']) ? $validated['cta_text'] : 'Pilih Paket';
+        $package->cta_text = ! empty($validated['cta_text']) ? $validated['cta_text'] : 'Pilih Paket';
         $package->cta_link = $validated['cta_link'] ?? null;
+        $package->bonus = $validated['bonus'] ?? null;
         $package->save();
 
         return redirect()->route('admin.virtual-offices.index')
@@ -84,8 +86,8 @@ class VirtualOfficePackageController extends Controller
 
     public function edit(VirtualOfficePackage $virtualOffice)
     {
-        $featuresText = !empty($virtualOffice->features) && is_array($virtualOffice->features) 
-            ? implode("\n", $virtualOffice->features) 
+        $featuresText = ! empty($virtualOffice->features) && is_array($virtualOffice->features)
+            ? implode("\n", $virtualOffice->features)
             : '';
 
         return view('admin.virtual_offices.edit', [
@@ -109,6 +111,7 @@ class VirtualOfficePackageController extends Controller
             'order_position' => 'nullable|integer|min:0',
             'cta_text' => 'nullable|string|max:100',
             'cta_link' => 'nullable|string|max:255',
+            'bonus' => 'nullable|string|max:500',
         ]);
 
         $features = $this->parseFeatures($request->input('features_text'));
@@ -123,8 +126,9 @@ class VirtualOfficePackageController extends Controller
         $virtualOffice->is_popular = $request->boolean('is_popular');
         $virtualOffice->status = $validated['status'];
         $virtualOffice->order_position = $validated['order_position'] ?? 0;
-        $virtualOffice->cta_text = !empty($validated['cta_text']) ? $validated['cta_text'] : 'Pilih Paket';
+        $virtualOffice->cta_text = ! empty($validated['cta_text']) ? $validated['cta_text'] : 'Pilih Paket';
         $virtualOffice->cta_link = $validated['cta_link'] ?? null;
+        $virtualOffice->bonus = $validated['bonus'] ?? null;
         $virtualOffice->save();
 
         return redirect()->route('admin.virtual-offices.index')
