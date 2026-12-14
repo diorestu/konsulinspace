@@ -86,7 +86,7 @@
             <div class="absolute inset-0 bg-gradient-to-r from-[#050820]/95 via-[#001845]/80 to-transparent"></div>
             <div class="absolute inset-0 flex items-center">
                 <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-12 py-10 text-white">
-                    <h1 class="text-3xl sm:text-5xl font-extrabold">Ruang Kerja & Virtual Office BSD</h1>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold">{{ __('Ruang Kerja & Virtual Office BSD') }}</h1>
                 </div>
             </div>
         </div>
@@ -118,16 +118,16 @@
                 <p class="text-xs text-slate-400 mt-0.5">Business Park BSD</p>
             </div>
             <div>
-                <p class="text-xl sm:text-2xl font-extrabold text-white">3 Lantai</p>
-                <p class="text-xs text-slate-400 mt-0.5">Fasilitas Lengkap</p>
+                <p class="text-xl sm:text-2xl font-extrabold text-white">{{ __('3 Lantai') }}</p>
+                <p class="text-xs text-slate-400 mt-0.5">{{ __('Fasilitas Lengkap') }}</p>
             </div>
             <div>
                 <p class="text-xl sm:text-2xl font-extrabold text-white">300 Mbps</p>
-                <p class="text-xs text-slate-400 mt-0.5">Internet Fiber</p>
+                <p class="text-xs text-slate-400 mt-0.5">{{ __('Internet Fiber') }}</p>
             </div>
             <div>
                 <p class="text-xl sm:text-2xl font-extrabold text-[#e7af52]">24/7</p>
-                <p class="text-xs text-slate-400 mt-0.5">Akses Member</p>
+                <p class="text-xs text-slate-400 mt-0.5">{{ __('Akses Member') }}</p>
             </div>
         </div>
     </div>
@@ -138,8 +138,8 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-10 max-w-2xl">
             <div class="w-10 h-1 bg-[#d49f4a] mb-3"></div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#050820] tracking-tight">Layanan Kami</h2>
-            <p class="text-xs sm:text-sm text-slate-500 mt-1.5">Layanan kantor privat dan domisili usaha resmi yang siap digunakan di Greenwich Business Park, BSD City.</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#050820] tracking-tight">{{ __('Layanan Kami') }}</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5">{{ __('Layanan kantor privat dan domisili usaha resmi yang siap digunakan di Greenwich Business Park, BSD City.') }}</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -151,11 +151,11 @@
                     </div>
                     <h3 class="text-lg font-bold text-[#050820] group-hover:text-[#001845] transition">Private Office</h3>
                     <p class="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">
-                        Ruang kantor privat siap pakai (fully-furnished) dengan akses kunci mandiri 24/7, internet fiber berkecepatan tinggi, serta akses fasilitas tambahan Meeting Room.
+                        {{ __('Ruang kantor privat siap pakai (fully-furnished) dengan akses kunci mandiri 24/7, internet fiber berkecepatan tinggi, serta akses fasilitas tambahan Meeting Room.') }}
                     </p>
                 </div>
                 <a href="{{ route('rooms.catalog', ['category' => 'private_office']) }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#001845] hover:text-[#9a6922] mt-5 transition">
-                    <span>Lihat Unit Private Office</span>
+                    <span>{{ __('Lihat Unit Private Office') }}</span>
                     <svg class="w-3.5 h-3.5 text-[#d49f4a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </a>
             </div>
@@ -168,11 +168,11 @@
                     </div>
                     <h3 class="text-lg font-bold text-[#050820] group-hover:text-[#001845] transition">Virtual Office</h3>
                     <p class="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">
-                        Alamat komersial resmi PT. Address &amp; Mail di zonasi perkantoran BSD untuk legalitas PT/CV dan pengurusan PKP, lengkap dengan fasilitas Meeting Room 4 jam/bulan.
+                        {{ __('Alamat komersial resmi PT. Address & Mail di zonasi perkantoran BSD untuk legalitas PT/CV dan pengurusan PKP, lengkap dengan fasilitas Meeting Room 4 jam/bulan.') }}
                     </p>
                 </div>
                 <a href="#virtual-office" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#001845] hover:text-[#9a6922] mt-5 transition">
-                    <span>Pilih Paket Virtual Office</span>
+                    <span>{{ __('Pilih Paket Virtual Office') }}</span>
                     <svg class="w-3.5 h-3.5 text-[#d49f4a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </a>
             </div>
@@ -185,14 +185,14 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-                <span class="text-xs font-bold text-[#9a6922] uppercase tracking-wider block mb-1">Rekomendasi Utama</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#050820] tracking-tight">Pilihan Ruangan Terpopuler</h2>
-                <p class="text-xs sm:text-sm text-slate-500 mt-1">4 Ruangan favorit profesional & tim berkembang di BSD City.</p>
+                <span class="text-xs font-bold text-[#9a6922] uppercase tracking-wider block mb-1">{{ __('Rekomendasi Utama') }}</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#050820] tracking-tight">{{ __('Pilihan Ruangan Terpopuler') }}</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">{{ __('4 Ruangan favorit profesional & tim berkembang di BSD City.') }}</p>
             </div>
 
             <div>
                 <a href="{{ route('rooms.catalog') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#001845] hover:text-[#9a6922] transition group">
-                    <span>Lihat Seluruh Ruangan (Katalog Lengkap)</span>
+                    <span>{{ __('Lihat Seluruh Ruangan (Katalog Lengkap)') }}</span>
                     <svg class="w-4 h-4 text-[#d49f4a] transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                     </svg>
@@ -206,18 +206,18 @@
                 @include('partials.room-card', ['room' => $room, 'ctaPrefix' => 'popular_room'])
             @empty
             <div class="col-span-full py-12 text-center bg-white rounded-2xl border border-slate-200">
-                <p class="text-sm font-semibold text-slate-600">Tidak Tersedia</p>
+                <p class="text-sm font-semibold text-slate-600">{{ __('Tidak Tersedia') }}</p>
             </div>
             @endforelse
         </div>
 
         <!-- Banner Arahkan ke Halaman Khusus Ruangan -->
         <div class="mt-12 p-8 rounded-3xl bg-white border border-[#d49f4a]/35 text-center shadow-xs">
-            <h3 class="text-lg font-bold text-[#050820]">Mencari Ruangan Lain?</h3>
-            <p class="text-xs text-slate-500 mt-1 max-w-lg mx-auto">Lihat pilihan lengkap unit Private Office dan fasilitas tambahan Meeting Room di KonsulinSpace BSD City.</p>
+            <h3 class="text-lg font-bold text-[#050820]">{{ __('Mencari Ruangan Lain?') }}</h3>
+            <p class="text-xs text-slate-500 mt-1 max-w-lg mx-auto">{{ __('Lihat pilihan lengkap unit Private Office dan fasilitas tambahan Meeting Room di KonsulinSpace BSD City.') }}</p>
             <div class="mt-5">
                 <a href="{{ route('rooms.catalog') }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#001845] hover:bg-[#050820] border border-[#d49f4a]/50 text-white text-xs sm:text-sm font-semibold transition shadow-sm group">
-                    <span>Buka Katalog Lengkap Seluruh Ruangan</span>
+                    <span>{{ __('Buka Katalog Lengkap Seluruh Ruangan') }}</span>
                     <svg class="w-4 h-4 text-[#e7af52] transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                     </svg>
@@ -232,8 +232,8 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-10 text-center max-w-xl mx-auto">
             <div class="w-12 h-1 bg-[#d49f4a] mx-auto mb-3"></div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#050820] tracking-tight">Paket Virtual Office</h2>
-            <p class="text-xs sm:text-sm text-slate-500 mt-2">Alamat domisili komersial resmi untuk legalitas perusahaan Anda di Greenwich Business Park, BSD City.</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#050820] tracking-tight">{{ __('Paket Virtual Office') }}</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-2">{{ __('Alamat domisili komersial resmi untuk legalitas perusahaan Anda di Greenwich Business Park, BSD City.') }}</p>
         </div>
 
         @include('partials.virtual-office-cards', ['packages' => $virtualOfficePackages])
@@ -245,7 +245,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-10 text-center">
             <div class="w-12 h-1 bg-[#d49f4a] mx-auto mb-3"></div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Fasilitas Termasuk</h2>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">{{ __('Fasilitas Termasuk') }}</h2>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
@@ -260,14 +260,14 @@
                 <div class="w-9 h-9 rounded-lg bg-[#d49f4a]/15 text-[#e7af52] flex items-center justify-center mx-auto mb-2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 </div>
-                <h4 class="text-xs font-bold">Akses 24 Jam</h4>
+                <h4 class="text-xs font-bold">{{ __('Akses 24 Jam') }}</h4>
             </div>
 
             <div class="p-4 rounded-xl bg-[#001845] border border-[#d49f4a]/25 hover:border-[#e7af52]/60 transition text-center">
                 <div class="w-9 h-9 rounded-lg bg-[#d49f4a]/15 text-[#e7af52] flex items-center justify-center mx-auto mb-2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                 </div>
-                <h4 class="text-xs font-bold">Kopi & Teh Gratis</h4>
+                <h4 class="text-xs font-bold">{{ __('Kopi & Teh Gratis') }}</h4>
             </div>
 
             <div class="p-4 rounded-xl bg-[#001845] border border-[#d49f4a]/25 hover:border-[#e7af52]/60 transition text-center">
@@ -292,60 +292,60 @@
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-8">
             <div class="w-12 h-1 bg-[#d49f4a] mx-auto mb-3"></div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#050820] tracking-tight">Pertanyaan Umum</h2>
-            <p class="text-xs sm:text-sm text-slate-500 mt-2">Jawaban seputar layanan sewa ruangan dan virtual office kami.</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#050820] tracking-tight">{{ __('Pertanyaan Umum') }}</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-2">{{ __('Jawaban seputar layanan sewa ruangan dan virtual office kami.') }}</p>
         </div>
 
         <div class="space-y-3" id="faqAccordion">
             <!-- Item 1 -->
             <details class="group bg-white rounded-2xl border border-slate-200/90 hover:border-[#d49f4a]/60 overflow-hidden shadow-xs transition-all duration-200" open>
                 <summary class="flex items-center justify-between p-5 cursor-pointer list-none select-none hover:bg-[#fdf8ee]/50 transition font-bold text-[#050820] text-sm">
-                    <span>Apakah alamat Virtual Office bisa digunakan untuk PKP dan izin resmi?</span>
+                    <span>{{ __('Apakah alamat Virtual Office bisa digunakan untuk PKP dan izin resmi?') }}</span>
                     <span class="w-7 h-7 rounded-lg bg-[#fdf8ee] text-[#9a6922] border border-[#e8d09e] flex items-center justify-center shrink-0 ml-3 transition-transform duration-200 group-open:rotate-180">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                     </span>
                 </summary>
                 <div class="px-5 pb-5 pt-1 text-xs text-slate-600 leading-relaxed border-t border-slate-100">
-                    Bisa. Gedung kami berlokasi di zonasi komersial perkantoran BSD, Tangerang yang memenuhi seluruh persyaratan domisili hukum untuk pendirian PT, CV, serta pengukuhan PKP (Pengusaha Kena Pajak). Kami juga menyediakan dokumen kelengkapan gedung seperti Surat Keterangan Domisili Gedung dan IMB.
+                    {{ __('Bisa. Gedung kami berlokasi di zonasi komersial perkantoran BSD, Tangerang yang memenuhi seluruh persyaratan domisili hukum untuk pendirian PT, CV, serta pengukuhan PKP (Pengusaha Kena Pajak). Kami juga menyediakan dokumen kelengkapan gedung seperti Surat Keterangan Domisili Gedung dan IMB.') }}
                 </div>
             </details>
 
             <!-- Item 2 -->
             <details class="group bg-white rounded-2xl border border-slate-200/90 hover:border-[#d49f4a]/60 overflow-hidden shadow-xs transition-all duration-200">
                 <summary class="flex items-center justify-between p-5 cursor-pointer list-none select-none hover:bg-[#fdf8ee]/50 transition font-bold text-[#050820] text-sm">
-                    <span>Apakah member Private Office &amp; Virtual Office mendapatkan akses Meeting Room?</span>
+                    <span>{{ __('Apakah member Private Office & Virtual Office mendapatkan akses Meeting Room?') }}</span>
                     <span class="w-7 h-7 rounded-lg bg-[#fdf8ee] text-[#9a6922] border border-[#e8d09e] flex items-center justify-center shrink-0 ml-3 transition-transform duration-200 group-open:rotate-180">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                     </span>
                 </summary>
                 <div class="px-5 pb-5 pt-1 text-xs text-slate-600 leading-relaxed border-t border-slate-100">
-                    Ya. Meeting Room disediakan sebagai fasilitas tambahan bagi penyewa Private Office dan pengguna paket Virtual Office (kuota Meeting Room Facility 4 hours/month) dengan jadwal reservasi melalui Admin K-Space.
+                    {{ __('Ya. Meeting Room disediakan sebagai fasilitas tambahan bagi penyewa Private Office dan pengguna paket Virtual Office (kuota Meeting Room Facility 4 hours/month) dengan jadwal reservasi melalui Admin K-Space.') }}
                 </div>
             </details>
 
             <!-- Item 3 -->
             <details class="group bg-white rounded-2xl border border-slate-200/90 hover:border-[#d49f4a]/60 overflow-hidden shadow-xs transition-all duration-200">
                 <summary class="flex items-center justify-between p-5 cursor-pointer list-none select-none hover:bg-[#fdf8ee]/50 transition font-bold text-[#050820] text-sm">
-                    <span>Bagaimana penanganan surat dan paket untuk pelanggan Virtual Office?</span>
+                    <span>{{ __('Bagaimana penanganan surat dan paket untuk pelanggan Virtual Office?') }}</span>
                     <span class="w-7 h-7 rounded-lg bg-[#fdf8ee] text-[#9a6922] border border-[#e8d09e] flex items-center justify-center shrink-0 ml-3 transition-transform duration-200 group-open:rotate-180">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                     </span>
                 </summary>
                 <div class="px-5 pb-5 pt-1 text-xs text-slate-600 leading-relaxed border-t border-slate-100">
-                    Setiap surat atau paket yang tiba di alamat kantor Anda akan dicatat oleh resepsionis kami. Anda akan menerima notifikasi real-time via WhatsApp beserta foto resi, dan dapat meminta opsi scan dokumen atau pengambilan fisik.
+                    {{ __('Setiap surat atau paket yang tiba di alamat kantor Anda akan dicatat oleh resepsionis kami. Anda akan menerima notifikasi real-time via WhatsApp beserta foto resi, dan dapat meminta opsi scan dokumen atau pengambilan fisik.') }}
                 </div>
             </details>
 
             <!-- Item 4 -->
             <details class="group bg-white rounded-2xl border border-slate-200/90 hover:border-[#d49f4a]/60 overflow-hidden shadow-xs transition-all duration-200">
                 <summary class="flex items-center justify-between p-5 cursor-pointer list-none select-none hover:bg-[#fdf8ee]/50 transition font-bold text-[#050820] text-sm">
-                    <span>Bagaimana cara melakukan pemesanan ruangan dan jadwal survei lokasi?</span>
+                    <span>{{ __('Bagaimana cara melakukan pemesanan ruangan dan jadwal survei lokasi?') }}</span>
                     <span class="w-7 h-7 rounded-lg bg-[#fdf8ee] text-[#9a6922] border border-[#e8d09e] flex items-center justify-center shrink-0 ml-3 transition-transform duration-200 group-open:rotate-180">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                     </span>
                 </summary>
                 <div class="px-5 pb-5 pt-1 text-xs text-slate-600 leading-relaxed border-t border-slate-100">
-                    Anda dapat mengisi formulir reservasi di <a href="{{ route('contact') }}" class="text-[#001845] font-semibold underline decoration-[#d49f4a] hover:text-[#9a6922]">halaman kontak kami</a> atau menghubungi WhatsApp resmi KonsulinSpace. Tim kami siap mengatur jadwal survei fisik gedung pada jam operasional kerja.
+                    {!! __('Anda dapat mengisi formulir reservasi di :link atau menghubungi WhatsApp resmi KonsulinSpace. Tim kami siap mengatur jadwal survei fisik gedung pada jam operasional kerja.', ['link' => '<a href="'.route('contact').'" class="text-[#001845] font-semibold underline decoration-[#d49f4a] hover:text-[#9a6922]">'.__('halaman kontak kami').'</a>']) !!}
                 </div>
             </details>
         </div>

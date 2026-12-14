@@ -252,11 +252,11 @@
                         <img src="{{ asset('images/konsulinspace-logo-white.png') }}" alt="KonsulinSpace Logo" class="h-[70px] w-auto object-contain">
                     </div>
                     <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
-                        Penyedia private office siap huni, virtual office legalitas resmi PT/CV, dan fasilitas meeting room di BSD, Tangerang.
+                        {{ __('Penyedia private office siap huni, virtual office legalitas resmi PT/CV, dan fasilitas meeting room di BSD, Tangerang.') }}
                     </p>
                     <div class="pt-2 flex items-center gap-2.5 text-slate-400">
                         <span class="w-2 h-2 rounded-full bg-[#e7af52]"></span>
-                        <span class="text-xs text-slate-300">Jam Operasional: 08:00 - 20:00 WIB</span>
+                        <span class="text-xs text-slate-300">{{ __('Jam Operasional: 08:00 - 20:00 WIB') }}</span>
                     </div>
                 </div>
 
@@ -264,12 +264,12 @@
                 <div>
                     <h4 class="text-white text-sm font-semibold tracking-wider uppercase mb-4 flex items-center gap-2">
                         <span class="w-1.5 h-3.5 bg-[#d49f4a] inline-block"></span>
-                        <span>Layanan Ruangan</span>
+                        <span>{{ __('Layanan Ruangan') }}</span>
                     </h4>
                     <ul class="space-y-2.5 text-sm">
                         <li><a href="{{ route('rooms.catalog', ['category' => 'private_office']) }}" class="hover:text-[#e7af52] transition">Private Office Suite</a></li>
-                        <li><a href="{{ route('rooms.catalog', ['category' => 'meeting_room']) }}" class="hover:text-[#e7af52] transition">Meeting Room (Fasilitas)</a></li>
-                        <li><a href="{{ route('rooms.catalog') }}" class="hover:text-[#e7af52] transition">Katalog Our Space</a></li>
+                        <li><a href="{{ route('rooms.catalog', ['category' => 'meeting_room']) }}" class="hover:text-[#e7af52] transition">{{ __('Meeting Room (Fasilitas)') }}</a></li>
+                        <li><a href="{{ route('rooms.catalog') }}" class="hover:text-[#e7af52] transition">{{ __('Katalog Our Space') }}</a></li>
                     </ul>
                 </div>
 
@@ -277,14 +277,14 @@
                 <div>
                     <h4 class="text-white text-sm font-semibold tracking-wider uppercase mb-4 flex items-center gap-2">
                         <span class="w-1.5 h-3.5 bg-[#d49f4a] inline-block"></span>
-                        <span>Virtual Office</span>
+                        <span>{{ __('Virtual Office') }}</span>
                     </h4>
                     <ul class="space-y-2.5 text-sm">
-                        <li><a href="{{ route('home') }}#virtual-office" class="hover:text-[#e7af52] transition">Alamat Domisili PT & CV</a></li>
-                        <li><a href="{{ route('home') }}#virtual-office" class="hover:text-[#e7af52] transition">Pengurusan Zonasi PKP</a></li>
-                        <li><a href="{{ route('home') }}#virtual-office" class="hover:text-[#e7af52] transition">Layanan Penanganan Surat</a></li>
-                        <li><a href="{{ route('home') }}#virtual-office" class="hover:text-[#e7af52] transition">Nomor Telepon Khusus & Kuota</a></li>
-                        <li><a href="{{ route('blog.index') }}" class="hover:text-[#e7af52] transition">Blog & Artikel Bisnis</a></li>
+                        <li><a href="{{ route('home') }}#virtual-office" class="hover:text-[#e7af52] transition">{{ __('Alamat Domisili PT & CV') }}</a></li>
+                        <li><a href="{{ route('home') }}#virtual-office" class="hover:text-[#e7af52] transition">{{ __('Pengurusan Zonasi PKP') }}</a></li>
+                        <li><a href="{{ route('home') }}#virtual-office" class="hover:text-[#e7af52] transition">{{ __('Layanan Penanganan Surat') }}</a></li>
+                        <li><a href="{{ route('home') }}#virtual-office" class="hover:text-[#e7af52] transition">{{ __('Nomor Telepon Khusus & Kuota') }}</a></li>
+                        <li><a href="{{ route('blog.index') }}" class="hover:text-[#e7af52] transition">{{ __('Blog & Artikel Bisnis') }}</a></li>
                     </ul>
                 </div>
 
@@ -292,7 +292,7 @@
                 <div>
                     <h4 class="text-white text-sm font-semibold tracking-wider uppercase mb-4 flex items-center gap-2">
                         <span class="w-1.5 h-3.5 bg-[#d49f4a] inline-block"></span>
-                        <span>Hubungi Kami</span>
+                        <span>{{ __('Hubungi Kami') }}</span>
                     </h4>
                     <p class="text-sm text-slate-300 mb-2"><strong>KonsulinSpace Hub:</strong></p>
                     <p class="text-xs text-slate-400 leading-relaxed mb-4">
@@ -311,10 +311,10 @@
             </div>
 
             <div class="pt-8 border-t border-[#d49f4a]/20 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <p>&copy; {{ date('Y') }} KonsulinSpace. Hak Cipta Dilindungi Undang-Undang.</p>
+                <p>&copy; {{ date('Y') }} KonsulinSpace. {{ __('Hak Cipta Dilindungi Undang-Undang.') }}</p>
                 <div class="flex items-center gap-6">
                     <a href="{{ route('home') }}#faq" class="hover:text-[#e7af52] transition">FAQ</a>
-                    <a href="{{ route('contact') }}" class="hover:text-[#e7af52] transition">Kontak & Reservasi</a>
+                    <a href="{{ route('contact') }}" class="hover:text-[#e7af52] transition">{{ __('Kontak & Reservasi') }}</a>
                 </div>
             </div>
         </div>

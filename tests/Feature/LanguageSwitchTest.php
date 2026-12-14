@@ -20,6 +20,9 @@ class LanguageSwitchTest extends TestCase
         $homeEn->assertSee('Home');
         $homeEn->assertSee('Contact');
         $homeEn->assertSee('Book a Room');
+        $homeEn->assertSee('Our Services');
+        $homeEn->assertSee('Most Popular Rooms');
+        $homeEn->assertSee('Frequently Asked Questions');
         $homeEn->assertSee('>EN<', false);
 
         $responseId = $this->from('/')->get(route('lang.switch', 'id'));
@@ -31,6 +34,9 @@ class LanguageSwitchTest extends TestCase
         $homeId->assertSee('Beranda');
         $homeId->assertSee('Kontak');
         $homeId->assertSee('Pesan Ruangan');
+        $homeId->assertSee('Layanan Kami');
+        $homeId->assertSee('Pilihan Ruangan Terpopuler');
+        $homeId->assertSee('Pertanyaan Umum');
         $homeId->assertSee('>ID<', false);
     }
 
