@@ -25,6 +25,14 @@ Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 Route::get('/kontak', [HomeController::class, 'contact'])->name('contact');
 Route::post('/inquiry', [HomeController::class, 'storeInquiry'])->name('inquiry.store');
 
+Route::get('/lang/{locale}', function (string $locale) {
+    if (in_array($locale, \App\Http\Middleware\SetLocale::SUPPORTED_LOCALES, true)) {
+        session(['locale' => $locale]);
+    }
+
+    return redirect()->back();
+})->name('lang.switch');
+
 Route::get('/login', fn () => redirect()->route('admin.login'))->name('login');
 
 /*

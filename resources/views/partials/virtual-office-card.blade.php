@@ -53,13 +53,20 @@
             </ul>
             @if(!empty($package->bonus))
             <div class="border-t border-slate-200/80 pt-5 mt-4">
-                <div class="flex items-center gap-2 mb-3">
-                    <div class="w-4 h-4 rounded-full bg-[#001845] text-[#f7c666] flex items-center justify-center shrink-0">
-                        <svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                    </div>
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Bonus:</p>
-                </div>
-                <div class="text-xs text-slate-700 leading-relaxed">{{ $package->bonus }}</div>
+                <p class="font-bold mb-3">Bonus:</p>
+                <ul class="space-y-2 text-xs text-slate-700 leading-relaxed">
+                    @php
+                        $bonusLines = array_filter(explode("\n", trim((string) $package->bonus)));
+                    @endphp
+                    @foreach($bonusLines as $line)
+                    <li class="flex items-start gap-2.5">
+                        <div class="w-4 h-4 rounded-full bg-[#001845] text-[#f7c666] flex items-center justify-center shrink-0 mt-0.5">
+                            <svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        </div>
+                        <div class="whitespace-pre-wrap">{!! nl2br(e($line)) !!}</div>
+                    </li>
+                    @endforeach
+                </ul>
             </div>
             @endif
         </div>

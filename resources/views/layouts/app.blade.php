@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="{{ app()->getLocale() }}" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -124,29 +124,51 @@
                 <!-- Desktop Nav Items: Beranda, Virtual Office, Our Space, Blog, Kontak -->
                 <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
                     <a href="{{ route('home') }}" class="hover:text-[#001845] transition py-1 {{ request()->routeIs('home') && !request('category') ? 'text-[#001845] font-semibold border-b-2 border-[#d49f4a]' : '' }}">
-                        Beranda
+                        {{ __('Beranda') }}
                     </a>
                     <a href="{{ route('home') }}#virtual-office" class="hover:text-[#001845] transition py-1">
-                        Virtual Office
+                        {{ __('Virtual Office') }}
                     </a>
                     <a href="{{ route('rooms.catalog') }}" class="hover:text-[#001845] transition py-1 {{ request()->routeIs('rooms.catalog') ? 'text-[#001845] font-semibold border-b-2 border-[#d49f4a]' : '' }}">
-                        Our Space
+                        {{ __('Our Space') }}
                     </a>
                     <a href="{{ route('blog.index') }}" class="hover:text-[#001845] transition py-1 {{ request()->routeIs('blog.*') ? 'text-[#001845] font-semibold border-b-2 border-[#d49f4a]' : '' }}">
-                        Blog
+                        {{ __('Blog') }}
                     </a>
                     <a href="{{ route('contact') }}" class="hover:text-[#001845] transition py-1 {{ request()->routeIs('contact') ? 'text-[#001845] font-semibold border-b-2 border-[#d49f4a]' : '' }}">
-                        Kontak
+                        {{ __('Kontak') }}
                     </a>
                 </nav>
 
-                <!-- Action Button: Pesan Ruangan with Call Icon -->
-                <div class="hidden md:flex items-center gap-4">
+                <!-- Action Button & Language Switcher -->
+                <div class="hidden md:flex items-center gap-3">
+                    @php($currentLocale = app()->getLocale())
+                    <div class="relative" id="langSwitcher">
+                        <button type="button" id="langSwitcherBtn" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-[#050820] hover:bg-slate-100 transition font-semibold text-sm tracking-wide cursor-pointer">
+                            <svg class="w-5 h-5 shrink-0 text-[#050820]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="M3.6 9h16.8M3.6 15h16.8"/>
+                                <path d="M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18"/>
+                            </svg>
+                            <span>{{ strtoupper($currentLocale) }}</span>
+                        </button>
+                        <div id="langSwitcherMenu" class="hidden absolute right-0 mt-2 w-36 rounded-xl bg-white border border-slate-200 shadow-lg py-1.5 z-50">
+                            <a href="{{ route('lang.switch', 'id') }}" class="flex items-center justify-between px-3.5 py-2 text-sm hover:bg-[#fdf8ee] transition {{ $currentLocale === 'id' ? 'font-semibold text-[#001845] bg-[#fdf8ee]/60' : 'text-slate-700' }}">
+                                <span>Indonesia</span>
+                                <span class="text-xs font-bold text-[#9a6922]">ID</span>
+                            </a>
+                            <a href="{{ route('lang.switch', 'en') }}" class="flex items-center justify-between px-3.5 py-2 text-sm hover:bg-[#fdf8ee] transition {{ $currentLocale === 'en' ? 'font-semibold text-[#001845] bg-[#fdf8ee]/60' : 'text-slate-700' }}">
+                                <span>English</span>
+                                <span class="text-xs font-bold text-[#9a6922]">EN</span>
+                            </a>
+                        </div>
+                    </div>
+
                     <a href="{{ route('contact') }}" data-track-cta="whatsapp" data-cta-label="header_pesan_ruangan" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#001845] hover:bg-[#050820] border border-[#d49f4a]/50 text-white font-semibold text-sm active:scale-95 transition shadow-xs">
                         <svg class="w-4 h-4 shrink-0 fill-none stroke-current text-[#e7af52]" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
                         </svg>
-                        <span>Pesan Ruangan</span>
+                        <span>{{ __('Pesan Ruangan') }}</span>
                     </a>
                 </div>
 
@@ -161,17 +183,31 @@
 
             <!-- Mobile Dropdown: Beranda, Virtual Office, Our Space, Blog, Kontak -->
             <div id="mobileMenu" class="hidden md:hidden pb-6 pt-2 border-t border-[#d49f4a]/20 flex flex-col gap-3 text-sm font-medium text-slate-700">
-                <a href="{{ route('home') }}" class="py-2 hover:text-[#9a6922]">Beranda</a>
-                <a href="{{ route('home') }}#virtual-office" class="py-2 hover:text-[#9a6922]">Virtual Office</a>
-                <a href="{{ route('rooms.catalog') }}" class="py-2 hover:text-[#9a6922]">Our Space</a>
-                <a href="{{ route('blog.index') }}" class="py-2 hover:text-[#9a6922]">Blog</a>
-                <a href="{{ route('contact') }}" class="py-2 hover:text-[#9a6922]">Kontak</a>
+                <a href="{{ route('home') }}" class="py-2 hover:text-[#9a6922]">{{ __('Beranda') }}</a>
+                <a href="{{ route('home') }}#virtual-office" class="py-2 hover:text-[#9a6922]">{{ __('Virtual Office') }}</a>
+                <a href="{{ route('rooms.catalog') }}" class="py-2 hover:text-[#9a6922]">{{ __('Our Space') }}</a>
+                <a href="{{ route('blog.index') }}" class="py-2 hover:text-[#9a6922]">{{ __('Blog') }}</a>
+                <a href="{{ route('contact') }}" class="py-2 hover:text-[#9a6922]">{{ __('Kontak') }}</a>
+                <div class="flex items-center justify-between py-2 border-t border-[#d49f4a]/15 mt-1 pt-3">
+                    <span class="inline-flex items-center gap-2 text-slate-600">
+                        <svg class="w-4 h-4 shrink-0 text-[#050820]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M3.6 9h16.8M3.6 15h16.8"/>
+                            <path d="M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18"/>
+                        </svg>
+                        <span>{{ __('Bahasa') }}</span>
+                    </span>
+                    <div class="inline-flex items-center gap-1.5">
+                        <a href="{{ route('lang.switch', 'id') }}" class="px-2.5 py-1 rounded-lg text-xs font-bold {{ $currentLocale === 'id' ? 'bg-[#001845] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">ID</a>
+                        <a href="{{ route('lang.switch', 'en') }}" class="px-2.5 py-1 rounded-lg text-xs font-bold {{ $currentLocale === 'en' ? 'bg-[#001845] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">EN</a>
+                    </div>
+                </div>
                 <div class="pt-2">
                     <a href="{{ route('contact') }}" data-track-cta="whatsapp" data-cta-label="mobile_pesan_ruangan" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#001845] border border-[#d49f4a]/50 text-white font-semibold">
                         <svg class="w-4 h-4 shrink-0 fill-none stroke-current text-[#e7af52]" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
                         </svg>
-                        <span>Pesan Ruangan</span>
+                        <span>{{ __('Pesan Ruangan') }}</span>
                     </a>
                 </div>
             </div>
@@ -360,6 +396,26 @@
                         menu.classList.remove('hidden');
                         hamburger.classList.add('hidden');
                         close.classList.remove('hidden');
+                    }
+                });
+            }
+
+            const langBtn = document.getElementById('langSwitcherBtn');
+            const langMenu = document.getElementById('langSwitcherMenu');
+            const langSwitcher = document.getElementById('langSwitcher');
+
+            if (langBtn && langMenu) {
+                langBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const isHidden = langMenu.classList.contains('hidden');
+                    langMenu.classList.toggle('hidden', !isHidden);
+                    langBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+                });
+
+                document.addEventListener('click', function(e) {
+                    if (langSwitcher && !langSwitcher.contains(e.target)) {
+                        langMenu.classList.add('hidden');
+                        langBtn.setAttribute('aria-expanded', 'false');
                     }
                 });
             }
