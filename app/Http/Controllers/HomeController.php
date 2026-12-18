@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Article;
 use App\Models\HeroSlide;
 use App\Models\Inquiry;
 use App\Models\LandingPopup;
@@ -40,6 +41,11 @@ class HomeController extends Controller
         ];
 
         $virtualOfficePackages = VirtualOfficePackage::active()->get();
+        $recommendedArticles = Article::published()
+            ->orderBy('is_featured', 'desc')
+            ->orderBy('published_at', 'desc')
+            ->take(3)
+            ->get();
         $heroSlides = HeroSlide::active()->get();
         $landingPopup = LandingPopup::active()->first();
 
@@ -54,7 +60,7 @@ class HomeController extends Controller
         $fallbackHeroImage = $productHeroImages->first()
             ?? 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2100&q=80';
 
-        return view('home', compact('popularRooms', 'rooms', 'featuredRooms', 'stats', 'virtualOfficePackages', 'heroSlides', 'fallbackHeroImage', 'landingPopup'));
+        return view('home', compact('popularRooms', 'rooms', 'featuredRooms', 'stats', 'virtualOfficePackages', 'recommendedArticles', 'heroSlides', 'fallbackHeroImage', 'landingPopup'));
     }
 
     /**

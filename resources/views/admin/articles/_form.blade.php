@@ -90,21 +90,13 @@
 
         <!-- Content Editor -->
         <div class="sm:col-span-2">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <label for="articleContent" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
-                    Isi Artikel <span class="text-rose-500">*</span>
-                </label>
-                <div class="flex items-center gap-1.5 text-xs">
-                    <button type="button" onclick="insertBlogTag('<h2>', '</h2>')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition" title="Subjudul H2">H2</button>
-                    <button type="button" onclick="insertBlogTag('<h3>', '</h3>')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition" title="Subjudul H3">H3</button>
-                    <button type="button" onclick="insertBlogTag('<strong>', '</strong>')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition" title="Tebal">B</button>
-                    <button type="button" onclick="insertBlogTag('<p>', '</p>')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition" title="Paragraf">P</button>
-                    <button type="button" onclick="insertBlogTag('<ul>\n  <li>', '</li>\n</ul>')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition" title="Daftar Poin">List</button>
-                    <button type="button" onclick="insertBlogTag('<a href=&quot;https://&quot;>', '</a>')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition" title="Link">Link</button>
-                </div>
+            <label for="articleEditor" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                Isi Artikel <span class="text-rose-500">*</span>
+            </label>
+            <div class="rounded-xl border border-slate-200 overflow-hidden bg-white focus-within:ring-2 focus-within:ring-[#d49f4a]/40 focus-within:border-[#001845]">
+                <div id="articleEditor" class="min-h-[300px] text-sm text-slate-800">{!! old('content', $isEdit ? $article->content : '') !!}</div>
             </div>
-            <textarea name="content" id="articleContent" rows="12" required placeholder="Tuliskan isi artikel di sini. Anda dapat menulis paragraf biasa atau menggunakan tag HTML (&lt;h2&gt;, &lt;p&gt;, &lt;ul&gt;, &lt;strong&gt;)..." class="w-full p-4 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#d49f4a]/40 focus:border-[#001845] outline-none leading-relaxed font-mono text-xs">{{ old('content', $isEdit ? $article->content : '') }}</textarea>
-            <p class="text-[11px] text-slate-400 mt-1.5">Mendukung paragraf teks biasa maupun HTML sederhana (&lt;h2&gt;, &lt;p&gt;, &lt;strong&gt;, &lt;ul&gt;, &lt;blockquote&gt;).</p>
+            <textarea name="content" id="articleContent" class="hidden" required>{{ old('content', $isEdit ? $article->content : '') }}</textarea>
             @error('content')
             <p class="text-xs text-rose-600 mt-1.5">{{ $message }}</p>
             @enderror
@@ -176,16 +168,38 @@
 </div>
 
 @push('scripts')
+<link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
 <script>
-    function insertBlogTag(openTag, closeTag) {
+    document.addEventListener('DOMContentLoaded', function () {
+        const editorEl = document.getElementById('articleEditor');
         const textarea = document.getElementById('articleContent');
-        if (!textarea) return;
-        const start = textarea.selectionStart;
-        const end = textarea.selectionEnd;
-        const selectedText = textarea.value.substring(start, end) || 'teks di sini';
-        const replacement = openTag + selectedText + closeTag;
-        textarea.setRangeText(replacement, start, end, 'select');
-        textarea.focus();
-    }
+        if (!editorEl || !textarea) return;
+
+        const quill = new Quill(editorEl, {
+            theme: 'snow',
+            placeholder: 'Tuliskan isi artikel di sini...',
+            modules: {
+                toolbar: [
+                    [{ header: [2, 3, false] }],
+                    ['bold', 'italic', 'underline', 'blockquote'],
+                    [{ list: 'ordered' }, { list: 'bullet' }],
+                    ['link', 'clean']
+                ]
+            }
+        });
+
+        const syncContent = function () {
+            const html = quill.getSemanticHTML ? quill.getSemanticHTML() : quill.root.innerHTML;
+            textarea.value = quill.getText().trim().length === 0 ? '' : html;
+        };
+
+        quill.on('text-change', syncContent);
+
+        const form = textarea.closest('form');
+        if (form) {
+            form.addEventListener('submit', syncContent);
+        }
+    });
 </script>
 @endpush

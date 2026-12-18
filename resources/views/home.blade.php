@@ -287,6 +287,69 @@
     </div>
 </section>
 
+@if($recommendedArticles->isNotEmpty())
+<!-- Recommended Articles -->
+<section id="artikel" class="py-16 bg-white border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+                <div class="w-12 h-1 bg-[#d49f4a] mb-3"></div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#050820] tracking-tight">{{ __('Artikel Rekomendasi') }}</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-2">{{ __('Wawasan seputar bisnis, legalitas usaha, dan produktivitas ruang kerja.') }}</p>
+            </div>
+            <a href="{{ route('blog.index') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#050820] hover:bg-[#001845] text-[#f7c666] text-xs sm:text-sm font-bold transition shadow-xs shrink-0 self-start sm:self-auto">
+                <span>{{ __('Lihat Selengkapnya') }}</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            @foreach($recommendedArticles as $article)
+            <article class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-200/90 hover:border-[#d49f4a]/70 shadow-xs hover:shadow-lg transition-all duration-200 flex flex-col group">
+                <a href="{{ route('blog.show', $article->slug) }}" class="relative aspect-[16/10] overflow-hidden bg-slate-900 block">
+                    <img src="{{ $article->image_url }}" alt="{{ $article->title }}" class="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300">
+                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#050820]/85 border border-[#d49f4a]/40 backdrop-blur-xs text-[#f7c666]">
+                        {{ $article->category }}
+                    </span>
+                    @if($article->is_featured)
+                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#d49f4a] text-[#050820] shadow-xs">
+                        {{ __('Pilihan') }}
+                    </span>
+                    @endif
+                </a>
+
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center gap-2 text-[11px] text-slate-400 font-medium mb-2">
+                            <span>{{ $article->formatted_published_date }}</span>
+                            <span>&bull;</span>
+                            <span>{{ $article->reading_time }} mnt baca</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-[#050820] leading-snug group-hover:text-[#9a6922] transition line-clamp-2">
+                            <a href="{{ route('blog.show', $article->slug) }}">
+                                {{ $article->title }}
+                            </a>
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-2.5 leading-relaxed line-clamp-3">
+                            {{ $article->excerpt ?: \Illuminate\Support\Str::limit(strip_tags($article->content), 140) }}
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-200/70 flex items-center justify-between text-xs">
+                        <span class="font-medium text-slate-600 truncate">{{ $article->author_name }}</span>
+                        <a href="{{ route('blog.show', $article->slug) }}" class="inline-flex items-center gap-1 font-bold text-[#001845] hover:text-[#9a6922] transition shrink-0">
+                            <span>{{ __('Baca Selengkapnya') }}</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
 <!-- FAQ (Accordion) -->
 <section id="faq" class="py-16 bg-slate-50 border-t border-slate-200">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
