@@ -78,7 +78,7 @@
             $isSafeCtaLink = $rawCtaLink !== '' && preg_match('/^(https?:\/\/|\/|#|tel:|mailto:)/i', $rawCtaLink);
             $targetLink = $isSafeCtaLink
                 ? $rawCtaLink
-                : ('https://wa.me/' . config('services.whatsapp.number', '6285183440300') . '?text=' . urlencode('Halo Admin K-Space, saya tertarik dengan paket ' . $package->name . ' (' . $package->formatted_price_monthly . ' ' . $priceNote . ').'));
+                : ('https://wa.me/' . config('services.whatsapp.number', '6285183440300') . '?text=' . urlencode('Halo Admin K-Space, saya tertarik dengan paket ' . $package->name . ' (' . $package->formatted_price_monthly . ' ' . $priceNote . '). [KSW-VO]'));
             $isExternal = str_starts_with(strtolower($targetLink), 'http://') || str_starts_with(strtolower($targetLink), 'https://');
             $isWa = str_contains(strtolower($targetLink), 'wa.me') || str_contains(strtolower($targetLink), 'whatsapp.com');
             $ctaLabelText = trim((string) ($package->cta_text ?? '')) !== '' ? trim((string) $package->cta_text) : 'Pilih Paket VO';

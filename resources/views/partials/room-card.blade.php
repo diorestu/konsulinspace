@@ -5,11 +5,11 @@
     $ctaPrefix = $ctaPrefix ?? 'popular_room';
 
     if ($isUnavailable) {
-        $waMessage = rawurlencode("Halo Admin K-Space, saya melihat unit '{$room->name}' sedang tidak tersedia. Mohon info jika ada unit serupa atau kapan tersedia kembali.");
+        $waMessage = rawurlencode("Halo Admin K-Space, saya melihat unit '{$room->name}' sedang tidak tersedia. Mohon info jika ada unit serupa atau kapan tersedia kembali. [KSW-RM]");
     } elseif ($isMeeting) {
-        $waMessage = rawurlencode("Halo Admin K-Space, saya tertarik ingin menanyakan fasilitas Meeting Room '{$room->name}' di KonsulinSpace.");
+        $waMessage = rawurlencode("Halo Admin K-Space, saya tertarik ingin menanyakan fasilitas Meeting Room '{$room->name}' di KonsulinSpace. [KSW-RM]");
     } else {
-        $waMessage = rawurlencode("Halo Admin K-Space, saya tertarik ingin memesan ruangan '{$room->name}' ({$room->formatted_price}) di KonsulinSpace.");
+        $waMessage = rawurlencode("Halo Admin K-Space, saya tertarik ingin memesan ruangan '{$room->name}' ({$room->formatted_price}) di KonsulinSpace. [KSW-RM]");
     }
 @endphp
 <div class="bg-white rounded-2xl overflow-hidden border {{ $isUnavailable ? 'border-slate-200/80 opacity-90' : 'border-slate-200/90 hover:border-[#d49f4a]/70 hover:shadow-lg' }} shadow-xs transition-all duration-200 flex flex-col group">

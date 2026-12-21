@@ -77,7 +77,7 @@
             </div>
             <div class="flex flex-wrap gap-3 shrink-0">
                 @php
-                    $waBlogMsg = rawurlencode("Halo Admin K-Space, saya membaca artikel '{$article->title}' dan ingin berkonsultasi mengenai layanan KonsulinSpace.");
+                    $waBlogMsg = rawurlencode("Halo Admin K-Space, saya membaca artikel '{$article->title}' dan ingin berkonsultasi mengenai layanan KonsulinSpace. [KSW-BLG]");
                 @endphp
                 <a href="https://wa.me/{{ config('services.whatsapp.number', '6285183440300') }}?text={{ $waBlogMsg }}" target="_blank" rel="noopener noreferrer" data-track-cta="whatsapp" data-cta-label="blog_detail_whatsapp_{{ $article->slug }}" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#d49f4a] hover:bg-[#e7af52] text-[#050820] text-xs sm:text-sm font-bold transition shadow-sm">
                     <svg class="w-4 h-4 shrink-0 fill-none stroke-current" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
