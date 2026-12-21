@@ -160,8 +160,8 @@ input[data-theme="dark"][type="date"]::-webkit-calendar-picker-indicator:hover {
 
 .blog-content p {
     margin-bottom: 1rem;
-    text-align: justify;
-    text-justify: inter-word;
+    font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+    text-align: left;
 }
 
 .blog-content strong {
