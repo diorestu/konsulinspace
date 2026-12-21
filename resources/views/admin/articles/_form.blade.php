@@ -183,6 +183,7 @@
                 toolbar: [
                     [{ header: [2, 3, false] }],
                     ['bold', 'italic', 'underline', 'blockquote'],
+                    [{ align: [] }],
                     [{ list: 'ordered' }, { list: 'bullet' }],
                     ['link', 'clean']
                 ]
