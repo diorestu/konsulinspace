@@ -191,8 +191,9 @@
         });
 
         const syncContent = function () {
-            const html = quill.getSemanticHTML ? quill.getSemanticHTML() : quill.root.innerHTML;
-            textarea.value = quill.getText().trim().length === 0 ? '' : html;
+            const rawHtml = quill.getSemanticHTML ? quill.getSemanticHTML() : quill.root.innerHTML;
+            const cleanHtml = rawHtml.replace(/(&nbsp;|\u00A0)/g, ' ');
+            textarea.value = quill.getText().trim().length === 0 ? '' : cleanHtml;
         };
 
         quill.on('text-change', syncContent);

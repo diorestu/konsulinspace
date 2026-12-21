@@ -114,7 +114,7 @@ class Article extends Model
      */
     public function getFormattedContentAttribute(): string
     {
-        $content = (string) $this->content;
+        $content = str_replace(["&nbsp;", "\xC2\xA0"], ' ', (string) $this->content);
         // If content already uses block-level HTML tags, return as-is; otherwise convert line breaks to paragraphs.
         if (preg_match('/<(p|h[1-6]|ul|ol|blockquote|div|table)\b/i', $content)) {
             return $content;
