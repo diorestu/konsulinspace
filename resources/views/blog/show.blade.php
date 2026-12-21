@@ -54,7 +54,7 @@
         </div>
 
         @if($article->excerpt)
-        <div class="p-5 sm:p-6 rounded-2xl bg-[#fdf8ee] border border-[#e8d09e] border-l-4 border-l-[#d49f4a] text-slate-700 text-sm sm:text-base font-medium leading-relaxed mb-8">
+        <div class="p-5 sm:p-6 rounded-2xl bg-[#fdf8ee] border border-[#e8d09e] border-l-4 border-l-[#d49f4a] text-slate-700 text-sm sm:text-base font-medium leading-relaxed text-justify mb-8">
             {{ $article->excerpt }}
         </div>
         @endif

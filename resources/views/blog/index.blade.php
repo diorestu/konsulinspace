@@ -81,7 +81,7 @@
                                 {{ $article->title }}
                             </a>
                         </h2>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-2.5 leading-relaxed line-clamp-3">
+                        <p class="text-xs sm:text-sm text-slate-500 mt-2.5 leading-relaxed text-justify line-clamp-3">
                             {{ $article->excerpt ?: \Illuminate\Support\Str::limit(strip_tags($article->content), 140) }}
                         </p>
                     </div>
