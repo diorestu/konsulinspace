@@ -129,7 +129,9 @@ input[data-theme="dark"][type="date"]::-webkit-calendar-picker-indicator:hover {
     color: #334155;
     font-size: 1rem;
     line-height: 1.8;
-    overflow-wrap: break-word;
+    hyphens: none;
+    word-break: normal;
+    overflow-wrap: normal;
 }
 
 .blog-content > * + * {
