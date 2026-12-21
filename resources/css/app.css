@@ -131,7 +131,8 @@ input[data-theme="dark"][type="date"]::-webkit-calendar-picker-indicator:hover {
     line-height: 1.8;
     hyphens: none;
     word-break: normal;
-    overflow-wrap: normal;
+    overflow-wrap: break-word;
+    white-space: normal;
 }
 
 .blog-content > * + * {
@@ -160,6 +161,7 @@ input[data-theme="dark"][type="date"]::-webkit-calendar-picker-indicator:hover {
 .blog-content p {
     margin-bottom: 1rem;
     text-align: justify;
+    text-justify: inter-word;
 }
 
 .blog-content strong {
