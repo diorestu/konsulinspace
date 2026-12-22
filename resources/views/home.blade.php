@@ -287,6 +287,102 @@
     </div>
 </section>
 
+<!-- Our Brands -->
+<section id="our-brands" class="py-14 bg-slate-50 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+            <div class="w-12 h-1 bg-[#d49f4a] mx-auto mb-3"></div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#050820] tracking-tight">{{ __('Our Brands') }}</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Brand 1: Konsulin Group -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 hover:border-[#d49f4a]/70 p-6 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between">
+                <div class="space-y-4">
+                    <div class="h-20 flex items-center justify-center">
+                        <img src="{{ asset('images/konsulingroup-logo.jpg') }}" alt="Konsulin Group" class="h-20 w-20 rounded-xl object-cover shadow-xs">
+                    </div>
+                    <h3 class="text-lg font-extrabold text-[#050820] text-center">Konsulin Group</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed text-center">
+                        Konsulin Group mengintegrasikan solusi finansial, pajak, hukum, dan teknologi bisnis untuk merestrukturisasi serta mengakselerasi profitabilitas korporasi. Menuntaskan akar masalah bisnis, meningkatkan profitabilitas, dan merancang roadmap pertumbuhan korporasi berkelanjutan.
+                    </p>
+                </div>
+
+                <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-center gap-3">
+                    <a href="https://konsulingroup.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#050820] hover:bg-[#001845] text-[#f7c666] text-xs font-bold transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+                        <span>Website</span>
+                    </a>
+                    <a href="https://instagram.com/konsulingroup" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 hover:border-[#d49f4a] text-[#050820] hover:text-[#9a6922] text-xs font-bold transition">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                        <span>Instagram</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Brand 2: Konsulin.id -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 hover:border-[#d49f4a]/70 p-6 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between">
+                <div class="space-y-4">
+                    <div class="h-20 flex items-center justify-center">
+                        <img src="{{ asset('images/konsulinid-logo.webp') }}" alt="Konsulin.id" class="h-20 w-20 rounded-xl object-cover shadow-xs">
+                    </div>
+                    <h3 class="text-lg font-extrabold text-[#050820] text-center">Konsulin.id</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed text-center">
+                        Konsulin.id — Adi Putra &amp; Partners adalah Kantor Jasa Akuntan &amp; Konsultan Hukum Perpajakan yang mendampingi kebutuhan akuntansi, perpajakan, dan pengelolaan usaha Anda. Bidang layanan kami meliputi Accounting, Tax Consulting, Internal Audit, dan Business Advisory.
+                    </p>
+                </div>
+
+                <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-center gap-3">
+                    <a href="https://konsulin.id" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#050820] hover:bg-[#001845] text-[#f7c666] text-xs font-bold transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+                        <span>Website</span>
+                    </a>
+                    <a href="https://instagram.com/konsulinn.id" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 hover:border-[#d49f4a] text-[#050820] hover:text-[#9a6922] text-xs font-bold transition">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                        <span>Instagram</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Brand 3: Legal by Konsulin -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 hover:border-[#d49f4a]/70 p-6 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between">
+                <div class="space-y-4">
+                    <div class="h-20 flex items-center justify-center">
+                        <img src="{{ asset('images/legalbykonsulin-logo.jpg') }}" alt="Legal by Konsulin" class="h-20 w-20 rounded-xl object-cover shadow-xs">
+                    </div>
+                    <h3 class="text-lg font-extrabold text-[#050820] text-center">Legal by Konsulin</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed text-center">
+                        Pendampingan profesional pengurusan PT Badan, PT Perorangan, CV, PMA, hingga izin operasional OSS dengan proses cepat, transparan, dan resmi KEMENKUM. Dapatkan bundling layanan dengan pengerjaan website untuk bisnis Anda.
+                    </p>
+                </div>
+
+                <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-center gap-3">
+                    <a href="https://legalbykonsulin.id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#050820] hover:bg-[#001845] text-[#f7c666] text-xs font-bold transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+                        <span>Website</span>
+                    </a>
+                    <a href="https://www.instagram.com/legalbykonsulin" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 hover:border-[#d49f4a] text-[#050820] hover:text-[#9a6922] text-xs font-bold transition">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                        <span>Instagram</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 @if($recommendedArticles->isNotEmpty())
 <!-- Recommended Articles -->
 <section id="artikel" class="py-16 bg-white border-t border-slate-100">
