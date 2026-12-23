@@ -285,12 +285,15 @@
                 <div>
                     <h4 class="text-white text-sm font-semibold tracking-wider uppercase mb-4 flex items-center gap-2">
                         <span class="w-1.5 h-3.5 bg-[#d49f4a] inline-block"></span>
-                        <span>{{ __('Layanan Ruangan') }}</span>
+                        <span>{{ __('Layanan') }}</span>
                     </h4>
                     <ul class="space-y-2.5 text-sm">
-                        <li><a href="{{ route('rooms.catalog', ['category' => 'private_office']) }}" class="hover:text-[#e7af52] transition">Private Office Suite</a></li>
-                        <li><a href="{{ route('rooms.catalog', ['category' => 'meeting_room']) }}" class="hover:text-[#e7af52] transition">{{ __('Meeting Room (Fasilitas)') }}</a></li>
-                        <li><a href="{{ route('rooms.catalog') }}" class="hover:text-[#e7af52] transition">{{ __('Katalog Our Space') }}</a></li>
+                        <li><a href="{{ route('rooms.catalog', ['category' => 'virtual_office']) }}" class="hover:text-[#e7af52] transition">{{ __('Virtual Office') }}</a></li>
+                        <li><a href="{{ route('rooms.catalog', ['category' => 'private_office']) }}" class="hover:text-[#e7af52] transition">{{ __('Private Office') }}</a></li>
+                        <li><a href="{{ route('rooms.catalog', ['category' => 'meeting_room']) }}" class="hover:text-[#e7af52] transition">{{ __('Meeting Room') }}</a></li>
+                        <li><a href="https://legalbykonsulin.id/" target="_blank" rel="noopener noreferrer" class="hover:text-[#e7af52] transition">{{ __('Pendirian CV') }}</a></li>
+                        <li><a href="https://legalbykonsulin.id/" target="_blank" rel="noopener noreferrer" class="hover:text-[#e7af52] transition">{{ __('Pendirian PT') }}</a></li>
+                        <li><a href="https://legalbykonsulin.id/" target="_blank" rel="noopener noreferrer" class="hover:text-[#e7af52] transition">{{ __('Bundling Produk') }}</a></li>
                     </ul>
                 </div>
 
@@ -298,13 +301,12 @@
                 <div>
                     <h4 class="text-white text-sm font-semibold tracking-wider uppercase mb-4 flex items-center gap-2">
                         <span class="w-1.5 h-3.5 bg-[#d49f4a] inline-block"></span>
-                        <span>{{ __('Virtual Office') }}</span>
+                        <span>{{ __('Company') }}</span>
                     </h4>
                     <ul class="space-y-2.5 text-sm">
-                        <li><a href="{{ route('home') }}#virtual-office" class="hover:text-[#e7af52] transition">{{ __('Alamat Domisili PT & CV') }}</a></li>
-                        <li><a href="{{ route('home') }}#virtual-office" class="hover:text-[#e7af52] transition">{{ __('Pengurusan Zonasi PKP') }}</a></li>
-                        <li><a href="{{ route('home') }}#virtual-office" class="hover:text-[#e7af52] transition">{{ __('Layanan Penanganan Surat') }}</a></li>
-                        <li><a href="{{ route('home') }}#virtual-office" class="hover:text-[#e7af52] transition">{{ __('Nomor Telepon Khusus & Kuota') }}</a></li>
+                        <li><a href="{{ route('home') }}" class="hover:text-[#e7af52] transition">{{ __('Tentang Kami') }}</a></li>
+                        <li><a href="https://wa.me/{{ config('services.whatsapp.number', '6285183440300') }}?text={{ rawurlencode('Halo Admin K-Space, saya tertarik untuk menjalin kemitraan dengan KonsulinSpace. [KSW-FTR-PARTNER]') }}" target="_blank" rel="noopener noreferrer" data-track-cta="whatsapp" data-cta-label="footer_kemitraan_whatsapp" class="hover:text-[#e7af52] transition">{{ __('Kemitraan') }}</a></li>
+                        <li><a href="https://www.instagram.com/konsulinspace" target="_blank" rel="noopener noreferrer" class="hover:text-[#e7af52] transition">{{ __('Promo') }}</a></li>
                         <li><a href="{{ route('blog.index') }}" class="hover:text-[#e7af52] transition">{{ __('Blog & Artikel Bisnis') }}</a></li>
                     </ul>
                 </div>

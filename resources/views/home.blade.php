@@ -180,6 +180,69 @@
     </div>
 </section>
 
+<!-- Kenapa Memilih KONSULIN SPACE -->
+<section id="kenapa-kami" class="py-16 bg-slate-50 border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <div class="w-12 h-1 bg-[#d49f4a] mx-auto mb-3"></div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#050820] tracking-tight">{{ __('Kenapa Memilih KONSULIN SPACE') }}</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+                {{ __('Kami menyediakan solusi ruang kerja fleksibel dan pendampingan setup usaha yang terarah, efisien, dan selaras dengan kebutuhan operasional bisnis.') }}
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="bg-white rounded-2xl border border-slate-200/90 hover:border-[#d49f4a]/70 p-6 shadow-xs hover:shadow-md transition-all duration-200">
+                <div class="w-10 h-10 rounded-xl bg-[#fdf8ee] border border-[#e8d09e] text-[#9a6922] flex items-center justify-center font-extrabold text-sm mb-4">01</div>
+                <h3 class="text-base font-extrabold text-[#050820] mb-2">{{ __('Fleksibel Sesuai Tahap') }}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {{ __('Pilihan ruang harian, private office, meeting room, hingga virtual office tanpa beban sewa tahunan yang kaku.') }}
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/90 hover:border-[#d49f4a]/70 p-6 shadow-xs hover:shadow-md transition-all duration-200">
+                <div class="w-10 h-10 rounded-xl bg-[#fdf8ee] border border-[#e8d09e] text-[#9a6922] flex items-center justify-center font-extrabold text-sm mb-4">02</div>
+                <h3 class="text-base font-extrabold text-[#050820] mb-2">{{ __('Alur Terintegrasi') }}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {{ __('Satu pintu untuk diskusi kebutuhan ruang dan pendampingan setup badan usaha (PT/CV) agar tidak gonta-ganti vendor.') }}
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/90 hover:border-[#d49f4a]/70 p-6 shadow-xs hover:shadow-md transition-all duration-200">
+                <div class="w-10 h-10 rounded-xl bg-[#fdf8ee] border border-[#e8d09e] text-[#9a6922] flex items-center justify-center font-extrabold text-sm mb-4">03</div>
+                <h3 class="text-base font-extrabold text-[#050820] mb-2">{{ __('Kepatuhan Terukur') }}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {{ __('Pendampingan domisili dan dokumen mengacu pada kesesuaian zonasi, KBLI, serta ketentuan yang berlaku.') }}
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/90 hover:border-[#d49f4a]/70 p-6 shadow-xs hover:shadow-md transition-all duration-200">
+                <div class="w-10 h-10 rounded-xl bg-[#fdf8ee] border border-[#e8d09e] text-[#9a6922] flex items-center justify-center font-extrabold text-sm mb-4">04</div>
+                <h3 class="text-base font-extrabold text-[#050820] mb-2">{{ __('Siap Produktif') }}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {{ __('Lingkungan kerja tertata dengan dukungan operasional harian agar tim bisa langsung fokus ke klien dan eksekusi.') }}
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/90 hover:border-[#d49f4a]/70 p-6 shadow-xs hover:shadow-md transition-all duration-200">
+                <div class="w-10 h-10 rounded-xl bg-[#fdf8ee] border border-[#e8d09e] text-[#9a6922] flex items-center justify-center font-extrabold text-sm mb-4">05</div>
+                <h3 class="text-base font-extrabold text-[#050820] mb-2">{{ __('Privasi & Kerahasiaan') }}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {{ __('Penanganan surat/dokumen masuk serta ruang diskusi yang lebih terjaga dibanding mengandalkan ruang publik.') }}
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/90 hover:border-[#d49f4a]/70 p-6 shadow-xs hover:shadow-md transition-all duration-200">
+                <div class="w-10 h-10 rounded-xl bg-[#fdf8ee] border border-[#e8d09e] text-[#9a6922] flex items-center justify-center font-extrabold text-sm mb-4">06</div>
+                <h3 class="text-base font-extrabold text-[#050820] mb-2">{{ __('Pendampingan Responsif') }}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {{ __('Tim konsultan dan operasional yang membantu dari pemilihan paket, klarifikasi syarat, hingga onboarding.') }}
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- Pilihan Ruangan Terpopuler (Hanya 4 Terpopuler di Landing Page) -->
 <section id="ruangan" class="py-16 bg-slate-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
