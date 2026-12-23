@@ -89,7 +89,7 @@ class Article extends Model
         }
 
         if (Storage::disk('public')->exists($this->featured_image)) {
-            return Storage::disk('public')->url($this->featured_image);
+            return asset('storage/'.ltrim($this->featured_image, '/'));
         }
 
         return asset($this->featured_image);
