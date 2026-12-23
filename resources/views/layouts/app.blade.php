@@ -327,7 +327,7 @@
                             <span class="text-[#e7af52] font-semibold">WA:</span> <a href="https://wa.me/{{ config('services.whatsapp.number', '6285183440300') }}?text={{ rawurlencode('Halo Admin K-Space, saya ingin bertanya mengenai layanan KonsulinSpace. [KSW-FTR]') }}" target="_blank" rel="noopener noreferrer" data-track-cta="whatsapp" data-cta-label="footer_whatsapp_admin_kspace" class="hover:text-[#f7c666] transition">Admin K-Space: {{ config('services.whatsapp.display', '085183440300') }}</a>
                         </p>
                         <p class="flex items-center gap-2 text-slate-300">
-                            <span class="text-[#e7af52] font-semibold">Email:</span> hello@konsulinspace.com
+                            <span class="text-[#e7af52] font-semibold">Email:</span> info@konsulin.id
                         </p>
                     </div>
                 </div>

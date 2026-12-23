@@ -91,13 +91,13 @@
                         </div>
                     </a>
 
-                    <a href="mailto:hello@konsulinspace.com" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-[#d49f4a]/60 transition group">
+                    <a href="mailto:info@konsulin.id" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-[#d49f4a]/60 transition group">
                         <div class="w-10 h-10 rounded-xl bg-slate-200 text-[#050820] flex items-center justify-center shrink-0">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                         </div>
                         <div>
                             <span class="font-bold text-[#050820] block group-hover:text-[#9a6922]">Email Inquiries</span>
-                            <span class="text-slate-500">hello@konsulinspace.com</span>
+                            <span class="text-slate-500">info@konsulin.id</span>
                         </div>
                     </a>
                 </div>
