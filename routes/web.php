@@ -19,6 +19,7 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/virtual-office-bsd', [HomeController::class, 'virtualOfficeBsd'])->name('virtual-office.bsd');
 Route::get('/rooms', [HomeController::class, 'roomsCatalog'])->name('rooms.catalog');
 Route::get('/rooms/{slug}', [HomeController::class, 'roomDetail'])->name('rooms.show');
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');

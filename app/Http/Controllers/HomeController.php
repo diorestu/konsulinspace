@@ -63,6 +63,13 @@ class HomeController extends Controller
         return view('home', compact('popularRooms', 'rooms', 'featuredRooms', 'stats', 'virtualOfficePackages', 'recommendedArticles', 'heroSlides', 'fallbackHeroImage', 'landingPopup'));
     }
 
+    public function virtualOfficeBsd()
+    {
+        $virtualOfficePackages = VirtualOfficePackage::active()->get();
+
+        return view('virtual-office-bsd', compact('virtualOfficePackages'));
+    }
+
     /**
      * Retrieve shuffled image URLs from existing room product media in the database.
      */

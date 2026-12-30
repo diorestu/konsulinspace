@@ -374,21 +374,50 @@
     <!-- Universal WhatsApp CTA & Analytics Tracking -->
     <script>
         window.dataLayer = window.dataLayer || [];
+        // Persist UTM parameters across navigation for GA4/GTM attribution
+        (function () {
+            const params = new URLSearchParams(window.location.search);
+            ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (key) {
+                const val = params.get(key);
+                if (val) {
+                    sessionStorage.setItem('ks_' + key, val);
+                }
+            });
+        })();
+
+        window.getKsUtmParams = function () {
+            return {
+                utm_source: sessionStorage.getItem('ks_utm_source') || '',
+                utm_medium: sessionStorage.getItem('ks_utm_medium') || '',
+                utm_campaign: sessionStorage.getItem('ks_utm_campaign') || ''
+            };
+        };
+
         window.trackWhatsAppClick = function(label, href) {
+            const utms = window.getKsUtmParams();
             const eventData = {
-                'event': 'whatsapp_cta_click',
+                'event': 'click_whatsapp',
                 'event_category': 'Conversion',
                 'event_action': 'Click WhatsApp CTA',
                 'event_label': label || 'WhatsApp CTA',
+                'link_url': href || '',
                 'target_url': href || '',
                 'page_location': window.location.href,
-                'page_path': window.location.pathname
+                'page_path': window.location.pathname,
+                'utm_source': utms.utm_source,
+                'utm_medium': utms.utm_medium,
+                'utm_campaign': utms.utm_campaign
             };
             window.dataLayer.push(eventData);
             if (typeof window.gtag === 'function') {
-                window.gtag('event', 'whatsapp_click', {
+                window.gtag('event', 'click_whatsapp', {
                     'event_category': 'Engagement',
                     'event_label': label,
+                    'link_url': href || '',
+                    'page_path': window.location.pathname,
+                    'utm_source': utms.utm_source,
+                    'utm_medium': utms.utm_medium,
+                    'utm_campaign': utms.utm_campaign,
                     'value': 1
                 });
             }
@@ -401,13 +430,36 @@
 
         document.addEventListener('DOMContentLoaded', function() {
             document.addEventListener('click', function(e) {
-                const cta = e.target.closest('a[href*="wa.me"], [data-track-cta="whatsapp"]');
+                const cta = e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"], a[href*="085183440300"], [data-track-cta="whatsapp"]');
                 if (cta) {
                     const label = cta.getAttribute('data-cta-label') || cta.innerText.trim() || 'WhatsApp CTA';
                     const href = cta.getAttribute('href') || '';
                     window.trackWhatsAppClick(label, href);
                 }
             });
+
+            @if(session('success'))
+            const successKey = 'ks_form_tracked_' + window.location.pathname;
+            if (!sessionStorage.getItem(successKey)) {
+                const utms = window.getKsUtmParams();
+                window.dataLayer.push({
+                    'event': 'booking_visit_success',
+                    'page_path': window.location.pathname,
+                    'utm_source': utms.utm_source,
+                    'utm_medium': utms.utm_medium,
+                    'utm_campaign': utms.utm_campaign
+                });
+                if (typeof window.gtag === 'function') {
+                    window.gtag('event', 'booking_visit_success', {
+                        'page_path': window.location.pathname,
+                        'utm_source': utms.utm_source,
+                        'utm_medium': utms.utm_medium,
+                        'utm_campaign': utms.utm_campaign
+                    });
+                }
+                sessionStorage.setItem(successKey, '1');
+            }
+            @endif
         });
     </script>
 
