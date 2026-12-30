@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\ArticleController;
+use App\Http\Controllers\Admin\PageSeoController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\HeroSlideController;
@@ -75,6 +76,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Blog Articles CRUD
         Route::resource('articles', ArticleController::class)->names('articles');
+
+        // Per-Page SEO Manager
+        Route::get('seo', [PageSeoController::class, 'index'])->name('seo.index');
+        Route::get('seo/{pageSeo}/edit', [PageSeoController::class, 'edit'])->name('seo.edit');
+        Route::put('seo/{pageSeo}', [PageSeoController::class, 'update'])->name('seo.update');
 
         // Dropzone & Media Endpoints
         Route::post('/rooms/upload-temp-media', [RoomController::class, 'uploadTempMedia'])->name('rooms.upload_temp_media');

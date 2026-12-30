@@ -10,20 +10,31 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'KonsulinSpace - Co-Working Space & Virtual Office BSD, Tangerang')</title>
-    <meta name="description" content="@yield('meta_description', 'KonsulinSpace menyediakan ruang kerja fleksibel, private office, meeting room 4K, dan virtual office legalitas resmi di Greenwich Business Park, BSD City, Tangerang.')">
-    <meta name="keywords" content="@yield('meta_keywords', 'co-working space BSD, virtual office BSD, sewa kantor Tangerang, private office BSD City, meeting room BSD, alamat domisili PT Tangerang, izin PKP BSD, Greenwich Business Park, KonsulinSpace')">
+    @php
+        $currentPageSeo = \App\Models\PageSeo::forKey(request()->route()?->getName());
+        $defaultTitle = $currentPageSeo?->meta_title ?: 'KonsulinSpace - Co-Working Space & Virtual Office BSD, Tangerang';
+        $defaultDesc = $currentPageSeo?->meta_description ?: 'KonsulinSpace menyediakan ruang kerja fleksibel, private office, meeting room 4K, dan virtual office legalitas resmi di Greenwich Business Park, BSD City, Tangerang.';
+        $defaultKeywords = $currentPageSeo?->meta_keywords ?: 'co-working space BSD, virtual office BSD, sewa kantor Tangerang, private office BSD City, meeting room BSD, alamat domisili PT Tangerang, izin PKP BSD, Greenwich Business Park, KonsulinSpace';
+        $defaultRobots = $currentPageSeo?->robots ?: 'index, follow';
+        $defaultCanonical = $currentPageSeo?->canonical_url ?: url()->current();
+        $defaultOgTitle = $currentPageSeo?->og_title ?: $defaultTitle;
+        $defaultOgDesc = $currentPageSeo?->og_description ?: $defaultDesc;
+        $defaultOgImage = $currentPageSeo?->og_image ?: asset('images/og-image.png');
+    @endphp
+    <title>@yield('title', $defaultTitle)</title>
+    <meta name="description" content="@yield('meta_description', $defaultDesc)">
+    <meta name="keywords" content="@yield('meta_keywords', $defaultKeywords)">
     <meta name="author" content="KonsulinSpace">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="@yield('meta_robots', $defaultRobots)">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="canonical" href="{{ url()->current() }}">
+    <link rel="canonical" href="@yield('canonical_url', $defaultCanonical)">
 
     <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:title" content="@yield('title', 'KonsulinSpace - Co-Working Space & Virtual Office BSD, Tangerang')">
-    <meta property="og:description" content="@yield('meta_description', 'Penyedia co-working space, private office siap huni, dan alamat domisili virtual office resmi di Greenwich Business Park, BSD City, Tangerang.')">
-    <meta property="og:image" content="@yield('og_image', asset('images/og-image.png'))">
+    <meta property="og:title" content="@yield('title', $defaultOgTitle)">
+    <meta property="og:description" content="@yield('meta_description', $defaultOgDesc)">
+    <meta property="og:image" content="@yield('og_image', $defaultOgImage)">
     <meta property="og:image:width" content="982">
     <meta property="og:image:height" content="972">
     <meta property="og:site_name" content="KonsulinSpace">
@@ -32,9 +43,9 @@
     <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="{{ url()->current() }}">
-    <meta name="twitter:title" content="@yield('title', 'KonsulinSpace - Co-Working Space & Virtual Office BSD, Tangerang')">
-    <meta name="twitter:description" content="@yield('meta_description', 'Penyedia co-working space, private office siap huni, dan alamat domisili virtual office resmi di Greenwich Business Park, BSD City, Tangerang.')">
-    <meta name="twitter:image" content="@yield('og_image', asset('images/og-image.png'))">
+    <meta name="twitter:title" content="@yield('title', $defaultOgTitle)">
+    <meta name="twitter:description" content="@yield('meta_description', $defaultOgDesc)">
+    <meta name="twitter:image" content="@yield('og_image', $defaultOgImage)">
 
     <!-- Favicon & App Icons -->
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
