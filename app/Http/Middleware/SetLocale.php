@@ -13,7 +13,13 @@ class SetLocale
 
     public function handle(Request $request, Closure $next): Response
     {
-        $locale = session('locale', config('app.locale', 'id'));
+        $queryLocale = $request->query('lang');
+        if (is_string($queryLocale) && in_array($queryLocale, self::SUPPORTED_LOCALES, true)) {
+            session(['locale' => $queryLocale]);
+            $locale = $queryLocale;
+        } else {
+            $locale = session('locale') ?? $request->cookie('locale') ?? config('app.locale', 'id');
+        }
 
         if (! in_array($locale, self::SUPPORTED_LOCALES, true)) {
             $locale = 'id';

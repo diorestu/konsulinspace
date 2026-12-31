@@ -162,22 +162,23 @@
                 <div class="hidden md:flex items-center gap-3">
                     @php($currentLocale = app()->getLocale())
                     <div class="relative" id="langSwitcher">
-                        <button type="button" id="langSwitcherBtn" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-[#050820] hover:bg-slate-100 transition font-semibold text-sm tracking-wide cursor-pointer">
-                            <svg class="w-5 h-5 shrink-0 text-[#050820]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <button type="button" id="langSwitcherBtn" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white text-[#050820] hover:border-[#d49f4a] hover:bg-[#fdf8ee] transition font-semibold text-sm tracking-wide cursor-pointer shadow-2xs">
+                            <svg class="w-4 h-4 shrink-0 text-[#050820]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <circle cx="12" cy="12" r="9"/>
                                 <path d="M3.6 9h16.8M3.6 15h16.8"/>
                                 <path d="M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18"/>
                             </svg>
                             <span>{{ strtoupper($currentLocale) }}</span>
+                            <svg id="langChevron" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                         </button>
-                        <div id="langSwitcherMenu" class="hidden absolute right-0 mt-2 w-36 rounded-xl bg-white border border-slate-200 shadow-lg py-1.5 z-50">
-                            <a href="{{ route('lang.switch', 'id') }}" class="flex items-center justify-between px-3.5 py-2 text-sm hover:bg-[#fdf8ee] transition {{ $currentLocale === 'id' ? 'font-semibold text-[#001845] bg-[#fdf8ee]/60' : 'text-slate-700' }}">
+                        <div id="langSwitcherMenu" class="hidden absolute right-0 mt-2 w-40 rounded-xl bg-white border border-slate-200 shadow-lg py-1.5 z-50">
+                            <a href="{{ route('lang.switch', 'id') }}" class="flex items-center justify-between px-3.5 py-2.5 text-sm hover:bg-[#fdf8ee] transition {{ $currentLocale === 'id' ? 'font-bold text-[#001845] bg-[#fdf8ee]/70' : 'text-slate-700' }}">
                                 <span>Indonesia</span>
-                                <span class="text-xs font-bold text-[#9a6922]">ID</span>
+                                <span class="text-xs font-bold {{ $currentLocale === 'id' ? 'text-[#9a6922]' : 'text-slate-400' }}">ID</span>
                             </a>
-                            <a href="{{ route('lang.switch', 'en') }}" class="flex items-center justify-between px-3.5 py-2 text-sm hover:bg-[#fdf8ee] transition {{ $currentLocale === 'en' ? 'font-semibold text-[#001845] bg-[#fdf8ee]/60' : 'text-slate-700' }}">
+                            <a href="{{ route('lang.switch', 'en') }}" class="flex items-center justify-between px-3.5 py-2.5 text-sm hover:bg-[#fdf8ee] transition {{ $currentLocale === 'en' ? 'font-bold text-[#001845] bg-[#fdf8ee]/70' : 'text-slate-700' }}">
                                 <span>English</span>
-                                <span class="text-xs font-bold text-[#9a6922]">EN</span>
+                                <span class="text-xs font-bold {{ $currentLocale === 'en' ? 'text-[#9a6922]' : 'text-slate-400' }}">EN</span>
                             </a>
                         </div>
                     </div>
@@ -190,8 +191,12 @@
                     </a>
                 </div>
 
-                <!-- Mobile Menu Button -->
-                <div class="md:hidden flex items-center">
+                <!-- Mobile Language Quick Switch & Menu Button -->
+                <div class="md:hidden flex items-center gap-2">
+                    <div class="inline-flex items-center p-0.5 rounded-lg bg-slate-100 border border-slate-200/80 text-[11px] font-bold">
+                        <a href="{{ route('lang.switch', 'id') }}" class="px-2 py-1.5 rounded-md transition {{ $currentLocale === 'id' ? 'bg-[#001845] text-[#f7c666] shadow-2xs' : 'text-slate-600' }}">ID</a>
+                        <a href="{{ route('lang.switch', 'en') }}" class="px-2 py-1.5 rounded-md transition {{ $currentLocale === 'en' ? 'bg-[#001845] text-[#f7c666] shadow-2xs' : 'text-slate-600' }}">EN</a>
+                    </div>
                     <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileMenu" class="relative w-11 h-11 flex items-center justify-center rounded-lg text-[#001845] hover:text-[#050820] hover:bg-[#fdf8ee] active:scale-95 transition-all duration-200 focus:outline-none">
                         <svg id="hamburgerIcon" class="w-6 h-6 absolute transition-all duration-300 ease-out opacity-100 rotate-0 scale-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                         <svg id="closeIcon" class="w-6 h-6 absolute transition-all duration-300 ease-out opacity-0 -rotate-90 scale-75 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -497,19 +502,33 @@
             const langBtn = document.getElementById('langSwitcherBtn');
             const langMenu = document.getElementById('langSwitcherMenu');
             const langSwitcher = document.getElementById('langSwitcher');
+            const langChevron = document.getElementById('langChevron');
+
+            const closeLangMenu = function() {
+                if (!langMenu || !langBtn) return;
+                langMenu.classList.add('hidden');
+                langBtn.setAttribute('aria-expanded', 'false');
+                if (langChevron) langChevron.classList.remove('rotate-180');
+            };
 
             if (langBtn && langMenu) {
                 langBtn.addEventListener('click', function(e) {
                     e.stopPropagation();
-                    const isHidden = langMenu.classList.contains('hidden');
-                    langMenu.classList.toggle('hidden', !isHidden);
-                    langBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+                    const willOpen = langMenu.classList.contains('hidden');
+                    langMenu.classList.toggle('hidden', !willOpen);
+                    langBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+                    if (langChevron) langChevron.classList.toggle('rotate-180', willOpen);
                 });
 
                 document.addEventListener('click', function(e) {
                     if (langSwitcher && !langSwitcher.contains(e.target)) {
-                        langMenu.classList.add('hidden');
-                        langBtn.setAttribute('aria-expanded', 'false');
+                        closeLangMenu();
+                    }
+                });
+
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape') {
+                        closeLangMenu();
                     }
                 });
             }

@@ -30,9 +30,12 @@ Route::post('/inquiry', [HomeController::class, 'storeInquiry'])->name('inquiry.
 Route::get('/lang/{locale}', function (string $locale) {
     if (in_array($locale, \App\Http\Middleware\SetLocale::SUPPORTED_LOCALES, true)) {
         session(['locale' => $locale]);
+
+        return redirect()->back(fallback: route('home'))
+            ->withCookie(cookie()->forever('locale', $locale));
     }
 
-    return redirect()->back();
+    return redirect()->back(fallback: route('home'));
 })->name('lang.switch');
 
 Route::get('/login', fn () => redirect()->route('admin.login'))->name('login');
