@@ -8,7 +8,7 @@
 @section('content')
 
 <!-- Hero Carousel Section (Full-Width 21:9, Auto-Sliding 6s) -->
-<section id="heroCarousel" class="relative w-full overflow-hidden bg-[#050820] select-none min-h-[460px] sm:min-h-[500px] md:min-h-0 md:aspect-[21/9]" aria-label="Hero Carousel">
+<section id="heroCarousel" class="relative w-full overflow-hidden bg-[#050820] select-none h-[460px] sm:h-[500px] md:h-auto md:aspect-[21/9]" aria-label="Hero Carousel">
     
     <!-- Slides Container -->
     <div class="relative w-full h-full">

@@ -80,7 +80,7 @@
             <p class="text-xs sm:text-sm text-slate-600 mt-2">Harga transparan, tanpa biaya tersembunyi. Konsultasikan kebutuhan PT/CV Anda sekarang.</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             @foreach($virtualOfficePackages as $package)
                 @include('partials.virtual-office-card', ['package' => $package])
             @endforeach

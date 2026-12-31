@@ -120,7 +120,7 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen overflow-x-hidden">
 
     <!-- Google Tag Manager (noscript) -->
     @if(config('services.google.gtm_id'))
@@ -256,7 +256,7 @@
     @endif
 
     <!-- Main Content -->
-    <main class="flex-grow">
+    <main class="flex-grow overflow-x-hidden">
         @yield('content')
     </main>
 
