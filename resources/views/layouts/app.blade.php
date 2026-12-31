@@ -192,15 +192,15 @@
 
                 <!-- Mobile Menu Button -->
                 <div class="md:hidden flex items-center">
-                    <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="p-2.5 rounded-lg text-[#001845] hover:text-[#050820] hover:bg-[#fdf8ee] focus:outline-none">
-                        <svg id="hamburgerIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-                        <svg id="closeIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileMenu" class="relative w-11 h-11 flex items-center justify-center rounded-lg text-[#001845] hover:text-[#050820] hover:bg-[#fdf8ee] active:scale-95 transition-all duration-200 focus:outline-none">
+                        <svg id="hamburgerIcon" class="w-6 h-6 absolute transition-all duration-300 ease-out opacity-100 rotate-0 scale-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                        <svg id="closeIcon" class="w-6 h-6 absolute transition-all duration-300 ease-out opacity-0 -rotate-90 scale-75 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
             </div>
 
             <!-- Mobile Dropdown: Beranda, Virtual Office, Our Space, Blog, Kontak -->
-            <div id="mobileMenu" class="hidden md:hidden pb-6 pt-2 border-t border-[#d49f4a]/20 flex flex-col gap-1 text-sm font-medium text-slate-700">
+            <div id="mobileMenu" class="md:hidden overflow-hidden max-h-0 opacity-0 -translate-y-2 pointer-events-none transition-all duration-300 ease-out border-t border-transparent flex flex-col gap-1 text-sm font-medium text-slate-700">
                 <a href="{{ route('home') }}" class="py-3 hover:text-[#9a6922]">{{ __('Beranda') }}</a>
                 <a href="{{ route('home') }}#virtual-office" class="py-3 hover:text-[#9a6922]">{{ __('Virtual Office') }}</a>
                 <a href="{{ route('rooms.catalog') }}" class="py-3 hover:text-[#9a6922]">{{ __('Our Space') }}</a>
@@ -473,15 +473,23 @@
 
             if (btn && menu) {
                 btn.addEventListener('click', function() {
-                    const isExpanded = !menu.classList.contains('hidden');
+                    const isExpanded = btn.getAttribute('aria-expanded') === 'true';
                     if (isExpanded) {
-                        menu.classList.add('hidden');
-                        hamburger.classList.remove('hidden');
-                        close.classList.add('hidden');
+                        btn.setAttribute('aria-expanded', 'false');
+                        menu.classList.remove('max-h-[500px]', 'opacity-100', 'translate-y-0', 'pb-6', 'pt-2', 'border-[#d49f4a]/20');
+                        menu.classList.add('max-h-0', 'opacity-0', '-translate-y-2', 'pointer-events-none', 'border-transparent');
+                        hamburger.classList.remove('opacity-0', 'rotate-90', 'scale-75', 'pointer-events-none');
+                        hamburger.classList.add('opacity-100', 'rotate-0', 'scale-100');
+                        close.classList.remove('opacity-100', 'rotate-0', 'scale-100');
+                        close.classList.add('opacity-0', '-rotate-90', 'scale-75', 'pointer-events-none');
                     } else {
-                        menu.classList.remove('hidden');
-                        hamburger.classList.add('hidden');
-                        close.classList.remove('hidden');
+                        btn.setAttribute('aria-expanded', 'true');
+                        menu.classList.remove('max-h-0', 'opacity-0', '-translate-y-2', 'pointer-events-none', 'border-transparent');
+                        menu.classList.add('max-h-[500px]', 'opacity-100', 'translate-y-0', 'pb-6', 'pt-2', 'border-[#d49f4a]/20');
+                        hamburger.classList.remove('opacity-100', 'rotate-0', 'scale-100');
+                        hamburger.classList.add('opacity-0', 'rotate-90', 'scale-75', 'pointer-events-none');
+                        close.classList.remove('opacity-0', '-rotate-90', 'scale-75', 'pointer-events-none');
+                        close.classList.add('opacity-100', 'rotate-0', 'scale-100');
                     }
                 });
             }
