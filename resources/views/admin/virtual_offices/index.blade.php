@@ -5,10 +5,16 @@
 @section('page_subtitle', 'Atur harga paket domisili, daftar fasilitas yang didapat, status paket, dan badge populer')
 
 @section('topbar_actions')
-<a href="{{ route('admin.virtual-offices.create') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#001845] border border-[#d49f4a]/50 text-white text-xs font-semibold hover:bg-[#050820] transition shadow-sm shadow-[#050820]/20">
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-    <span>Tambah Paket Baru</span>
-</a>
+<div class="flex flex-wrap items-center gap-2.5">
+    <a href="{{ route('admin.seo.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-[#050820] text-xs font-semibold hover:border-[#d49f4a] hover:text-[#9a6922] transition shadow-xs">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <span>SEO Manager</span>
+    </a>
+    <a href="{{ route('admin.virtual-offices.create') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#001845] border border-[#d49f4a]/50 text-white text-xs font-semibold hover:bg-[#050820] transition shadow-sm shadow-[#050820]/20">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        <span>Tambah Paket Baru</span>
+    </a>
+</div>
 @endsection
 
 @section('content')

@@ -32,6 +32,10 @@ class PageSeo extends Model
                 'page_label' => 'Katalog Ruangan (Our Space)',
                 'route_path' => '/rooms',
             ],
+            'virtual-office.bsd' => [
+                'page_label' => 'Landing Page Virtual Office BSD',
+                'route_path' => '/virtual-office-bsd',
+            ],
             'blog.index' => [
                 'page_label' => 'Blog & Artikel Bisnis',
                 'route_path' => '/blog',

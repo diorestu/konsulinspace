@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\PageSeo;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class PageSeoController extends Controller
 {
@@ -31,7 +32,7 @@ class PageSeoController extends Controller
             'og_title' => 'nullable|string|max:255',
             'og_description' => 'nullable|string|max:500',
             'og_image' => 'nullable|url|max:500',
-            'robots' => 'required|in:index, follow,noindex, follow,index, nofollow,noindex, nofollow',
+            'robots' => ['required', Rule::in(['index, follow', 'noindex, follow', 'index, nofollow', 'noindex, nofollow'])],
             'canonical_url' => 'nullable|url|max:500',
         ]);
 
