@@ -130,13 +130,13 @@
     <!-- End Google Tag Manager (noscript) -->
 
     <!-- Navigation Header -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#d49f4a]/30 transition-all shadow-xs">
+    <header class="relative md:sticky md:top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#d49f4a]/30 transition-all shadow-xs">
         <div class="h-1 w-full bg-gradient-to-r from-[#050820] via-[#d49f4a] to-[#050820]"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20 md:h-[88px]">
+            <div class="flex items-center justify-between h-16 md:h-[88px]">
                 <!-- Brand Logo -->
                 <a href="{{ route('home') }}" class="flex items-center gap-3 group">
-                    <img src="{{ asset('images/konsulinspace-logo.png') }}" alt="KonsulinSpace Logo" class="h-[70px] w-auto object-contain group-hover:opacity-90 transition">
+                    <img src="{{ asset('images/konsulinspace-logo.png') }}" alt="KonsulinSpace Logo" class="h-11 sm:h-[60px] md:h-[70px] w-auto object-contain group-hover:opacity-90 transition">
                 </a>
 
                 <!-- Desktop Nav Items: Beranda, Virtual Office, Our Space, Blog, Kontak -->
@@ -192,7 +192,7 @@
 
                 <!-- Mobile Menu Button -->
                 <div class="md:hidden flex items-center">
-                    <button id="mobileMenuBtn" type="button" class="p-2 rounded-lg text-[#001845] hover:text-[#050820] hover:bg-[#fdf8ee] focus:outline-none">
+                    <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="p-2.5 rounded-lg text-[#001845] hover:text-[#050820] hover:bg-[#fdf8ee] focus:outline-none">
                         <svg id="hamburgerIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                         <svg id="closeIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
@@ -200,12 +200,12 @@
             </div>
 
             <!-- Mobile Dropdown: Beranda, Virtual Office, Our Space, Blog, Kontak -->
-            <div id="mobileMenu" class="hidden md:hidden pb-6 pt-2 border-t border-[#d49f4a]/20 flex flex-col gap-3 text-sm font-medium text-slate-700">
-                <a href="{{ route('home') }}" class="py-2 hover:text-[#9a6922]">{{ __('Beranda') }}</a>
-                <a href="{{ route('home') }}#virtual-office" class="py-2 hover:text-[#9a6922]">{{ __('Virtual Office') }}</a>
-                <a href="{{ route('rooms.catalog') }}" class="py-2 hover:text-[#9a6922]">{{ __('Our Space') }}</a>
-                <a href="{{ route('blog.index') }}" class="py-2 hover:text-[#9a6922]">{{ __('Blog') }}</a>
-                <a href="{{ route('contact') }}" class="py-2 hover:text-[#9a6922]">{{ __('Kontak') }}</a>
+            <div id="mobileMenu" class="hidden md:hidden pb-6 pt-2 border-t border-[#d49f4a]/20 flex flex-col gap-1 text-sm font-medium text-slate-700">
+                <a href="{{ route('home') }}" class="py-3 hover:text-[#9a6922]">{{ __('Beranda') }}</a>
+                <a href="{{ route('home') }}#virtual-office" class="py-3 hover:text-[#9a6922]">{{ __('Virtual Office') }}</a>
+                <a href="{{ route('rooms.catalog') }}" class="py-3 hover:text-[#9a6922]">{{ __('Our Space') }}</a>
+                <a href="{{ route('blog.index') }}" class="py-3 hover:text-[#9a6922]">{{ __('Blog') }}</a>
+                <a href="{{ route('contact') }}" class="py-3 hover:text-[#9a6922]">{{ __('Kontak') }}</a>
                 <div class="flex items-center justify-between py-2 border-t border-[#d49f4a]/15 mt-1 pt-3">
                     <span class="inline-flex items-center gap-2 text-slate-600">
                         <svg class="w-4 h-4 shrink-0 text-[#050820]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -355,7 +355,7 @@
     </footer>
 
     <!-- Floating Action Container (Scroll to Top & WhatsApp) -->
-    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 select-none">
+    <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3 select-none">
         
         <!-- Scroll to Top Button (Diatas Button WhatsApp) -->
         <button type="button" id="scrollToTopBtn" aria-label="Scroll ke Atas" title="Kembali ke atas" class="opacity-0 pointer-events-none translate-y-3 transition-all duration-300 w-11 h-11 rounded-full bg-white text-[#001845] hover:text-[#9a6922] hover:bg-[#fdf8ee] border border-[#d49f4a]/40 shadow-md flex items-center justify-center active:scale-95 group focus:outline-none cursor-pointer">

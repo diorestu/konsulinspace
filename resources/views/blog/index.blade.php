@@ -24,7 +24,7 @@
 </section>
 
 <!-- Filter & Search Toolbar -->
-<section class="py-6 bg-white border-b border-slate-200 sticky top-20 md:top-[88px] z-30 shadow-xs">
+<section class="py-4 md:py-6 bg-white border-b border-slate-200 md:sticky md:top-[88px] z-30 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <!-- Category Filter -->

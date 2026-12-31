@@ -8,7 +8,7 @@
 @section('content')
 
 <!-- Hero Carousel Section (Full-Width 21:9, Auto-Sliding 6s) -->
-<section id="heroCarousel" class="relative w-full overflow-hidden bg-[#050820] select-none h-[460px] sm:h-[500px] md:h-auto md:aspect-[21/9]" aria-label="Hero Carousel">
+<section id="heroCarousel" class="relative w-full overflow-hidden bg-[#050820] select-none h-[560px] sm:h-[520px] md:h-auto md:aspect-[21/9]" aria-label="Hero Carousel">
     
     <!-- Slides Container -->
     <div class="relative w-full h-full">
@@ -21,8 +21,8 @@
             <div class="absolute inset-0 bg-gradient-to-t from-[#050820]/80 via-transparent to-transparent"></div>
             
             <div class="absolute inset-0 flex items-center">
-                <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-12 py-10">
-                    <div class="max-w-2xl space-y-4 sm:space-y-5 text-white">
+                <div class="max-w-7xl w-full mx-auto px-5 sm:px-6 lg:px-12 py-12 sm:py-10">
+                    <div class="max-w-2xl space-y-3.5 sm:space-y-5 text-white">
                         @if($slide->badge_text)
                         <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#050820]/75 border border-[#e7af52]/60 text-[#f7c666] tracking-wide">
                             {{ $slide->badge_text }}
@@ -30,7 +30,7 @@
                         @endif
 
                         @if($slide->title)
-                        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                        <h1 class="text-xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
                             {{ $slide->title }}
                         </h1>
                         @endif
@@ -94,10 +94,10 @@
     </div>
 
     <!-- Navigation Arrows -->
-    <button type="button" id="carouselPrevBtn" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#050820]/50 hover:bg-[#001845] text-white hover:text-[#f7c666] border border-white/20 hover:border-[#d49f4a] backdrop-blur-md flex items-center justify-center transition shadow-lg focus:outline-none" aria-label="Slide Sebelumnya">
+    <button type="button" id="carouselPrevBtn" class="hidden sm:flex absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#050820]/50 hover:bg-[#001845] text-white hover:text-[#f7c666] border border-white/20 hover:border-[#d49f4a] backdrop-blur-md items-center justify-center transition shadow-lg focus:outline-none" aria-label="Slide Sebelumnya">
         <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
     </button>
-    <button type="button" id="carouselNextBtn" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#050820]/50 hover:bg-[#001845] text-white hover:text-[#f7c666] border border-white/20 hover:border-[#d49f4a] backdrop-blur-md flex items-center justify-center transition shadow-lg focus:outline-none" aria-label="Slide Selanjutnya">
+    <button type="button" id="carouselNextBtn" class="hidden sm:flex absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#050820]/50 hover:bg-[#001845] text-white hover:text-[#f7c666] border border-white/20 hover:border-[#d49f4a] backdrop-blur-md items-center justify-center transition shadow-lg focus:outline-none" aria-label="Slide Selanjutnya">
         <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
     </button>
 
